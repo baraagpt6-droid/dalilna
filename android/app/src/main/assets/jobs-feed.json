@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-11-29T13:31:24.975Z",
+  "fetchedAt": "2026-11-29T19:26:23.487Z",
   "refreshedBy": "GitHub Actions six-hour jobs refresh",
   "sources": [
     {
@@ -38,14 +38,14 @@
       "city": "Riyadh",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-11-29T13:31:24.975Z",
+      "publishedAt": "2026-11-29T19:26:23.487Z",
       "source": "Careers.sa employer listing",
       "url": "https://apply.workable.com/hanmiglobal-saudi/j/255BDED53D/",
       "applicationUrl": "https://apply.workable.com/hanmiglobal-saudi/j/255BDED53D/",
       "sourceUrl": "https://www.careers.sa/en/jobs/telecom-engineer-hanmiglobal-saudi-421d4e22",
       "eligibility": "Saudi nationals",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-13T13:31:24.975Z"
+      "expiresAt": "2026-12-13T19:26:23.487Z"
     },
     {
       "id": "careers-sa:quantity-surveyor-hanmiglobal-saudi-60f4731b",
@@ -55,14 +55,14 @@
       "city": "Riyadh",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-11-29T13:31:24.975Z",
+      "publishedAt": "2026-11-29T19:26:23.487Z",
       "source": "Careers.sa employer listing",
       "url": "https://apply.workable.com/hanmiglobal-saudi/j/594BEA2D2D/",
       "applicationUrl": "https://apply.workable.com/hanmiglobal-saudi/j/594BEA2D2D/",
       "sourceUrl": "https://www.careers.sa/en/jobs/quantity-surveyor-hanmiglobal-saudi-60f4731b",
       "eligibility": "Saudi nationals",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-13T13:31:24.975Z"
+      "expiresAt": "2026-12-13T19:26:23.487Z"
     },
     {
       "id": "careers-sa:site-engineer-hanmiglobal-saudi-5023f729",
@@ -72,14 +72,14 @@
       "city": "Riyadh",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-11-29T13:31:24.975Z",
+      "publishedAt": "2026-11-29T19:26:23.487Z",
       "source": "Careers.sa employer listing",
       "url": "https://apply.workable.com/hanmiglobal-saudi/j/743B07968D/",
       "applicationUrl": "https://apply.workable.com/hanmiglobal-saudi/j/743B07968D/",
       "sourceUrl": "https://www.careers.sa/en/jobs/site-engineer-hanmiglobal-saudi-5023f729",
       "eligibility": "Saudi nationals",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-13T13:31:24.975Z"
+      "expiresAt": "2026-12-13T19:26:23.487Z"
     },
     {
       "id": "careers-sa:road-inspector-hanmiglobal-saudi-229a51f0",
@@ -89,14 +89,14 @@
       "city": "Riyadh",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-11-29T13:31:24.975Z",
+      "publishedAt": "2026-11-29T19:26:23.487Z",
       "source": "Careers.sa employer listing",
       "url": "https://apply.workable.com/hanmiglobal-saudi/j/A249747E26/",
       "applicationUrl": "https://apply.workable.com/hanmiglobal-saudi/j/A249747E26/",
       "sourceUrl": "https://www.careers.sa/en/jobs/road-inspector-hanmiglobal-saudi-229a51f0",
       "eligibility": "Saudi nationals",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-13T13:31:24.975Z"
+      "expiresAt": "2026-12-13T19:26:23.487Z"
     },
     {
       "id": "careers-sa:senior-document-controller-saudi-national-hanmiglobal-saudi-d068c170",
@@ -106,14 +106,14 @@
       "city": "Riyadh",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-11-29T13:31:24.975Z",
+      "publishedAt": "2026-11-29T19:26:23.487Z",
       "source": "Careers.sa employer listing",
       "url": "https://apply.workable.com/hanmiglobal-saudi/j/CA5ADAB2B0/",
       "applicationUrl": "https://apply.workable.com/hanmiglobal-saudi/j/CA5ADAB2B0/",
       "sourceUrl": "https://www.careers.sa/en/jobs/senior-document-controller-saudi-national-hanmiglobal-saudi-d068c170",
       "eligibility": "Saudi nationals",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-13T13:31:24.975Z"
+      "expiresAt": "2026-12-13T19:26:23.487Z"
     },
     {
       "id": "careers-sa:saudi-engineer-hanmiglobal-saudi-e38bd6e8",
@@ -123,14 +123,14 @@
       "city": "Riyadh",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-11-29T13:31:24.975Z",
+      "publishedAt": "2026-11-29T19:26:23.487Z",
       "source": "Careers.sa employer listing",
       "url": "https://apply.workable.com/hanmiglobal-saudi/j/E35061F832/",
       "applicationUrl": "https://apply.workable.com/hanmiglobal-saudi/j/E35061F832/",
       "sourceUrl": "https://www.careers.sa/en/jobs/saudi-engineer-hanmiglobal-saudi-e38bd6e8",
       "eligibility": "Saudi nationals",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-13T13:31:24.975Z"
+      "expiresAt": "2026-12-13T19:26:23.487Z"
     },
     {
       "id": "careers-sa:survey-engineer-3-jasara-program-management-company-c3ef24b3",
@@ -140,14 +140,14 @@
       "city": "Riyadh",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-11-29T13:31:24.975Z",
+      "publishedAt": "2026-11-29T19:26:23.487Z",
       "source": "Careers.sa employer listing",
       "url": "https://apply.workable.com/jasarapmc/j/77EE8C9AFF/",
       "applicationUrl": "https://apply.workable.com/jasarapmc/j/77EE8C9AFF/",
       "sourceUrl": "https://www.careers.sa/en/jobs/survey-engineer-3-jasara-program-management-company-c3ef24b3",
       "eligibility": "Saudi nationals",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-13T13:31:24.975Z"
+      "expiresAt": "2026-12-13T19:26:23.487Z"
     },
     {
       "id": "careers-sa:program-director-delivery-jasara-program-management-company-60179af4",
@@ -157,14 +157,14 @@
       "city": "Riyadh",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-11-29T13:31:24.975Z",
+      "publishedAt": "2026-11-29T19:26:23.487Z",
       "source": "Careers.sa employer listing",
       "url": "https://apply.workable.com/jasarapmc/j/A87340FF0C/",
       "applicationUrl": "https://apply.workable.com/jasarapmc/j/A87340FF0C/",
       "sourceUrl": "https://www.careers.sa/en/jobs/program-director-delivery-jasara-program-management-company-60179af4",
       "eligibility": "Saudi nationals",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-13T13:31:24.975Z"
+      "expiresAt": "2026-12-13T19:26:23.487Z"
     },
     {
       "id": "careers-sa:accountant-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B7%D8%B1-%D8%A7%D9%84%D8%A8%D9%82%D9%85%D9%8A-%D8%A7%D9%84%D9%82%D8%A7%D8%A8%D8%B6%D8%A9-fd740ee8",
@@ -174,14 +174,14 @@
       "city": "hail",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-11-29T13:31:24.975Z",
+      "publishedAt": "2026-11-29T19:26:23.487Z",
       "source": "Careers.sa employer listing",
       "url": "https://apply.workable.com/matar-al-baqmi/j/334E5C0C1A/",
       "applicationUrl": "https://apply.workable.com/matar-al-baqmi/j/334E5C0C1A/",
       "sourceUrl": "https://www.careers.sa/en/jobs/accountant-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B7%D8%B1-%D8%A7%D9%84%D8%A8%D9%82%D9%85%D9%8A-%D8%A7%D9%84%D9%82%D8%A7%D8%A8%D8%B6%D8%A9-fd740ee8",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-13T13:31:24.975Z"
+      "expiresAt": "2026-12-13T19:26:23.487Z"
     },
     {
       "id": "careers-sa:director-event-mobility-qiddiya-46e3de3a",
@@ -191,14 +191,14 @@
       "city": "Qiddiya City",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-11-29T13:31:24.975Z",
+      "publishedAt": "2026-11-29T19:26:23.487Z",
       "source": "Careers.sa employer listing",
       "url": "https://apply.workable.com/qiddiya-investment-company-1/j/315FEEDFC5/",
       "applicationUrl": "https://apply.workable.com/qiddiya-investment-company-1/j/315FEEDFC5/",
       "sourceUrl": "https://www.careers.sa/en/jobs/director-event-mobility-qiddiya-46e3de3a",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-13T13:31:24.975Z"
+      "expiresAt": "2026-12-13T19:26:23.487Z"
     },
     {
       "id": "careers-sa:director-design-elite-sports-complex-req1838-qiddiya-1fc1eb93",
@@ -208,14 +208,14 @@
       "city": "Riyadh",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-11-29T13:31:24.975Z",
+      "publishedAt": "2026-11-29T19:26:23.487Z",
       "source": "Careers.sa employer listing",
       "url": "https://apply.workable.com/qiddiya-investment-company-1/j/38173F5ECE/",
       "applicationUrl": "https://apply.workable.com/qiddiya-investment-company-1/j/38173F5ECE/",
       "sourceUrl": "https://www.careers.sa/en/jobs/director-design-elite-sports-complex-req1838-qiddiya-1fc1eb93",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-13T13:31:24.975Z"
+      "expiresAt": "2026-12-13T19:26:23.487Z"
     },
     {
       "id": "careers-sa:manager-logistics-mas297-qiddiya-9c7d8951",
@@ -225,14 +225,14 @@
       "city": "Riyadh",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-11-29T13:31:24.975Z",
+      "publishedAt": "2026-11-29T19:26:23.487Z",
       "source": "Careers.sa employer listing",
       "url": "https://apply.workable.com/qiddiya-investment-company-1/j/4C6612EC93/",
       "applicationUrl": "https://apply.workable.com/qiddiya-investment-company-1/j/4C6612EC93/",
       "sourceUrl": "https://www.careers.sa/en/jobs/manager-logistics-mas297-qiddiya-9c7d8951",
       "eligibility": "Saudi nationals",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-13T13:31:24.975Z"
+      "expiresAt": "2026-12-13T19:26:23.487Z"
     },
     {
       "id": "careers-sa:director-event-security-lead-qiddiya-e9188ea4",
@@ -242,14 +242,14 @@
       "city": "Qiddiya City",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-11-29T13:31:24.975Z",
+      "publishedAt": "2026-11-29T19:26:23.487Z",
       "source": "Careers.sa employer listing",
       "url": "https://apply.workable.com/qiddiya-investment-company-1/j/4CF45649A1/",
       "applicationUrl": "https://apply.workable.com/qiddiya-investment-company-1/j/4CF45649A1/",
       "sourceUrl": "https://www.careers.sa/en/jobs/director-event-security-lead-qiddiya-e9188ea4",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-13T13:31:24.975Z"
+      "expiresAt": "2026-12-13T19:26:23.487Z"
     },
     {
       "id": "careers-sa:manager-asset-handover-sn7-qiddiya-ae3817c3",
@@ -259,14 +259,14 @@
       "city": "Riyadh",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-11-29T13:31:24.975Z",
+      "publishedAt": "2026-11-29T19:26:23.487Z",
       "source": "Careers.sa employer listing",
       "url": "https://apply.workable.com/qiddiya-investment-company-1/j/6074EB8194/",
       "applicationUrl": "https://apply.workable.com/qiddiya-investment-company-1/j/6074EB8194/",
       "sourceUrl": "https://www.careers.sa/en/jobs/manager-asset-handover-sn7-qiddiya-ae3817c3",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-13T13:31:24.975Z"
+      "expiresAt": "2026-12-13T19:26:23.487Z"
     },
     {
       "id": "careers-sa:senior-manager-logistics-mas290-qiddiya-8d538c6d",
@@ -276,14 +276,14 @@
       "city": "Riyadh",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-11-29T13:31:24.975Z",
+      "publishedAt": "2026-11-29T19:26:23.487Z",
       "source": "Careers.sa employer listing",
       "url": "https://apply.workable.com/qiddiya-investment-company-1/j/97FFF056C4/",
       "applicationUrl": "https://apply.workable.com/qiddiya-investment-company-1/j/97FFF056C4/",
       "sourceUrl": "https://www.careers.sa/en/jobs/senior-manager-logistics-mas290-qiddiya-8d538c6d",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-13T13:31:24.975Z"
+      "expiresAt": "2026-12-13T19:26:23.487Z"
     },
     {
       "id": "careers-sa:director-data-telecom-tech-lead-qiddiya-5a16357e",
@@ -293,14 +293,14 @@
       "city": "Qiddiya City",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-11-29T13:31:24.975Z",
+      "publishedAt": "2026-11-29T19:26:23.487Z",
       "source": "Careers.sa employer listing",
       "url": "https://apply.workable.com/qiddiya-investment-company-1/j/A5719E728F/",
       "applicationUrl": "https://apply.workable.com/qiddiya-investment-company-1/j/A5719E728F/",
       "sourceUrl": "https://www.careers.sa/en/jobs/director-data-telecom-tech-lead-qiddiya-5a16357e",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-13T13:31:24.975Z"
+      "expiresAt": "2026-12-13T19:26:23.487Z"
     },
     {
       "id": "careers-sa:purchasing-supervisor-sealy-mattress-middle-east-7176875c",
@@ -310,14 +310,14 @@
       "city": "Jeddah",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-11-29T13:31:24.975Z",
+      "publishedAt": "2026-11-29T19:26:23.487Z",
       "source": "Careers.sa employer listing",
       "url": "https://apply.workable.com/sealy-mattress-middle-east/j/80C1145697/",
       "applicationUrl": "https://apply.workable.com/sealy-mattress-middle-east/j/80C1145697/",
       "sourceUrl": "https://www.careers.sa/en/jobs/purchasing-supervisor-sealy-mattress-middle-east-7176875c",
       "eligibility": "Saudi nationals",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-13T13:31:24.975Z"
+      "expiresAt": "2026-12-13T19:26:23.487Z"
     },
     {
       "id": "careers-sa:purchasing-manager-sealy-mattress-middle-east-eebec218",
@@ -327,14 +327,14 @@
       "city": "Jeddah",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-11-29T13:31:24.975Z",
+      "publishedAt": "2026-11-29T19:26:23.487Z",
       "source": "Careers.sa employer listing",
       "url": "https://apply.workable.com/sealy-mattress-middle-east/j/F9F56BF4F6/",
       "applicationUrl": "https://apply.workable.com/sealy-mattress-middle-east/j/F9F56BF4F6/",
       "sourceUrl": "https://www.careers.sa/en/jobs/purchasing-manager-sealy-mattress-middle-east-eebec218",
       "eligibility": "Saudi nationals",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-13T13:31:24.975Z"
+      "expiresAt": "2026-12-13T19:26:23.487Z"
     },
     {
       "id": "careers-sa:senior-development-lead-full-stack-microservices-code-ninja-61bd325b",
