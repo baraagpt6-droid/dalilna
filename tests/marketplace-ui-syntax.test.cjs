@@ -14,17 +14,8 @@ test("smart search uses the local catalogue first and Nominatim as its live fall
  assert.ok(html.includes("/api/places/search"));
  assert.ok(!html.includes("/api/geoapify/search"));
 });
-test("Android and PWA assets remain aligned except for the Pages-only profile rollout",()=>{
- const pagesOnly=new Set(["index.html","sw.js","profile-manager.js"]);
- for(const name of ["index.html","sw.js","profile-manager.js","v3.0.0.js","v3.0.0.css","marketplace-client.js","regional-catalog-runtime.js","features-2.1.js","features-2.1.css","jobs-feed.json"]){
-  const android=fs.readFileSync("android/app/src/main/assets/"+name,"utf8");
-  const pwa=fs.readFileSync(name,"utf8");
-  if(pagesOnly.has(name))assert.notEqual(android,pwa,name+" must remain a Pages-only change in this release");
-  else assert.equal(android,pwa,name+" mismatch");
- }
- assert.ok(sw.includes('CACHE_PREFIX + "v3.1.0-ui-unified2"'));
- assert.ok(sw.includes("./profile-manager.js?v=3.1.0-ui-unified2"));
- assert.ok(html.includes('profile-manager.js?v=3.1.0-ui-unified2'));
+test("Android and PWA assets remain byte-for-byte aligned",()=>{
+ for(const name of ["index.html","sw.js","profile-manager.js","v3.0.0.js","v3.0.0.css","marketplace-client.js","regional-catalog-runtime.js","features-2.1.js","features-2.1.css","jobs-feed.json"])assert.equal(fs.readFileSync("android/app/src/main/assets/"+name,"utf8"),fs.readFileSync(name,"utf8"),name+" mismatch");
 });
 test("marketplace form includes product and rental categories",()=>{
  for(const type of ["phone","car","motorcycle","land","property","apartment","house","honey","coffee","stationery","solar_equipment"])assert.ok(html.includes('value="'+type+'"'),type);
