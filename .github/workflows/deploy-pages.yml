@@ -3,7 +3,7 @@ name: Deploy Dalilna PWA
 on:
   workflow_dispatch:
   push:
-    branches: [main, "fix/merchant-profile-hint-ui-unified2"]
+    branches: [main]
 
 permissions:
   contents: read
