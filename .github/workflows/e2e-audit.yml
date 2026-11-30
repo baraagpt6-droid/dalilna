@@ -3,18 +3,6 @@ name: Dalilna v3.1.0 live E2E audit
 # Direct APK self-updates are intentionally blocked; Google Play is the only update destination.
 
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - ".github/workflows/e2e-audit.yml"
-      - "server.js"
-      - "api/assistant.js"
-      - "index.html"
-      - "v3.0.0.js"
-      - "v3.0.0.css"
-      - "version.json"
-      - "regional-catalog/**"
-      - "tests/**"
   push:
     branches: [main]
     paths:
@@ -131,13 +119,28 @@ jobs:
               }
               throw lastError||new Error("GitHub Pages did not publish the current website version.");
             }
+            async function getPublishedServiceWorker() {
+              let lastError;
+              for(let attempt=0;attempt<90;attempt++) {
+                try {
+                  const response=await fetch(new URL("sw.js?audit="+process.env.GITHUB_SHA+"&attempt="+attempt,publicBase),{cache:"no-store"});
+                  if(response.ok) {
+                    const text=await response.clone().text();
+                    if(text.includes('CACHE_PREFIX + "v3.1.0-ui-unified2"'))return response;
+                    lastError=new Error("GitHub Pages Service Worker has not published cache v3.1.0-ui-unified2 yet.");
+                  } else lastError=new Error("sw.js HTTP "+response.status);
+                } catch(error) {lastError=error;}
+                await new Promise(resolve=>setTimeout(resolve,2000));
+              }
+              throw lastError||new Error("GitHub Pages did not publish Service Worker cache v3.1.0-ui-unified2.");
+            }
             const versionRes=await getPublic("version.json?audit="+process.env.GITHUB_SHA);
             const version=await versionRes.json();
             const [pageRes,marketRes,indexRes,clientRes,v3jsRes,v3cssRes,featuresRes,jobsRes,updateRes,swRes]=await Promise.all([
               getPublic("index.html"),getPublic("market_items.json"),
               getPublic("regional-catalog/search_index_light.json?v=3.1.0-pharmacy24"),getPublic("marketplace-client.js"),
               getPublic("v3.0.0.js?v=3.1.0"),getPublic("v3.0.0.css?v=3.1.0"),getPublic("features-2.1.js?v=3.1.0"),getPublic("jobs-feed.json"),
-              getPublic("app-update.js?v=3.1.0-store-safe1"),getPublic("sw.js")
+              getPublic("app-update.js?v=3.1.0-store-safe1"),getPublishedServiceWorker()
             ]);
             const pageText=await pageRes.text(),market=await marketRes.json(),clientText=await clientRes.text();
             const v3js=await v3jsRes.text(),v3css=await v3cssRes.text(),featuresText=await featuresRes.text(),jobsFeed=await jobsRes.json();
@@ -164,7 +167,7 @@ jobs:
               productWhatsApp:clientText.includes("مشاركة واتساب")};
             if(version.androidVersion!=="3.1.0"||version.androidStoreUrl!=="https://play.google.com/store/apps/details?id=ye.dalilna.app"||Object.hasOwn(version,"androidReleaseUrl"))throw new Error("Android update metadata must expose only the official Google Play URL and must not contain a direct APK URL.");
             if(!updaterText.includes("getVersionName")||!updaterText.includes("https://play.google.com/store/apps/details?id=ye.dalilna.app")||!updaterText.includes("window.location.assign(PLAY_STORE_URL)")||/github\.com|app-release\.apk|androidReleaseUrl/i.test(updaterText))throw new Error("The in-app updater does not route exclusively to the official Google Play listing.");
-            if(!serviceWorkerText.includes('CACHE_PREFIX + "v3.1.0-store-safe1"')||!serviceWorkerText.includes('url.pathname.endsWith("/app-update.js")')||!serviceWorkerText.includes('url.pathname.endsWith("/version.json")'))throw new Error("The service worker is not configured to refresh the Google Play-safe updater and version metadata.");
+            if(!serviceWorkerText.includes('CACHE_PREFIX + "v3.1.0-ui-unified2"')||!serviceWorkerText.includes('./app-update.js?v=3.1.0-store-safe1')||!serviceWorkerText.includes('url.pathname.endsWith("/app-update.js")')||!serviceWorkerText.includes('url.pathname.endsWith("/version.json")'))throw new Error("The service worker is not configured to refresh the Google Play-safe updater and version metadata.");
             if(publicSite.version!=="3.1.0"||publicSite.signingMode!=="persistent"||version.officialWebUrl!==publicBase||!pageText.includes('<link rel="canonical" href="'+publicBase+'">'))throw new Error("Published GitHub Pages version, canonical URL or Android signing mode is not aligned to v3.1.0.");
             if(assistantStatus.corsOrigin!=="https://baraagpt6-droid.github.io")throw new Error("Render assistant CORS does not allow the official GitHub Pages origin.");
             publicSite.androidUpdate={ok:true,versionCode:version.androidVersionCode,storeUrl:version.androidStoreUrl,directApkMetadataBlocked:true};
