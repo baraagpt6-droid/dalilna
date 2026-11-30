@@ -8,7 +8,7 @@
     "queries": {
       "الزوقري": {
         "matches": 2,
-        "searchMs": 2.553,
+        "searchMs": 1.75,
         "within50ms": true,
         "examples": [
           {
@@ -27,7 +27,7 @@
       },
       "الناهي": {
         "matches": 1,
-        "searchMs": 2.445,
+        "searchMs": 1.385,
         "within50ms": true,
         "examples": [
           {
@@ -40,7 +40,7 @@
       },
       "صيدلية": {
         "matches": 697,
-        "searchMs": 2.403,
+        "searchMs": 1.196,
         "within50ms": true,
         "examples": [
           {
@@ -91,11 +91,11 @@
     }
   },
   "live": {
-    "generatedAt": "2026-11-27T23:51:51.930Z",
+    "generatedAt": "2026-11-30T02:48:05.792Z",
     "health": {
       "ok": true,
       "version": "3.1.0",
-      "ms": 335,
+      "ms": 526,
       "status": 200
     },
     "marketplace": {
@@ -106,14 +106,14 @@
       "withImages": 0,
       "withPrice": 0,
       "withContact": 0,
-      "ms": 166,
+      "ms": 186,
       "status": 200,
       "error": ""
     },
     "pharmacyLiveSearch": {
       "ok": true,
       "status": 200,
-      "ms": 606,
+      "ms": 191,
       "respondedWithin3Seconds": true,
       "successfulWithin3Seconds": true,
       "results": 7,
@@ -127,11 +127,11 @@
       "configured": true,
       "provider": "Gemini",
       "model": "gemini-3.8-flash",
-      "ok": true,
-      "status": 200,
-      "ms": 16499,
-      "answerChars": 764,
-      "mode": "gemini",
+      "ok": false,
+      "status": 502,
+      "ms": 1010,
+      "answerChars": 0,
+      "mode": "",
       "error": "",
       "providerStatus": 0,
       "providerCode": ""
@@ -140,14 +140,14 @@
       "ok": true,
       "version": "3.1.0",
       "signingMode": "persistent",
-      "androidVersionCode": 4129801,
+      "androidVersionCode": 4129901,
       "v3SavedHub": true,
       "v3FlyAnimation": true,
       "v3JobSearch": true,
-      "v3JobFeedCount": 224,
+      "v3JobFeedCount": 266,
       "assistantJobsLocal": true,
       "assistantLocalFallback": true,
-      "jobFeedWithSourceLinks": 224,
+      "jobFeedWithSourceLinks": 266,
       "v3Styles": true,
       "bytes": 1111370,
       "schemaVersion": 2,
@@ -161,7 +161,7 @@
       "productWhatsApp": true,
       "androidUpdate": {
         "ok": true,
-        "versionCode": 4129801,
+        "versionCode": 4129901,
         "storeUrl": "https://play.google.com/store/apps/details?id=ye.dalilna.app",
         "directApkMetadataBlocked": true
       },
