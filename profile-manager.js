@@ -83,7 +83,7 @@
     show("profileStoreAreaRow",merchant);
     write("profilePhoneLabel",merchant ? (english() ? "Store phone / WhatsApp" : "رقم جوال / واتساب المتجر") : (english() ? "Mobile number" : "رقم الجوال"));
     write("profileEditHint",merchant
-      ? (english() ? "Store details are saved on this device. Public listing lookup Store details linked to your number are shown for a quick preview. Published changes are reviewed by the administration to protect merchants’ accounts." : "تُحفظ بيانات المتجر على هذا الجهاز. جلب الإعلانات العامة يتم عرض بيانات المتجر المرتبطة برقمك للمعاينة السريعة، وتخضع التعديلات المنشورة لمراجعة الإدارة لحماية حسابات التجار.")
+      ? (english() ? "Store details are saved locally on this device. Published changes are reviewed by the administration to protect merchants’ accounts." : "تُحفظ بيانات المتجر محلياً على هذا الجهاز، وتخضع التعديلات المنشورة لمراجعة الإدارة لحماية حسابات التجار.")
       : (english() ? "Customer details are saved on this device." : "تُحفظ بيانات العميل على هذا الجهاز."));
     write("profileEditSave",merchant ? (english() ? "Save store" : "حفظ بيانات المتجر") : (english() ? "Save profile" : "حفظ بيانات العميل"));
     fillSelect("profileCustomerCityInput",GOVS,english()?"Choose a governorate / city":"اختر المحافظة / المدينة",profile().customerCity,false);
@@ -181,7 +181,7 @@
     if (adsCount) adsCount.textContent = String(merchant ? local.marketplaceAds.length + local.otherAds.length + publicAds : local.marketplaceAds.length);
     if (shopsCount) shopsCount.textContent = String(local.shops.length + publicShops);
     write("profileLocalNote",merchant
-      ? (english()?"Store details are saved on this device. Public listing lookup Store details linked to your number are shown for a quick preview. Published changes are reviewed by the administration to protect merchants’ accounts." : "بيانات المتجر محفوظة على هذا الجهاز. جلب الإعلانات العامة يتم عرض بيانات المتجر المرتبطة برقمك للمعاينة السريعة، وتخضع التعديلات المنشورة لمراجعة الإدارة لحماية حسابات التجار.")
+      ? (english()?"Store details are saved locally on this device. Published changes are reviewed by the administration to protect merchants’ accounts." : "تُحفظ بيانات المتجر محلياً على هذا الجهاز، وتخضع التعديلات المنشورة لمراجعة الإدارة لحماية حسابات التجار.")
       : (english()?"Customer details are saved on this device." : "بيانات العميل محفوظة على هذا الجهاز."));
     renderPublicRecords();
   }
