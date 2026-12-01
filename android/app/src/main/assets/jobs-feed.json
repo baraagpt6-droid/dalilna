@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-11-30T19:34:12.748Z",
+  "fetchedAt": "2026-12-01T02:29:54.080Z",
   "refreshedBy": "GitHub Actions six-hour jobs refresh",
   "sources": [
     {
@@ -38,14 +38,14 @@
       "city": "Riyadh",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-11-30T19:34:12.748Z",
+      "publishedAt": "2026-12-01T02:29:54.080Z",
       "source": "Careers.sa employer listing",
       "url": "https://apply.workable.com/agility/j/A4FBE4FD14/",
       "applicationUrl": "https://apply.workable.com/agility/j/A4FBE4FD14/",
       "sourceUrl": "https://www.careers.sa/en/jobs/document-controller-agility-ksa-5083ce70",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-14T19:34:12.748Z"
+      "expiresAt": "2026-12-15T02:29:54.080Z"
     },
     {
       "id": "careers-sa:contract-specialist-%D8%A3%D8%A8-%D8%A8%D9%84%D8%B3-e8823906",
@@ -55,14 +55,14 @@
       "city": "Jeddah",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-11-30T19:34:12.748Z",
+      "publishedAt": "2026-12-01T02:29:54.080Z",
       "source": "Careers.sa employer listing",
       "url": "https://apply.workable.com/applus/j/1FE8D11CD0/",
       "applicationUrl": "https://apply.workable.com/applus/j/1FE8D11CD0/",
       "sourceUrl": "https://www.careers.sa/en/jobs/contract-specialist-%D8%A3%D8%A8-%D8%A8%D9%84%D8%B3-e8823906",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-14T19:34:12.748Z"
+      "expiresAt": "2026-12-15T02:29:54.080Z"
     },
     {
       "id": "careers-sa:credit-analyst-bank-of-jordan-saudi-arabia-%D8%A8%D9%86%D9%83-%D8%A7%D9%84%D8%A3%D8%B1%D8%AF%D9%86-527a6de2",
@@ -72,14 +72,14 @@
       "city": "Riyadh",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-11-30T19:34:12.748Z",
+      "publishedAt": "2026-12-01T02:29:54.080Z",
       "source": "Careers.sa employer listing",
       "url": "https://apply.workable.com/bank-of-jordan/j/F655B30758/",
       "applicationUrl": "https://apply.workable.com/bank-of-jordan/j/F655B30758/",
       "sourceUrl": "https://www.careers.sa/en/jobs/credit-analyst-bank-of-jordan-saudi-arabia-%D8%A8%D9%86%D9%83-%D8%A7%D9%84%D8%A3%D8%B1%D8%AF%D9%86-527a6de2",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-14T19:34:12.748Z"
+      "expiresAt": "2026-12-15T02:29:54.080Z"
     },
     {
       "id": "careers-sa:senior-ai-engineer-agentic-ai-architect-code-ninja-dd50e04a",
@@ -89,14 +89,14 @@
       "city": "Riyadh",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-11-30T19:34:12.748Z",
+      "publishedAt": "2026-12-01T02:29:54.080Z",
       "source": "Careers.sa employer listing",
       "url": "https://apply.workable.com/codeninjapk/j/A454C5E28C/",
       "applicationUrl": "https://apply.workable.com/codeninjapk/j/A454C5E28C/",
       "sourceUrl": "https://www.careers.sa/en/jobs/senior-ai-engineer-agentic-ai-architect-code-ninja-dd50e04a",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-14T19:34:12.748Z"
+      "expiresAt": "2026-12-15T02:29:54.080Z"
     },
     {
       "id": "careers-sa:senior-product-manager-foodics-a4526f84",
@@ -106,14 +106,14 @@
       "city": "Senior Product Manager at Foodics",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-11-30T19:34:12.748Z",
+      "publishedAt": "2026-12-01T02:29:54.080Z",
       "source": "Careers.sa employer listing",
       "url": "https://apply.workable.com/foodics/j/085AB927AD/",
       "applicationUrl": "https://apply.workable.com/foodics/j/085AB927AD/",
       "sourceUrl": "https://www.careers.sa/en/jobs/senior-product-manager-foodics-a4526f84",
       "eligibility": "Saudi nationals",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-14T19:34:12.748Z"
+      "expiresAt": "2026-12-15T02:29:54.080Z"
     },
     {
       "id": "careers-sa:project-manager-hanmiglobal-saudi-af828ad6",
@@ -123,14 +123,14 @@
       "city": "Riyadh",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-11-30T19:34:12.748Z",
+      "publishedAt": "2026-12-01T02:29:54.080Z",
       "source": "Careers.sa employer listing",
       "url": "https://apply.workable.com/hanmiglobal-saudi/j/7F89D38367/",
       "applicationUrl": "https://apply.workable.com/hanmiglobal-saudi/j/7F89D38367/",
       "sourceUrl": "https://www.careers.sa/en/jobs/project-manager-hanmiglobal-saudi-af828ad6",
       "eligibility": "Saudi nationals",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-14T19:34:12.748Z"
+      "expiresAt": "2026-12-15T02:29:54.080Z"
     },
     {
       "id": "careers-sa:planning-and-scheduling-manager-hanmiglobal-saudi-065fcfa7",
@@ -140,14 +140,14 @@
       "city": "Riyadh",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-11-30T19:34:12.748Z",
+      "publishedAt": "2026-12-01T02:29:54.080Z",
       "source": "Careers.sa employer listing",
       "url": "https://apply.workable.com/hanmiglobal-saudi/j/9831BE4D3C/",
       "applicationUrl": "https://apply.workable.com/hanmiglobal-saudi/j/9831BE4D3C/",
       "sourceUrl": "https://www.careers.sa/en/jobs/planning-and-scheduling-manager-hanmiglobal-saudi-065fcfa7",
       "eligibility": "Saudi nationals",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-14T19:34:12.748Z"
+      "expiresAt": "2026-12-15T02:29:54.080Z"
     },
     {
       "id": "careers-sa:interface-manager-saudi-national-hanmiglobal-saudi-52517d47",
@@ -157,14 +157,14 @@
       "city": "Riyadh",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-11-30T19:34:12.748Z",
+      "publishedAt": "2026-12-01T02:29:54.080Z",
       "source": "Careers.sa employer listing",
       "url": "https://apply.workable.com/hanmiglobal-saudi/j/C3F75552FD/",
       "applicationUrl": "https://apply.workable.com/hanmiglobal-saudi/j/C3F75552FD/",
       "sourceUrl": "https://www.careers.sa/en/jobs/interface-manager-saudi-national-hanmiglobal-saudi-52517d47",
       "eligibility": "Saudi nationals",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-14T19:34:12.748Z"
+      "expiresAt": "2026-12-15T02:29:54.080Z"
     },
     {
       "id": "careers-sa:senior-water-engineering-manager-jasara-program-management-company-92f970d4",
@@ -174,14 +174,14 @@
       "city": "Saudi Arabia",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-11-30T19:34:12.748Z",
+      "publishedAt": "2026-12-01T02:29:54.080Z",
       "source": "Careers.sa employer listing",
       "url": "https://apply.workable.com/jasarapmc/j/F3BE5D64AB/",
       "applicationUrl": "https://apply.workable.com/jasarapmc/j/F3BE5D64AB/",
       "sourceUrl": "https://www.careers.sa/en/jobs/senior-water-engineering-manager-jasara-program-management-company-92f970d4",
       "eligibility": "Saudi nationals",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-14T19:34:12.748Z"
+      "expiresAt": "2026-12-15T02:29:54.080Z"
     },
     {
       "id": "careers-sa:data-management-senior-specialist-masterworks-51a1f47e",
@@ -191,14 +191,14 @@
       "city": "Riyadh",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-11-30T19:34:12.748Z",
+      "publishedAt": "2026-12-01T02:29:54.080Z",
       "source": "Careers.sa employer listing",
       "url": "https://apply.workable.com/masterworksco/j/38CEDC8E38/",
       "applicationUrl": "https://apply.workable.com/masterworksco/j/38CEDC8E38/",
       "sourceUrl": "https://www.careers.sa/en/jobs/data-management-senior-specialist-masterworks-51a1f47e",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-14T19:34:12.748Z"
+      "expiresAt": "2026-12-15T02:29:54.080Z"
     },
     {
       "id": "careers-sa:bi-developer-masterworks-d164911a",
@@ -208,14 +208,14 @@
       "city": "Riyadh",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-11-30T19:34:12.748Z",
+      "publishedAt": "2026-12-01T02:29:54.080Z",
       "source": "Careers.sa employer listing",
       "url": "https://apply.workable.com/masterworksco/j/CB6BDFD20A/",
       "applicationUrl": "https://apply.workable.com/masterworksco/j/CB6BDFD20A/",
       "sourceUrl": "https://www.careers.sa/en/jobs/bi-developer-masterworks-d164911a",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-14T19:34:12.748Z"
+      "expiresAt": "2026-12-15T02:29:54.080Z"
     },
     {
       "id": "careers-sa:ai-business-development-specialist-masterworks-f00b935e",
@@ -225,14 +225,14 @@
       "city": "Riyadh",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-11-30T19:34:12.748Z",
+      "publishedAt": "2026-12-01T02:29:54.080Z",
       "source": "Careers.sa employer listing",
       "url": "https://apply.workable.com/masterworksco/j/EBF751692E/",
       "applicationUrl": "https://apply.workable.com/masterworksco/j/EBF751692E/",
       "sourceUrl": "https://www.careers.sa/en/jobs/ai-business-development-specialist-masterworks-f00b935e",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-14T19:34:12.748Z"
+      "expiresAt": "2026-12-15T02:29:54.080Z"
     },
     {
       "id": "careers-sa:director-design-golf-req1836-qiddiya-85d67e40",
@@ -242,14 +242,14 @@
       "city": "Riyadh",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-11-30T19:34:12.748Z",
+      "publishedAt": "2026-12-01T02:29:54.080Z",
       "source": "Careers.sa employer listing",
       "url": "https://apply.workable.com/qiddiya-investment-company-1/j/4EEF2F87FF/",
       "applicationUrl": "https://apply.workable.com/qiddiya-investment-company-1/j/4EEF2F87FF/",
       "sourceUrl": "https://www.careers.sa/en/jobs/director-design-golf-req1836-qiddiya-85d67e40",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-14T19:34:12.748Z"
+      "expiresAt": "2026-12-15T02:29:54.080Z"
     },
     {
       "id": "careers-sa:telecom-engineer-hanmiglobal-saudi-421d4e22",
@@ -4927,23 +4927,6 @@
       "expiresAt": "2026-12-03T23:59:59.000Z"
     },
     {
-      "id": "yemenhr:5042",
-      "title": "مدير مبيعات ​",
-      "organization": "هاب مارت Hub Mart",
-      "location": "عدن, Yemen",
-      "city": "عدن",
-      "country": "Yemen",
-      "countryCode": "YE",
-      "publishedAt": "2026-11-19T23:59:59.000Z",
-      "deadline": "30 نوفمبر 2026",
-      "source": "YemenHR public jobs channel",
-      "url": "https://eoi-ye.com/jobs/22128/",
-      "applicationUrl": "https://eoi-ye.com/jobs/22128/",
-      "sourceUrl": "https://t.me/hr_yemen/5042",
-      "summaryAr": "",
-      "expiresAt": "2026-11-30T23:59:59.000Z"
-    },
-    {
       "id": "yemenhr:5044",
       "title": "Field WASH Project Coordinator",
       "organization": "NAHR",
@@ -4959,40 +4942,6 @@
       "sourceUrl": "https://t.me/hr_yemen/5044",
       "summaryAr": "",
       "expiresAt": "2026-12-03T23:59:59.000Z"
-    },
-    {
-      "id": "yemenhr:5051",
-      "title": "Medical Warehouse Quality Assurance Officer (801129)",
-      "organization": "International Committee of the Red Cross",
-      "location": "Sanaa, Yemen",
-      "city": "Sanaa",
-      "country": "Yemen",
-      "countryCode": "YE",
-      "publishedAt": "2026-11-19T23:59:59.000Z",
-      "deadline": "30 نوفمبر 2026",
-      "source": "YemenHR public jobs channel",
-      "url": "https://www.unjobnet.org/jobs/detail/icrc-medical-warehouse-quality-assurance-officer-801129-90770825",
-      "applicationUrl": "https://www.unjobnet.org/jobs/detail/icrc-medical-warehouse-quality-assurance-officer-801129-90770825",
-      "sourceUrl": "https://t.me/hr_yemen/5051",
-      "summaryAr": "",
-      "expiresAt": "2026-11-30T23:59:59.000Z"
-    },
-    {
-      "id": "yemenhr:5039",
-      "title": "قائمة العمال الاحتياطيين",
-      "organization": "MSF",
-      "location": "Aden, Yemen",
-      "city": "Aden",
-      "country": "Yemen",
-      "countryCode": "YE",
-      "publishedAt": "2026-11-18T23:59:59.000Z",
-      "deadline": "30 نوفمبر 2026",
-      "source": "YemenHR public jobs channel",
-      "url": "https://yemenhr.com/jobs/kaym-alaamal-alahtyatyyn-msf-aden-0f72c72f",
-      "applicationUrl": "https://yemenhr.com/jobs/kaym-alaamal-alahtyatyyn-msf-aden-0f72c72f",
-      "sourceUrl": "https://t.me/hr_yemen/5039",
-      "summaryAr": "",
-      "expiresAt": "2026-11-30T23:59:59.000Z"
     },
     {
       "id": "yemenhr:5040",
