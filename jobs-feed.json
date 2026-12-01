@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-01T08:59:26.093Z",
+  "fetchedAt": "2026-12-01T14:37:19.997Z",
   "refreshedBy": "GitHub Actions six-hour jobs refresh",
   "sources": [
     {
@@ -99,6 +99,40 @@
       "expiresAt": "2026-12-07T23:59:59.000Z"
     },
     {
+      "id": "yemenhr:5096",
+      "title": "Construction Manager",
+      "organization": "MSF",
+      "location": "Ibb, Yemen",
+      "city": "Ibb",
+      "country": "Yemen",
+      "countryCode": "YE",
+      "publishedAt": "2026-12-01T23:59:59.000Z",
+      "deadline": "09 ديسمبر 2026",
+      "source": "YemenHR public jobs channel",
+      "url": "https://yemenhr.com/jobs/construction-manager-msf-ibb-22c807de",
+      "applicationUrl": "https://yemenhr.com/jobs/construction-manager-msf-ibb-22c807de",
+      "sourceUrl": "https://t.me/hr_yemen/5096",
+      "summaryAr": "",
+      "expiresAt": "2026-12-09T23:59:59.000Z"
+    },
+    {
+      "id": "yemenhr:5097",
+      "title": "فرص عمل في إحدى شركات المقاولات في السعودية",
+      "organization": "كوادر للتوظيف والاستشارات",
+      "location": "اليمن, Yemen",
+      "city": "اليمن",
+      "country": "Yemen",
+      "countryCode": "YE",
+      "publishedAt": "2026-12-01T23:59:59.000Z",
+      "deadline": "07 ديسمبر 2026",
+      "source": "YemenHR public jobs channel",
+      "url": "https://eoi-ye.com/jobs/22147/",
+      "applicationUrl": "https://eoi-ye.com/jobs/22147/",
+      "sourceUrl": "https://t.me/hr_yemen/5097",
+      "summaryAr": "",
+      "expiresAt": "2026-12-07T23:59:59.000Z"
+    },
+    {
       "id": "careers-sa:associate-erm-patient-safety-professional-johns-hopkins-aramco-healthc-2926d80a",
       "title": "Associate Erm & Patient Safety Professional",
       "organization": "Johns Hopkins Aramco Healthcare    Johns Hopkins Aramco Healthcare",
@@ -106,14 +140,14 @@
       "city": "Dhahran",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-01T08:59:26.093Z",
+      "publishedAt": "2026-12-01T14:37:19.997Z",
       "source": "Careers.sa employer listing",
       "url": "https://careers.jhah.com/job/Dhahran-ASSOCIATE-ERM-&amp;-PATIENT-SAFETY-PROFESSIONAL_/857146123/",
       "applicationUrl": "https://careers.jhah.com/job/Dhahran-ASSOCIATE-ERM-&amp;-PATIENT-SAFETY-PROFESSIONAL_/857146123/",
       "sourceUrl": "https://www.careers.sa/en/jobs/associate-erm-patient-safety-professional-johns-hopkins-aramco-healthc-2926d80a",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-15T08:59:26.093Z"
+      "expiresAt": "2026-12-15T14:37:19.997Z"
     },
     {
       "id": "careers-sa:senior-billing-and-claims-representative-johns-hopkins-aramco-healthca-7f6b9826",
@@ -123,14 +157,14 @@
       "city": "Dhahran",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-01T08:59:26.093Z",
+      "publishedAt": "2026-12-01T14:37:19.997Z",
       "source": "Careers.sa employer listing",
       "url": "https://careers.jhah.com/job/Dhahran-SENIOR-BILLING-AND-CLAIMS-REPRESENTATIVE_/857300823/",
       "applicationUrl": "https://careers.jhah.com/job/Dhahran-SENIOR-BILLING-AND-CLAIMS-REPRESENTATIVE_/857300823/",
       "sourceUrl": "https://www.careers.sa/en/jobs/senior-billing-and-claims-representative-johns-hopkins-aramco-healthca-7f6b9826",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-15T08:59:26.093Z"
+      "expiresAt": "2026-12-15T14:37:19.997Z"
     },
     {
       "id": "careers-sa:procurement-supervisor-elegancia-arabia-trading-3128dc3d",
@@ -140,14 +174,14 @@
       "city": "KSA",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-01T08:59:26.093Z",
+      "publishedAt": "2026-12-01T14:37:19.997Z",
       "source": "Careers.sa employer listing",
       "url": "https://careers.powerholding-intl.com/Estithmar-Careers/job/KSA-Procurement-Supervisor/1376414757/",
       "applicationUrl": "https://careers.powerholding-intl.com/Estithmar-Careers/job/KSA-Procurement-Supervisor/1376414757/",
       "sourceUrl": "https://www.careers.sa/en/jobs/procurement-supervisor-elegancia-arabia-trading-3128dc3d",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-15T08:59:26.093Z"
+      "expiresAt": "2026-12-15T14:37:19.997Z"
     },
     {
       "id": "careers-sa:document-controller-agility-ksa-5083ce70",
@@ -5095,40 +5129,6 @@
       "eligibility": "Saudi nationals",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
       "expiresAt": "2026-12-06T11:03:13.941Z"
-    },
-    {
-      "id": "careers-sa:project-coordinator-saudi-national-parsons-corporation-e9db24a2",
-      "title": "Project Coordinator",
-      "organization": "Parsons Corporation    Parsons Corporation",
-      "location": "Yanbu, Saudi Arabia",
-      "city": "Yanbu",
-      "country": "Saudi Arabia",
-      "countryCode": "SA",
-      "publishedAt": "2026-11-21T00:00:00.000Z",
-      "source": "Careers.sa employer listing",
-      "url": "https://parsons.wd5.myworkdayjobs.com/en-US/Search/job/SA---Yanbu/Project-Coordinator--Saudi-National-_R186000",
-      "applicationUrl": "https://parsons.wd5.myworkdayjobs.com/en-US/Search/job/SA---Yanbu/Project-Coordinator--Saudi-National-_R186000",
-      "sourceUrl": "https://www.careers.sa/en/jobs/project-coordinator-saudi-national-parsons-corporation-e9db24a2",
-      "eligibility": "Saudi nationals",
-      "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-06T11:03:13.941Z"
-    },
-    {
-      "id": "yemenhr:5052",
-      "title": "Logistics Officer",
-      "organization": "Food and Agriculture Organization",
-      "location": "Aden, Yemen",
-      "city": "Aden",
-      "country": "Yemen",
-      "countryCode": "YE",
-      "publishedAt": "2026-11-20T23:59:59.000Z",
-      "deadline": "11 ديسمبر 2026",
-      "source": "YemenHR public jobs channel",
-      "url": "https://www.unjobnet.org/jobs/detail/fao-logistics-officer-90797488",
-      "applicationUrl": "https://www.unjobnet.org/jobs/detail/fao-logistics-officer-90797488",
-      "sourceUrl": "https://t.me/hr_yemen/5052",
-      "summaryAr": "",
-      "expiresAt": "2026-12-11T23:59:59.000Z"
     }
   ]
 }
