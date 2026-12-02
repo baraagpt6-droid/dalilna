@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-02T02:48:52.747Z",
+  "fetchedAt": "2026-12-02T08:59:44.572Z",
   "refreshedBy": "GitHub Actions six-hour jobs refresh",
   "sources": [
     {
@@ -13,7 +13,7 @@
       "name": "YemenHR public channel",
       "url": "https://t.me/s/hr_yemen",
       "status": "ok",
-      "count": 18
+      "count": 19
     },
     {
       "name": "Careers.sa public listings",
@@ -31,6 +31,23 @@
   ],
   "items": [
     {
+      "id": "yemenhr:5111",
+      "title": "محاسب",
+      "organization": "Modern Al-Salam Co",
+      "location": "Dhamar, Yemen",
+      "city": "Dhamar",
+      "country": "Yemen",
+      "countryCode": "YE",
+      "publishedAt": "2026-12-02T23:59:59.000Z",
+      "deadline": "16 ديسمبر 2026",
+      "source": "YemenHR public jobs channel",
+      "url": "https://yemenhr.com/jobs/mhasb-modern-al-salam-co-dhamar-4873f25c",
+      "applicationUrl": "https://yemenhr.com/jobs/mhasb-modern-al-salam-co-dhamar-4873f25c",
+      "sourceUrl": "https://t.me/hr_yemen/5111",
+      "summaryAr": "",
+      "expiresAt": "2026-12-16T23:59:59.000Z"
+    },
+    {
       "id": "careers-sa:associate-erm-patient-safety-professional-johns-hopkins-aramco-healthc-2926d80a",
       "title": "Associate Erm & Patient Safety Professional",
       "organization": "Johns Hopkins Aramco Healthcare    Johns Hopkins Aramco Healthcare",
@@ -38,14 +55,14 @@
       "city": "Dhahran",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-02T02:48:52.747Z",
+      "publishedAt": "2026-12-02T08:59:44.572Z",
       "source": "Careers.sa employer listing",
       "url": "https://careers.jhah.com/job/Dhahran-ASSOCIATE-ERM-&amp;-PATIENT-SAFETY-PROFESSIONAL_/857146123/",
       "applicationUrl": "https://careers.jhah.com/job/Dhahran-ASSOCIATE-ERM-&amp;-PATIENT-SAFETY-PROFESSIONAL_/857146123/",
       "sourceUrl": "https://www.careers.sa/en/jobs/associate-erm-patient-safety-professional-johns-hopkins-aramco-healthc-2926d80a",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-16T02:48:52.747Z"
+      "expiresAt": "2026-12-16T08:59:44.572Z"
     },
     {
       "id": "careers-sa:senior-billing-and-claims-representative-johns-hopkins-aramco-healthca-7f6b9826",
@@ -55,14 +72,14 @@
       "city": "Dhahran",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-02T02:48:52.747Z",
+      "publishedAt": "2026-12-02T08:59:44.572Z",
       "source": "Careers.sa employer listing",
       "url": "https://careers.jhah.com/job/Dhahran-SENIOR-BILLING-AND-CLAIMS-REPRESENTATIVE_/857300823/",
       "applicationUrl": "https://careers.jhah.com/job/Dhahran-SENIOR-BILLING-AND-CLAIMS-REPRESENTATIVE_/857300823/",
       "sourceUrl": "https://www.careers.sa/en/jobs/senior-billing-and-claims-representative-johns-hopkins-aramco-healthca-7f6b9826",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-16T02:48:52.747Z"
+      "expiresAt": "2026-12-16T08:59:44.572Z"
     },
     {
       "id": "careers-sa:procurement-supervisor-elegancia-arabia-trading-3128dc3d",
@@ -72,14 +89,14 @@
       "city": "KSA",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-02T02:48:52.747Z",
+      "publishedAt": "2026-12-02T08:59:44.572Z",
       "source": "Careers.sa employer listing",
       "url": "https://careers.powerholding-intl.com/Estithmar-Careers/job/KSA-Procurement-Supervisor/1376414757/",
       "applicationUrl": "https://careers.powerholding-intl.com/Estithmar-Careers/job/KSA-Procurement-Supervisor/1376414757/",
       "sourceUrl": "https://www.careers.sa/en/jobs/procurement-supervisor-elegancia-arabia-trading-3128dc3d",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-16T02:48:52.747Z"
+      "expiresAt": "2026-12-16T08:59:44.572Z"
     },
     {
       "id": "yemenhr:5092",
@@ -386,6 +403,40 @@
       "sourceUrl": "https://t.me/hr_yemen/5110",
       "summaryAr": "",
       "expiresAt": "2026-12-15T23:59:59.000Z"
+    },
+    {
+      "id": "yemenhr:5112",
+      "title": "Emergency Food Assistance Assistant (4)",
+      "organization": "YDH",
+      "location": "Taiz, Yemen",
+      "city": "Taiz",
+      "country": "Yemen",
+      "countryCode": "YE",
+      "publishedAt": "2026-12-01T23:59:59.000Z",
+      "deadline": "06 ديسمبر 2026",
+      "source": "YemenHR public jobs channel",
+      "url": "https://yemenhr.com/jobs/emergency-food-assistance-assistant-4-ydh-taiz-83430393",
+      "applicationUrl": "https://yemenhr.com/jobs/emergency-food-assistance-assistant-4-ydh-taiz-83430393",
+      "sourceUrl": "https://t.me/hr_yemen/5112",
+      "summaryAr": "",
+      "expiresAt": "2026-12-06T23:59:59.000Z"
+    },
+    {
+      "id": "yemenhr:5113",
+      "title": "Emergency Food Assistance Field Officer (2)",
+      "organization": "YDH",
+      "location": "Taiz, Yemen",
+      "city": "Taiz",
+      "country": "Yemen",
+      "countryCode": "YE",
+      "publishedAt": "2026-12-01T23:59:59.000Z",
+      "deadline": "06 ديسمبر 2026",
+      "source": "YemenHR public jobs channel",
+      "url": "https://yemenhr.com/jobs/emergency-food-assistance-field-officer-2-ydh-taiz-81ca754c",
+      "applicationUrl": "https://yemenhr.com/jobs/emergency-food-assistance-field-officer-2-ydh-taiz-81ca754c",
+      "sourceUrl": "https://t.me/hr_yemen/5113",
+      "summaryAr": "",
+      "expiresAt": "2026-12-06T23:59:59.000Z"
     },
     {
       "id": "careers-sa:document-controller-agility-ksa-5083ce70",
@@ -5078,57 +5129,6 @@
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
       "expiresAt": "2026-12-06T11:03:13.941Z"
-    },
-    {
-      "id": "careers-sa:vts-operator-boskalis-4a36a7da",
-      "title": "VTS Operator",
-      "organization": "Boskalis    Boskalis",
-      "location": "Saudi Arabia",
-      "city": "Saudi Arabia",
-      "country": "Saudi Arabia",
-      "countryCode": "SA",
-      "publishedAt": "2026-11-22T11:03:13.941Z",
-      "source": "Careers.sa employer listing",
-      "url": "https://jobs.smartrecruiters.com/Boskalis/744000162690496",
-      "applicationUrl": "https://jobs.smartrecruiters.com/Boskalis/744000162690496",
-      "sourceUrl": "https://www.careers.sa/en/jobs/vts-operator-boskalis-4a36a7da",
-      "eligibility": "",
-      "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-06T11:03:13.941Z"
-    },
-    {
-      "id": "careers-sa:riyadh-trainee-saudi-xerox-agencies-company-d96afae2",
-      "title": "Riyadh Trainee",
-      "organization": "Saudi Xerox Agencies Company    Saudi Xerox Agencies Company",
-      "location": "Saudi Arabia",
-      "city": "Saudi Arabia",
-      "country": "Saudi Arabia",
-      "countryCode": "SA",
-      "publishedAt": "2026-11-22T00:00:00.000Z",
-      "source": "Careers.sa employer listing",
-      "url": "https://olayancareer.com/job/Riyadh-Trainee/1368546623/",
-      "applicationUrl": "https://olayancareer.com/job/Riyadh-Trainee/1368546623/",
-      "sourceUrl": "https://www.careers.sa/en/jobs/riyadh-trainee-saudi-xerox-agencies-company-d96afae2",
-      "eligibility": "",
-      "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-07T01:46:30.676Z"
-    },
-    {
-      "id": "careers-sa:riyadh-production-section-manager-power-transformers-alfanar-electric--c20c6ac5",
-      "title": "Riyadh Production Section Manager, Power Transformers alfanar Electric",
-      "organization": "Alfanar    Alfanar",
-      "location": "Riyadh, Saudi Arabia",
-      "city": "Riyadh",
-      "country": "Saudi Arabia",
-      "countryCode": "SA",
-      "publishedAt": "2026-11-22T00:00:00.000Z",
-      "source": "Careers.sa employer listing",
-      "url": "https://jobs.alfanar.com/alfanar/job/Riyadh-Production-Section-Manager%2C-Power-Transformers-alfanar-Electric/1459509733/",
-      "applicationUrl": "https://jobs.alfanar.com/alfanar/job/Riyadh-Production-Section-Manager%2C-Power-Transformers-alfanar-Electric/1459509733/",
-      "sourceUrl": "https://www.careers.sa/en/jobs/riyadh-production-section-manager-power-transformers-alfanar-electric--c20c6ac5",
-      "eligibility": "",
-      "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-07T01:46:30.676Z"
     }
   ]
 }
