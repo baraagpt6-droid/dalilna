@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-03T09:08:07.748Z",
+  "fetchedAt": "2026-12-03T14:50:20.519Z",
   "refreshedBy": "GitHub Actions six-hour jobs refresh",
   "sources": [
     {
@@ -63,6 +63,40 @@
       "sourceUrl": "https://t.me/hr_yemen/5122",
       "summaryAr": "",
       "expiresAt": "2026-12-10T23:59:59.000Z"
+    },
+    {
+      "id": "yemenhr:5123",
+      "title": "Logistics and Supply Manager – Aden",
+      "organization": "INTERSOS",
+      "location": "Aden, Yemen",
+      "city": "Aden",
+      "country": "Yemen",
+      "countryCode": "YE",
+      "publishedAt": "2026-12-03T23:59:59.000Z",
+      "deadline": "12 ديسمبر 2026",
+      "source": "YemenHR public jobs channel",
+      "url": "https://yemenhr.com/jobs/logistics-and-supply-manager-aden-intersos-aden-d208a9d4",
+      "applicationUrl": "https://yemenhr.com/jobs/logistics-and-supply-manager-aden-intersos-aden-d208a9d4",
+      "sourceUrl": "https://t.me/hr_yemen/5123",
+      "summaryAr": "",
+      "expiresAt": "2026-12-12T23:59:59.000Z"
+    },
+    {
+      "id": "yemenhr:5124",
+      "title": "Projects and Proposal Development Manager",
+      "organization": "TFD",
+      "location": "Aden, Yemen",
+      "city": "Aden",
+      "country": "Yemen",
+      "countryCode": "YE",
+      "publishedAt": "2026-12-03T23:59:59.000Z",
+      "deadline": "17 ديسمبر 2026",
+      "source": "YemenHR public jobs channel",
+      "url": "https://yemenhr.com/jobs/projects-and-proposal-development-manager-tfd-aden-43a1050f",
+      "applicationUrl": "https://yemenhr.com/jobs/projects-and-proposal-development-manager-tfd-aden-43a1050f",
+      "sourceUrl": "https://t.me/hr_yemen/5124",
+      "summaryAr": "",
+      "expiresAt": "2026-12-17T23:59:59.000Z"
     },
     {
       "id": "yemenhr:5111",
@@ -5095,40 +5129,6 @@
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
       "expiresAt": "2026-12-07T13:51:05.812Z"
-    },
-    {
-      "id": "careers-sa:senior-manager-tse-and-wastewater-su7-qiddiya-07f84514",
-      "title": "Senior Manager - TSE and Wastewater SU7",
-      "organization": "Qiddiya    Qiddiya",
-      "location": "Riyadh, Saudi Arabia",
-      "city": "Riyadh",
-      "country": "Saudi Arabia",
-      "countryCode": "SA",
-      "publishedAt": "2026-11-23T13:51:05.812Z",
-      "source": "Careers.sa employer listing",
-      "url": "https://apply.workable.com/qiddiya-investment-company-1/j/24B2B7B129/",
-      "applicationUrl": "https://apply.workable.com/qiddiya-investment-company-1/j/24B2B7B129/",
-      "sourceUrl": "https://www.careers.sa/en/jobs/senior-manager-tse-and-wastewater-su7-qiddiya-07f84514",
-      "eligibility": "",
-      "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-07T13:51:05.812Z"
-    },
-    {
-      "id": "careers-sa:riyadh-mergers-acquisitions-senior-manager-ey-parthenon-riyadh-11391-e-4174db91",
-      "title": "Riyadh Mergers & Acquisitions Senior Manager EY Parthenon Riyadh",
-      "organization": "EY MENA (KSA)    EY MENA (KSA)",
-      "location": "Riyadh, Saudi Arabia",
-      "city": "Riyadh",
-      "country": "Saudi Arabia",
-      "countryCode": "SA",
-      "publishedAt": "2026-11-23T00:00:00.000Z",
-      "source": "Careers.sa employer listing",
-      "url": "https://careers.ey.com/ey/job/Riyadh-Mergers-&amp;amp;-Acquisitions-Senior-Manager-EY-Parthenon-Riyadh-11391/1459520733/",
-      "applicationUrl": "https://careers.ey.com/ey/job/Riyadh-Mergers-&amp;amp;-Acquisitions-Senior-Manager-EY-Parthenon-Riyadh-11391/1459520733/",
-      "sourceUrl": "https://www.careers.sa/en/jobs/riyadh-mergers-acquisitions-senior-manager-ey-parthenon-riyadh-11391-e-4174db91",
-      "eligibility": "",
-      "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-07T01:46:30.676Z"
     }
   ]
 }
