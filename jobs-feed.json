@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-03T03:00:29.375Z",
+  "fetchedAt": "2026-12-03T09:08:07.748Z",
   "refreshedBy": "GitHub Actions six-hour jobs refresh",
   "sources": [
     {
@@ -30,6 +30,40 @@
     }
   ],
   "items": [
+    {
+      "id": "yemenhr:5121",
+      "title": "CIVIL Society Department Manager",
+      "organization": "ASF",
+      "location": "Aden, Yemen",
+      "city": "Aden",
+      "country": "Yemen",
+      "countryCode": "YE",
+      "publishedAt": "2026-12-03T23:59:59.000Z",
+      "deadline": "16 ديسمبر 2026",
+      "source": "YemenHR public jobs channel",
+      "url": "https://yemenhr.com/jobs/civil-society-department-manager-asf-aden-279ebfdb",
+      "applicationUrl": "https://yemenhr.com/jobs/civil-society-department-manager-asf-aden-279ebfdb",
+      "sourceUrl": "https://t.me/hr_yemen/5121",
+      "summaryAr": "",
+      "expiresAt": "2026-12-16T23:59:59.000Z"
+    },
+    {
+      "id": "yemenhr:5122",
+      "title": "Supply Chain Supervisor",
+      "organization": "MSF",
+      "location": "Aden, Yemen",
+      "city": "Aden",
+      "country": "Yemen",
+      "countryCode": "YE",
+      "publishedAt": "2026-12-03T23:59:59.000Z",
+      "deadline": "10 ديسمبر 2026",
+      "source": "YemenHR public jobs channel",
+      "url": "https://yemenhr.com/jobs/supply-chain-supervisor-msf-aden-a4772bcc",
+      "applicationUrl": "https://yemenhr.com/jobs/supply-chain-supervisor-msf-aden-a4772bcc",
+      "sourceUrl": "https://t.me/hr_yemen/5122",
+      "summaryAr": "",
+      "expiresAt": "2026-12-10T23:59:59.000Z"
+    },
     {
       "id": "yemenhr:5111",
       "title": "محاسب",
@@ -5095,40 +5129,6 @@
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
       "expiresAt": "2026-12-07T01:46:30.676Z"
-    },
-    {
-      "id": "careers-sa:p1-7753542-0-marriott-ksa-f0b05b20",
-      "title": "Jeddah",
-      "organization": "Marriott (KSA)    Marriott (KSA)",
-      "location": "Jeddah, Saudi Arabia",
-      "city": "Jeddah",
-      "country": "Saudi Arabia",
-      "countryCode": "SA",
-      "publishedAt": "2026-11-23T00:00:00.000Z",
-      "source": "Careers.sa employer listing",
-      "url": "https://careers.marriott.com/pastry-commis-the-jeddah-edition/job/P1-7753542-0",
-      "applicationUrl": "https://careers.marriott.com/pastry-commis-the-jeddah-edition/job/P1-7753542-0",
-      "sourceUrl": "https://www.careers.sa/en/jobs/p1-7753542-0-marriott-ksa-f0b05b20",
-      "eligibility": "Saudi nationals",
-      "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-07T01:46:30.676Z"
-    },
-    {
-      "id": "careers-sa:qa-qc-engineer-mep-parsons-corporation-7a5e2a9d",
-      "title": "QA/QC Engineer (MEP)",
-      "organization": "Parsons Corporation    Parsons Corporation",
-      "location": "Al Khobar, Saudi Arabia",
-      "city": "Al Khobar",
-      "country": "Saudi Arabia",
-      "countryCode": "SA",
-      "publishedAt": "2026-11-23T00:00:00.000Z",
-      "source": "Careers.sa employer listing",
-      "url": "https://parsons.wd5.myworkdayjobs.com/en-US/Search/job/SA---Al-Khobar/QA-QC-Engineer--MEP-_R188535",
-      "applicationUrl": "https://parsons.wd5.myworkdayjobs.com/en-US/Search/job/SA---Al-Khobar/QA-QC-Engineer--MEP-_R188535",
-      "sourceUrl": "https://www.careers.sa/en/jobs/qa-qc-engineer-mep-parsons-corporation-7a5e2a9d",
-      "eligibility": "Saudi nationals",
-      "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-07T19:28:54.847Z"
     }
   ]
 }
