@@ -13,14 +13,14 @@
     "Foursquare Open Places (optional portal export)"
   ],
   "generatedAt": "2026-11-23T00:00:00Z",
-  "catalogGeneratedAt": "2026-12-06T12:51:51.213717+00:00",
+  "catalogGeneratedAt": "2026-12-06T18:43:22.644044+00:00",
   "sourceCounts": {
     "OpenStreetMap": 17046,
     "Overture Maps": 15386,
     "Foursquare Open Places (via Overture)": 4
   },
   "osmDatasetSource": "Geofabrik latest Yemen extract",
-  "updatedAt": "2026-12-06T12:51:52.574046+00:00",
+  "updatedAt": "2026-12-06T18:43:24.358296+00:00",
   "marketPriceGuideVersion": 1,
   "marketPriceGuideUpdatedAt": "2026-11-23",
   "androidSigningMode": "persistent",
