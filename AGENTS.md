@@ -84,3 +84,24 @@ A direct push to `main` is allowed only when the project owner explicitly reques
 - Summarize checks with their actual outcomes and identify anything not verified.
 - State the commit/PR and deployment result accurately.
 - Keep all work within the Dalilna project boundary defined in this document.
+
+
+## 8. Local Windows workspace — Dalilna only
+
+The owner-designated Windows computer is BARAA, user BARAA\baraa. The exclusive local Dalilna checkout is:
+
+- Repository folder: C:\Projects\dalilna.
+- Local-only secrets/data vault: C:\Projects\_Keys_Vault\Dalilna\. Keep secrets out of Git and outside the source tree. Do not copy credentials or data from another project into this vault.
+- Sync utility: C:\Projects\dalilna\scripts\auto_sync.ps1.
+- Silent launcher and log: %LOCALAPPDATA%\DalilnaApp\run_sync.vbs and %LOCALAPPDATA%\DalilnaApp\auto-sync.log.
+- Scheduled task: Dalilna_AutoSync, running as the signed-in standard user with least privilege and permitted to run on battery.
+- Startup shortcut: a Dalilna-only shortcut in the current user's Startup folder.
+- Desktop shortcuts: **مجلد مشروع تطبيق دليلنا** and **تحديث مجلد دليلنا الآن**.
+
+Never inspect, read, copy, change, or delete C:\Projects\hubaish-smart-guide, C:\Projects\_Keys_Vault\GooglePlay, or another project's paths. The existence of another project's files on the same computer does not grant access.
+
+The sync script must verify the exact repository root, remote URL, and main branch. It must inspect git status --porcelain --untracked-files=all before fetching or pulling. If the worktree contains any unignored local changes or untracked files, it must stop without fetching or pulling. Only a clean checkout may run git fetch origin main followed by git pull --ff-only origin main. Never stash, reset, checkout over, clean, or discard local work automatically.
+
+Keep local-only generated items excluded only in this checkout's .git/info/exclude; do not modify the shared .gitignore just to hide local files. Never use a blanket rule that hides all untracked files. Do not auto-merge remote branches; synchronize main only.
+
+The Android project under android/ is protected and read-only during the current Closed Testing period. Local inspection is permitted, but builds, signing, version changes, artifact generation for release, and uploads remain prohibited without the owner's explicit written authorization.
