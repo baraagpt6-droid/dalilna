@@ -127,9 +127,9 @@
 |---|---|
 | الجهاز | BARAA |
 | المستخدم | BARAA\baraa |
-| مجلد المستودع | C:\Projects\dalilna |
-| خزنة دليلنا المحلية | C:\Projects\_Keys_Vault\Dalilna\ |
-| سكريبت المزامنة | C:\Projects\dalilna\scripts\auto_sync.ps1 |
+| مجلد المستودع | C:\Dalilna_Project\dalilna |
+| خزنة دليلنا المحلية | C:\Dalilna_Project\_Keys_Vault\ |
+| سكريبت المزامنة | C:\Dalilna_Project\dalilna\scripts\auto_sync.ps1 |
 | المشغّل الصامت والسجل | %LOCALAPPDATA%\DalilnaApp\run_sync.vbs وauto-sync.log |
 | المهمة المجدولة | Dalilna_AutoSync |
 | التكرار | كل 15 دقيقة، بصلاحية المستخدم العادي، وتعمل على البطارية |
@@ -151,7 +151,7 @@
 
 ### سياسة المزامنة المحلية
 
-- تحقق قبل كل تشغيل من أن جذر Git هو C:\Projects\dalilna، وأن origin هو مستودع baraagpt6-droid/dalilna، وأن الفرع الحالي main.
+- تحقق قبل كل تشغيل من أن جذر Git هو C:\Dalilna_Project\dalilna، وأن origin هو مستودع baraagpt6-droid/dalilna، وأن الفرع الحالي main.
 - افحص git status --porcelain --untracked-files=all أولاً. إذا ظهر أي تعديل أو ملف غير متعقب غير مستثنى، أوقف المزامنة دون Fetch أو Pull ودون لمس الملفات.
 - عند نظافة المستودع فقط، نفّذ git fetch origin main ثم git pull --ff-only origin main.
 - لا تستخدم stash أو reset أو clean أو checkout قسرياً، ولا تدمج أي فرع جانبي تلقائياً.
@@ -160,3 +160,23 @@
 ### حالة Android والمتجر
 
 مجلد android/ جزء من مستودع دليلنا، ويجوز فحص إعداداته قراءة فقط للتأكد من ye.dalilna.app ونسخة 3.1.0 / versionCode 4129901. لا بناء ولا توقيع ولا تعديل ولا رفع APK/AAB، ولا تغيير في Google Play أو Closed Testing أو Production حتى يصدر إذن صريح من المالك بعد اكتمال فترة الاختبار.
+
+
+## 10. نقل محطة العمل المحلية — 7 ديسمبر 2026
+
+تم نقل بيئة دليلنا إلى جذر مستقل على الجهاز BARAA، مع إبقاء المشاريع الأخرى خارج نطاق الوصول.
+
+| العنصر | المسار أو الإعداد |
+|---|---|
+| جذر المشروع المستقل | C:\Dalilna_Project |
+| مستودع دليلنا | C:\Dalilna_Project\dalilna |
+| خزنة دليلنا المحلية | C:\Dalilna_Project\_Keys_Vault |
+| سكريبت المزامنة | C:\Dalilna_Project\dalilna\scripts\auto_sync.ps1 |
+| المشغّل الصامت والسجل | %LOCALAPPDATA%\DalilnaApp\run_sync.vbs وauto-sync.log |
+| المهمة المجدولة | Dalilna_AutoSync، كل 15 دقيقة، للمستخدم BARAA\baraa |
+| اختصار بدء التشغيل | Dalilna Auto Sync.lnk |
+| اختصارات سطح المكتب | مجلد مشروع تطبيق دليلنا وتحديث مجلد دليلنا الآن |
+
+تم نقل مجلد المستودع والخزنة فقط. اختفى المساران القديمان الخاصان بدليلنا، وبقي المجلد الأب C:\Projects\_Keys_Vault دون المساس بمحتوياته الأخرى. صلاحيات الخزنة محصورة في BARAA\baraa وSYSTEM وAdministrators. بقيت استثناءات الملفات المحلية في .git/info/exclude ولم يتغير .gitignore.
+
+لا تفتح أو تفحص أو تعدل C:\Projects\hubaish-smart-guide أو C:\Projects\_Keys_Vault\GooglePlay. المهمة المجدولة تستخدم PowerShell وWScript من المسار المستقل الجديد، وتبقى محمية بشرط نظافة Git والفرع main ووجهة origin المعتمدة.

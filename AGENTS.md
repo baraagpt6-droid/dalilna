@@ -90,9 +90,9 @@ A direct push to `main` is allowed only when the project owner explicitly reques
 
 The owner-designated Windows computer is BARAA, user BARAA\baraa. The exclusive local Dalilna checkout is:
 
-- Repository folder: C:\Projects\dalilna.
-- Local-only secrets/data vault: C:\Projects\_Keys_Vault\Dalilna\. Keep secrets out of Git and outside the source tree. Do not copy credentials or data from another project into this vault.
-- Sync utility: C:\Projects\dalilna\scripts\auto_sync.ps1.
+- Repository folder: C:\Dalilna_Project\dalilna.
+- Local-only secrets/data vault: C:\Dalilna_Project\_Keys_Vault\. Keep secrets out of Git and outside the source tree. Do not copy credentials or data from another project into this vault.
+- Sync utility: C:\Dalilna_Project\dalilna\scripts\auto_sync.ps1.
 - Silent launcher and log: %LOCALAPPDATA%\DalilnaApp\run_sync.vbs and %LOCALAPPDATA%\DalilnaApp\auto-sync.log.
 - Scheduled task: Dalilna_AutoSync, running as the signed-in standard user with least privilege and permitted to run on battery.
 - Startup shortcut: a Dalilna-only shortcut in the current user's Startup folder.
