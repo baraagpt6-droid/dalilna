@@ -104,7 +104,8 @@
       }, timeoutMs);
 
       try {
-        const response = await fetch(API + path, {
+        const apiUrl = API + path;
+        const apiFetchOptions = {
           cache: "no-store",
           ...requestOptions,
           signal: controller.signal,
@@ -112,7 +113,10 @@
             Accept: "application/json",
             ...(requestOptions.headers || {})
           }
-        });
+        };
+        const response = await (window.DalilnaOffline?.fetchWithCache
+          ? window.DalilnaOffline.fetchWithCache(apiUrl, apiFetchOptions)
+          : fetch(apiUrl, apiFetchOptions));
         const data = await response.json().catch(() => ({}));
         if (!response.ok) {
           const error = new Error(data.error || ("HTTP " + response.status));

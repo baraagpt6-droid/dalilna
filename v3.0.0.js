@@ -34,7 +34,7 @@
   }
   async function loadMarketplaceSaved(){
     const ids=readArray(KEYS.market).map(String),records=readMap(KEYS.marketRecords),missing=ids.filter(id=>!records[id]);if(!missing.length)return;
-    try{const base=String(window.DALILNA_API_BASE||"https://dalilna-live.onrender.com").replace(/\/$/,"");const response=await fetch(base+"/api/marketplace/listings?limit=100",{cache:"no-store",headers:{Accept:"application/json"}});if(!response.ok)return;const data=await response.json(),items=Array.isArray(data.items)?data.items:[];items.forEach(item=>{const id=String(item.id||item.listingId||"");if(missing.includes(id))records[id]=item;});write(KEYS.marketRecords,records);}catch(_){}
+    try{const base=String(window.DALILNA_API_BASE||"https://dalilna-live.onrender.com").replace(/\/$/,"");const url=base+"/api/marketplace/listings?limit=100";const options={cache:"no-store",headers:{Accept:"application/json"}};const response=await (window.DalilnaOffline?.fetchWithCache?window.DalilnaOffline.fetchWithCache(url,options):fetch(url,options));if(!response.ok)return;const data=await response.json(),items=Array.isArray(data.items)?data.items:[];items.forEach(item=>{const id=String(item.id||item.listingId||"");if(missing.includes(id))records[id]=item;});write(KEYS.marketRecords,records);}catch(_){}
   }
   function loadFeed(){
     if(!feedPromise)feedPromise=fetch("./jobs-feed.json",{cache:"no-store"}).then(r=>r.ok?r.json():{items:[]}).then(d=>{savedFeed=Array.isArray(d.items)?d.items:[];return savedFeed;}).catch(()=>{savedFeed=[];return savedFeed;});

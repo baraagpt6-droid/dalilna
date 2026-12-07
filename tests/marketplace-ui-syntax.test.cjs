@@ -14,14 +14,21 @@ test("smart search uses the local catalogue first and Nominatim as its live fall
  assert.ok(html.includes("/api/places/search"));
  assert.ok(!html.includes("/api/geoapify/search"));
 });
-test("Android and PWA assets remain aligned except for the Pages-only merchant profile manager",()=>{
- for(const name of ["index.html","sw.js","v3.0.0.js","v3.0.0.css","marketplace-client.js","regional-catalog-runtime.js","features-2.1.js","features-2.1.css","jobs-feed.json"])assert.equal(fs.readFileSync("android/app/src/main/assets/"+name,"utf8"),fs.readFileSync(name,"utf8"),name+" mismatch");
- const androidProfile=fs.readFileSync("android/app/src/main/assets/profile-manager.js","utf8");
- const pagesProfile=fs.readFileSync("profile-manager.js","utf8");
- assert.notEqual(androidProfile,pagesProfile,"The merchant profile hotfix must remain Pages-only until a future Android release.");
- assert.ok(pagesProfile.includes("تُحفظ بيانات المتجر محلياً على هذا الجهاز، وتخضع التعديلات المنشورة لمراجعة الإدارة لحماية حسابات التجار."));
- assert.ok(sw.includes('CACHE_PREFIX + "v3.1.0-ui-unified2"'));
- assert.ok(sw.includes("./profile-manager.js?v=3.1.0-ui-unified2"));
+test("PWA offline-first enhancements stay isolated from the protected Android WebView assets",()=>{
+ const androidIndex=fs.readFileSync("android/app/src/main/assets/index.html","utf8");
+ const androidSw=fs.readFileSync("android/app/src/main/assets/sw.js","utf8");
+ const androidManifest=JSON.parse(fs.readFileSync("android/app/src/main/assets/manifest.json","utf8"));
+ assert.ok(html.includes("./offline-data.js?v=3.1.0-offline2"));
+ assert.ok(html.includes('id="offlineStatus"'));
+ assert.ok(sw.includes('CACHE_PREFIX + "v3.1.0-offline-first2"'));
+ assert.ok(!androidIndex.includes("offline-data.js"),"The protected Android WebView shell must not be edited in this PWA-only task.");
+ assert.ok(!androidIndex.includes('id="offlineStatus"'));
+ assert.ok(androidSw.includes("v3.1.0-ui-unified1"),"Android retains its published OTA cache baseline.");
+ assert.equal(androidManifest.version,"3.1.0");
+ assert.ok(androidManifest.start_url);
+ const version=JSON.parse(fs.readFileSync("version.json","utf8"));
+ assert.equal(version.version,"3.1.0");
+ assert.equal(version.versionCode,4129901);
 });
 test("marketplace form includes product and rental categories",()=>{
  for(const type of ["phone","car","motorcycle","land","property","apartment","house","honey","coffee","stationery","solar_equipment"])assert.ok(html.includes('value="'+type+'"'),type);
@@ -65,7 +72,7 @@ test("PWA version metadata and asset cache tags are 3.1.0",()=>{
  assert.ok(html.includes('content="3.1.0"'));
  assert.ok(html.includes('features-2.1.css?v=3.1.0'));
  assert.ok(html.includes('features-2.1.js?v=3.1.0'));
- assert.ok(sw.includes('CACHE_PREFIX + "v3.1.0-ui-unified2"'));
+ assert.ok(sw.includes('CACHE_PREFIX + "v3.1.0-offline-first2"'));
  assert.ok(sw.includes('"./market_items.json"'));
 });
 test("main directory search loads regional data progressively and persists small chunks",()=>{
@@ -175,7 +182,7 @@ test("merchant feed SQL maps latitude, longitude and source metadata to distinct
  assert.ok(feed.includes("completeSnapshot&&skipped===0"));
 });
 test("Android 3.1.0 cache and version metadata remain synchronized",()=>{
- assert.ok(sw.includes('CACHE_PREFIX + "v3.1.0-ui-unified2"'));
+ assert.ok(sw.includes('CACHE_PREFIX + "v3.1.0-offline-first2"'));
  assert.ok(html.includes('content="3.1.0"'));
  const gradle=fs.readFileSync("android/app/build.gradle.kts","utf8");
  const version=JSON.parse(fs.readFileSync("version.json","utf8"));
@@ -210,15 +217,18 @@ test("quick-jump fallback prevents intrinsic SVGs from rendering as giant black 
  assert.ok(html.includes(".quick-jump-icon svg{display:block!important;width:18px!important;height:18px!important"));
  assert.ok(html.includes('.quick-jump-btn{display:flex;min-width:0;min-height:48px;align-items:center;justify-content:center;gap:6px;padding:6px 5px;border:1px solid var(--line);border-radius:13px;background:var(--card);color:var(--ink);font:600 11.5px \'Readex Pro\',Tahoma,sans-serif;text-decoration:none;white-space:normal;text-align:center;overflow:hidden}'));
 });
-test("regional catalogue manifest loads at first visit without warming all governorate files",()=>{
+test("regional catalogue manifest loads quickly while full offline warming runs after Service Worker activation",()=>{
  assert.ok(html.includes('loadRegionalCatalogManifest(false).then(()=>checkRemoteVersionSilently())'));
  assert.ok(html.includes('manifest.json?v=3.1.0'));
  assert.ok(html.includes('cache:"no-store"'));
  assert.ok(html.includes('districtCounts.length!==335'));
  assert.ok(!html.includes('loadRegionalCatalogManifest(false).then(()=>warmUnifiedSearchIndex(false))'));
+ assert.ok(html.includes('navigator.serviceWorker.ready'));
+ assert.ok(html.includes('requestOfflineCatalogueWarmup()'));
+ assert.ok(sw.includes('DALILNA_WARM_OFFLINE_CATALOG'));
 });
 test("service worker refreshes regional data and the profile/Add hub assets from the network",()=>{
- assert.ok(sw.includes('CACHE_PREFIX + "v3.1.0-ui-unified2"'));
+ assert.ok(sw.includes('CACHE_PREFIX + "v3.1.0-offline-first2"'));
  assert.ok(sw.includes('url.pathname.includes("/regional-catalog/")'));
  assert.ok(sw.includes('url.pathname.endsWith("/app-update.js")'));
  assert.ok(sw.includes('fetch(request, { cache: "no-store" })'));
@@ -260,11 +270,12 @@ test("search state observer cannot recursively observe its own hidden updates",(
  assert.ok(features.includes('attributeFilter:["aria-pressed"]'));
  assert.ok(!features.includes('attributeFilter:["aria-pressed","hidden"]'));
 });
-test("regional catalogue requests are cancelled before a newer search starts",()=>{
+test("regional catalogue requests are cancelled before a newer search starts and cache against the snapshot",()=>{
  assert.ok(html.includes("liveDirectoryController.abort()"));
  assert.ok(html.includes("controller.signal.aborted"));
  assert.ok(html.includes("searchRegionalCatalogProgressive"));
- assert.ok(html.includes("fetchCatalogAsset(encodeURIComponent(region.file)+\"?v=3.1.0\",signal)"));
+ assert.ok(html.includes("encodeURIComponent(region.file)+\"?v=\"+encodeURIComponent(manifest.snapshotDate||\"3.1.0\")"));
+ assert.ok(html.includes("await writeRegionalCatalogCache(region.file,manifest.snapshotDate,data)"));
 });
 
 test("Dalilna quick jump buttons use SVG icons and native anchor targets",()=>{

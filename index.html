@@ -12,6 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="دليلنا">
 <link rel="manifest" href="./manifest.json">
+<script src="./offline-data.js?v=3.1.0-offline2"></script>
 <script src="./app-native-bridge.js?v=3.1.0"></script>
 <script src="./regions-yemen.js"></script>
 <script src="./regions-profiles.js"></script>
@@ -19,13 +20,29 @@
 <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
 <title>دليلنا | دليل الخدمات والمحلات في اليمن</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23181411'/%3E%3Cpath d='M18 54 A32 32 0 0 1 82 54 Z' fill='none' stroke='%23F4EFE6' stroke-width='4'/%3E%3Cpath d='M22 54 L36 54 A14 14 0 0 1 42 42 L29 33 A28 28 0 0 0 22 54 Z' fill='%233A7EC2'/%3E%3Cpath d='M29 33 L42 42 A14 14 0 0 1 50 40 L50 26 A28 28 0 0 0 29 33 Z' fill='%23E8A025'/%3E%3Cpath d='M50 26 L50 40 A14 14 0 0 1 58 42 L71 33 A28 28 0 0 0 50 26 Z' fill='%23D6455D'/%3E%3Cpath d='M71 33 L58 42 A14 14 0 0 1 64 54 L78 54 A28 28 0 0 0 71 33 Z' fill='%23E8A025'/%3E%3Ccircle cx='50' cy='54' r='11' fill='%23F2B949' stroke='%23F4EFE6' stroke-width='3'/%3E%3Crect x='18' y='54' width='64' height='24' rx='4' fill='%23181411' stroke='%23F4EFE6' stroke-width='4'/%3E%3Cpath d='M50 54 v24 M18 66 h64' stroke='%23F4EFE6' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Arabic fonts are self-hosted so typography remains available without a network connection. -->
 <link rel="stylesheet" href="./features-2.1.css?v=3.1.0">
 <link rel="stylesheet" href="./market-price-guide.css?v=3.1.0">
 <!-- Profile typography and edit-flow polish: v3.1.0-profile-polish1 -->
 <link rel="stylesheet" href="./v3.0.0.css?v=3.1.0-profile-polish1">
 <style>
+@font-face{
+ font-family:'Readex Pro';font-style:normal;font-weight:400 700;font-display:swap;
+ src:url('./fonts/readex-pro-arabic.woff2') format('woff2');
+ unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;
+}
+@font-face{
+ font-family:'Reem Kufi';font-style:normal;font-weight:600 700;font-display:swap;
+ src:url('./fonts/reem-kufi-arabic.woff2') format('woff2');
+ unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;
+}
+.offline-status{
+ position:fixed;inset:0 0 auto;z-index:1000;min-height:36px;padding:7px 12px;
+ background:#9A5A0A;color:#fff;text-align:center;font-size:12px;font-weight:700;
+ border-bottom:1px solid #E8A025;box-shadow:0 3px 12px #0003;
+}
+body.offline-mode{padding-top:36px}
+body.offline-mode .app{top:36px}
 :root{
   color-scheme:dark;
   --bg:#181411;--card:#231D18;--card2:#2B241E;--ink:#F4EFE6;--mute:#A89F96;
@@ -624,6 +641,7 @@ label{display:grid;gap:4px;font-size:13.5px;font-weight:500}
 
 </head>
 <body>
+<div id="offlineStatus" class="offline-status" role="status" aria-live="polite" hidden>وضع عدم الاتصال — يتم العرض من النسخة المحفوظة</div>
 
 <header class="app">
   <div class="brand">
@@ -4566,7 +4584,7 @@ async function loadLiveFx(force){
  const timeout=setTimeout(()=>controller.abort(),12000);
  liveFxPending=(async()=>{
   try{
-   const response=await fetch(LIVE_FX_URL,{headers:{Accept:"application/json"},cache:"no-store",signal:controller.signal});
+   const response=await (window.DalilnaOffline?.fetchWithCache?window.DalilnaOffline.fetchWithCache(LIVE_FX_URL,{headers:{Accept:"application/json"},cache:"no-store",signal:controller.signal}):fetch(LIVE_FX_URL,{headers:{Accept:"application/json"},cache:"no-store",signal:controller.signal}));
    if(!response.ok)throw new Error("HTTP "+response.status);
    const payload=await response.json();
    if(payload?.status!=="success"||!payload?.data?.sanaa?.items||!payload?.data?.aden?.items)throw new Error("صيغة بيانات الأسعار غير صالحة");
@@ -4878,7 +4896,8 @@ async function liveFetchJson(path,params,signal,retries=1){
  let lastError=null;
  for(let attempt=0;attempt<=retries;attempt++){
   try{
-   const response=await fetch(url,{headers:{Accept:"application/json"},signal,cache:"no-store"});
+   const requestOptions={headers:{Accept:"application/json"},signal,cache:"no-store"};
+   const response=await (window.DalilnaOffline?.fetchWithCache?window.DalilnaOffline.fetchWithCache(url,requestOptions):fetch(url,requestOptions));
    const data=await response.json().catch(()=>({}));
    if(!response.ok){
     const error=new Error("request_failed");
@@ -4987,7 +5006,7 @@ async function loadRegionalCatalog(gov,force,signal){
  let data=null;
  if(!force)data=await readRegionalCatalogCache(region.file,manifest.snapshotDate);
  if(!data){
-  const response=await fetchCatalogAsset(encodeURIComponent(region.file)+"?v=3.1.0",signal);
+  const response=await fetchCatalogAsset(encodeURIComponent(region.file)+"?v="+encodeURIComponent(manifest.snapshotDate||"3.1.0"),signal);
   if(!response.ok)throw new Error("تعذر تحميل سجل المحافظة ("+region.name+").");
   const payload=await response.json();
   const items=normalizeRegionalCatalogItems(payload);
@@ -4995,7 +5014,7 @@ async function loadRegionalCatalog(gov,force,signal){
   data=payload&&typeof payload==="object"&&!Array.isArray(payload)?{...payload,items}:{governorate:region.name,items,snapshotDate:manifest.snapshotDate};
   data.items=items.map(item=>({...item,governorate:item.governorate||region.name}));
   data.snapshotDate=manifest.snapshotDate;
-  void writeRegionalCatalogCache(region.file,manifest.snapshotDate,data);
+  await writeRegionalCatalogCache(region.file,manifest.snapshotDate,data);
  }
  liveCatalogFiles.set(region.file,data);
  while(liveCatalogFiles.size>2)liveCatalogFiles.delete(liveCatalogFiles.keys().next().value);
@@ -5193,9 +5212,9 @@ async function searchLiveDirectoryFallback(query,category,context,signal,force){
  const timer=setTimeout(()=>timeoutController.abort(),6500);
  let response,payload;
  try{
-  response=await fetch(LIVE_DIRECTORY_API+"/api/places/search?"+params.toString(),{
-   headers:{Accept:"application/json"},cache:"no-store",signal:timeoutController.signal
-  });
+  const placesUrl=LIVE_DIRECTORY_API+"/api/places/search?"+params.toString();
+  const placesOptions={headers:{Accept:"application/json"},cache:"no-store",signal:timeoutController.signal};
+  response=await (window.DalilnaOffline?.fetchWithCache?window.DalilnaOffline.fetchWithCache(placesUrl,placesOptions):fetch(placesUrl,placesOptions));
   payload=await response.json().catch(()=>({}));
  }finally{clearTimeout(timer);signal?.removeEventListener("abort",abortParent);}
  if(!response.ok)throw new Error(payload.error||"Live map fallback unavailable");
@@ -5218,8 +5237,17 @@ async function ensureLightSearchIndex(){
  if(liveLightSearchIndex)return liveLightSearchIndex;
  if(liveLightSearchPromise)return liveLightSearchPromise;
  liveLightSearchPromise=(async()=>{
-  const response=await fetchCatalogAsset("search_index_light.json?v=3.1.0-pharmacy24");
-  const envelope=await response.json();
+  let envelope;
+  try{
+   const response=await fetchCatalogAsset("search_index_light.json?v=3.1.0-pharmacy24");
+   if(!response.ok)throw new Error("HTTP "+response.status);
+   envelope=await response.json();
+   await window.DalilnaOffline?.saveSnapshot("dalilna-search-index-v2",envelope,{recordCount:Number(envelope.recordCount||0),schemaVersion:envelope.schemaVersion||2});
+  }catch(networkError){
+   const saved=await window.DalilnaOffline?.readSnapshot("dalilna-search-index-v2",180*86400000);
+   if(!saved)throw networkError;
+   envelope=saved.data;
+  }
   if(!envelope||envelope.schemaVersion!==2||envelope.encoding!=="gzip+base64"||typeof envelope.data!=="string")throw new Error("ملف فهرس البحث الوطني غير صالح.");
   if(typeof DecompressionStream!=="function")throw new Error("المتصفح لا يدعم فك ضغط فهرس البحث.");
   const binary=atob(envelope.data),bytes=new Uint8Array(binary.length);
@@ -5462,7 +5490,9 @@ async function loadLiveCommonsPhotos(button){
  button.disabled=true;button.textContent="جارٍ البحث…";
  try{
   const params=new URLSearchParams({q:button.dataset.placeName||""}),ctx=liveDirectoryContext();if(ctx)params.set("place",ctx.place);
-  const response=await fetch(LIVE_DIRECTORY_API+"/api/places/photos?"+params.toString(),{headers:{Accept:"application/json"},cache:"no-store"});
+  const photosUrl=LIVE_DIRECTORY_API+"/api/places/photos?"+params.toString();
+  const photosOptions={headers:{Accept:"application/json"},cache:"no-store"};
+  const response=await (window.DalilnaOffline?.fetchWithCache?window.DalilnaOffline.fetchWithCache(photosUrl,photosOptions):fetch(photosUrl,photosOptions));
   const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||"تعذر جلب الصور.");
   panel.innerHTML=data.items&&data.items.length?'<div class="live-directory-photo-grid">'+data.items.map(p=>'<figure><a href="'+esc(p.sourceUrl)+'" target="_blank" rel="noopener noreferrer"><img src="'+esc(p.imageUrl)+'" alt="'+esc(p.title)+'" loading="lazy"></a><figcaption>'+esc(p.title)+'<br>المصور: '+esc(p.author||"غير مذكور")+'<br>الترخيص: '+esc(p.license||"راجع صفحة الملف")+'<br><a href="'+esc(p.sourceUrl)+'" target="_blank" rel="noopener noreferrer">صفحة الصورة</a></figcaption></figure>').join("")+'</div>':'<p>لم نجد صوراً مرتبطة بعبارة البحث. جرّب الاسم بالإنجليزية.</p>';
   panel.dataset.loaded="true";button.textContent="إخفاء الصور";
@@ -6618,14 +6648,55 @@ $("#clearSearch").addEventListener("click",()=>{$("#q").value="";liveDirectoryCa
 
 $("#more").addEventListener("click",()=>{homeLim+=24;render();});
 
-/* PWA / offline shell registration. Service workers require HTTPS or localhost. */
+/* PWA / offline-first shell, public data snapshots and regional catalogue warmup. */
+const offlineStatusBar=$("#offlineStatus");
+function updateOfflineStatus(){
+ const offline=navigator.onLine===false;
+ if(offlineStatusBar)offlineStatusBar.hidden=!offline;
+ document.body.classList.toggle("offline-mode",offline);
+}
+updateOfflineStatus();
+window.addEventListener("offline",updateOfflineStatus);
+window.addEventListener("online",()=>{updateOfflineStatus();requestOfflineCatalogueWarmup();});
+let offlineWarmupRequested=false;
+let offlineHadController=Boolean(navigator.serviceWorker?.controller);
+function requestOfflineCatalogueWarmup(){
+ if(!navigator.onLine||!("serviceWorker" in navigator)||offlineWarmupRequested)return;
+ offlineWarmupRequested=true;
+ navigator.serviceWorker.ready.then(registration=>{
+  const worker=registration.active||navigator.serviceWorker.controller;
+  if(worker)worker.postMessage({type:"DALILNA_WARM_OFFLINE_CATALOG"});
+  else offlineWarmupRequested=false;
+ }).catch(()=>{offlineWarmupRequested=false;});
+}
 if("serviceWorker" in navigator&&location.protocol!=="file:"){
-  navigator.serviceWorker.addEventListener("controllerchange",()=>{
-    if(!window.DALILNA_PENDING_WORKER_RELOAD)return;
-    window.DALILNA_PENDING_WORKER_RELOAD=false;
-    window.setTimeout(()=>window.location.reload(),120);
+  navigator.serviceWorker.addEventListener("message",event=>{
+    const message=event.data||{};
+    if(message.type==="DALILNA_OFFLINE_WARM_PROGRESS"){
+      try{localStorage.setItem("dalilna-offline-warm-progress",JSON.stringify({completed:message.completed,total:message.total,failed:message.failed,done:message.done,updatedAt:Date.now()}));}catch(_){}
+      if(message.done)offlineWarmupRequested=false;
+    }
   });
-  window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(()=>{}));
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{
+    if(window.DALILNA_PENDING_WORKER_RELOAD){
+      window.DALILNA_PENDING_WORKER_RELOAD=false;
+      offlineHadController=true;
+      window.setTimeout(()=>window.location.reload(),120);
+      return;
+    }
+    if(offlineHadController){
+      window.setTimeout(()=>window.location.reload(),120);
+      return;
+    }
+    offlineHadController=true;
+    requestOfflineCatalogueWarmup();
+  });
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("./sw.js",{scope:"./"})
+      .then(()=>navigator.serviceWorker.ready)
+      .then(()=>requestOfflineCatalogueWarmup())
+      .catch(error=>console.info("Dalilna offline shell registration skipped:",error?.message||error));
+  },{once:true});
 }
 
 // Handle PWA shortcut deep links without changing the single-page navigation model.

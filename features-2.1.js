@@ -90,8 +90,12 @@
    let timedOut=false;
    const timer=window.setTimeout(()=>{timedOut=true;controller.abort();},API_TIMEOUT_MS);
    try{
-    const response=await fetch(API+path,{cache:"no-store",...options,signal:controller.signal,
-     headers:{Accept:"application/json",...(options.headers||{})}});
+    const apiUrl=API+path;
+    const apiOptions={cache:"no-store",...options,signal:controller.signal,
+     headers:{Accept:"application/json",...(options.headers||{})}};
+    const response=await (method==="GET"&&window.DalilnaOffline?.fetchWithCache
+     ?window.DalilnaOffline.fetchWithCache(apiUrl,apiOptions)
+     :fetch(apiUrl,apiOptions));
     const data=await response.json().catch(()=>({}));
     if(!response.ok){
      const error=new Error("request_failed");
