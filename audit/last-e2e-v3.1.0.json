@@ -1,14 +1,14 @@
 {
   "version": "3.1.0",
   "catalog": {
-    "bytes": 1111370,
-    "recordCount": 24566,
+    "bytes": 1111490,
+    "recordCount": 24570,
     "governorates": 22,
     "schemaVersion": 2,
     "queries": {
       "الزوقري": {
         "matches": 2,
-        "searchMs": 1.75,
+        "searchMs": 2.27,
         "within50ms": true,
         "examples": [
           {
@@ -27,7 +27,7 @@
       },
       "الناهي": {
         "matches": 1,
-        "searchMs": 1.385,
+        "searchMs": 2.064,
         "within50ms": true,
         "examples": [
           {
@@ -40,7 +40,7 @@
       },
       "صيدلية": {
         "matches": 697,
-        "searchMs": 1.196,
+        "searchMs": 1.848,
         "within50ms": true,
         "examples": [
           {
@@ -91,11 +91,11 @@
     }
   },
   "live": {
-    "generatedAt": "2026-11-30T02:48:05.792Z",
+    "generatedAt": "2026-12-07T03:02:45.575Z",
     "health": {
       "ok": true,
       "version": "3.1.0",
-      "ms": 526,
+      "ms": 304,
       "status": 200
     },
     "marketplace": {
@@ -106,14 +106,14 @@
       "withImages": 0,
       "withPrice": 0,
       "withContact": 0,
-      "ms": 186,
+      "ms": 1569,
       "status": 200,
       "error": ""
     },
     "pharmacyLiveSearch": {
       "ok": true,
       "status": 200,
-      "ms": 191,
+      "ms": 747,
       "respondedWithin3Seconds": true,
       "successfulWithin3Seconds": true,
       "results": 7,
@@ -129,7 +129,7 @@
       "model": "gemini-3.8-flash",
       "ok": false,
       "status": 502,
-      "ms": 1010,
+      "ms": 15903,
       "answerChars": 0,
       "mode": "",
       "error": "",
@@ -144,14 +144,14 @@
       "v3SavedHub": true,
       "v3FlyAnimation": true,
       "v3JobSearch": true,
-      "v3JobFeedCount": 266,
+      "v3JobFeedCount": 300,
       "assistantJobsLocal": true,
       "assistantLocalFallback": true,
-      "jobFeedWithSourceLinks": 266,
+      "jobFeedWithSourceLinks": 300,
       "v3Styles": true,
-      "bytes": 1111370,
+      "bytes": 1111490,
       "schemaVersion": 2,
-      "records": 24566,
+      "records": 24570,
       "pharmacyRecords": 821,
       "open24Pharmacies": 17,
       "marketplaceReferenceItems": 0,
