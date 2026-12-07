@@ -114,6 +114,7 @@ test("cards retain expatriate benefits and direct referral flags", () => {
 test("A5 QR poster generates its QR locally and prints the official Play listing", () => {
   const page = read("promo-qr.html");
   assert.match(page, /@page\s*\{\s*size:\s*A5 portrait;\s*margin:\s*0;/);
+  assert.match(page, /rel="icon"[^>]*icons\/icon\.svg/);
   assert.match(page, /148mm/);
   assert.match(page, /210mm/);
   assert.match(page, /id="promoQrCode"/);
@@ -137,8 +138,10 @@ test("service worker and deployment builds include every new local offline asset
   for (const asset of ["./auth-support.js", "./auth-support.css", "./promo-qr.html", "./promo-qr.js"]) {
     assert.ok(sw.includes(asset), asset);
   }
+  assert.match(sw, /await cache\.match\(request\)\s*\|\|/);
   assert.ok(read("scripts/build-static-site.cjs").includes('"auth-support.js"'));
   assert.ok(read("scripts/build-static-site.cjs").includes('"promo-qr.html"'));
+  assert.ok(read("scripts/build-static-site.cjs").includes('"profile-manager.js"'));
   const workflow = read(".github/workflows/deploy-pages.yml");
   assert.match(workflow, /auth-support\.js/);
   assert.match(workflow, /promo-qr\.html/);

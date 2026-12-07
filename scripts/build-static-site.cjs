@@ -23,6 +23,7 @@ const publicFiles = [
   "promo-qr.html",
   "promo-qr.js",
   "marketplace-client.js",
+  "profile-manager.js",
   "market_items.json",
   "features-2.1.js",
   "features-2.1.css",

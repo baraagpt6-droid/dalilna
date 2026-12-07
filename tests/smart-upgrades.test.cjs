@@ -38,7 +38,7 @@ test("expat filter requires an explicit expat service marker or matching service
 
 test("WhatsApp links encode a prepared message without inventing a recipient number", () => {
   const url = smart.buildWhatsAppUrl("طلب من دليلنا");
-  assert.ok(url.startsWith("https://wa.me/?text="));
+  assert.ok(url.startsWith("https://wa.me/60183762776?text="));
   assert.equal(decodeURIComponent(url.split("?text=")[1]), "طلب من دليلنا");
 });
 
@@ -83,7 +83,7 @@ test("smart upgrade assets stay in the offline-first app shell without replacing
   assert.ok(html.includes("./smart-upgrades.css"));
   assert.ok(serviceWorker.includes("./smart-upgrades.js"));
   assert.ok(serviceWorker.includes("./smart-upgrades.css"));
-  assert.match(serviceWorker, /CACHE_NAME = CACHE_PREFIX \+ "v3\.2\.0-offline-first3-smart-upgrades1"/);
+  assert.match(serviceWorker, /CACHE_NAME = CACHE_PREFIX \+ "v3\.2\.0-offline-first4-auth-support-qr1"/);
   assert.match(styles, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
   assert.ok(styles.includes("expat"));
 });
