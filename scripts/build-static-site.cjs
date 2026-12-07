@@ -8,6 +8,8 @@ const output = path.join(root, "dist");
 
 const publicFiles = [
   "index.html",
+  "offline-data.js",
+  "category-mapping.json",
   "app-native-bridge.js",
   "app-update.js",
   "market-price-guide.js",
@@ -34,7 +36,7 @@ const publicFiles = [
   "regional-catalog/search_index_light.json"
 ];
 
-const publicDirectories = ["icons", "market-price-images", "regional-catalog"];
+const publicDirectories = ["icons", "market-price-images", "regional-catalog", "fonts"];
 
 function copyFile(relativePath) {
   const source = path.join(root, relativePath);
@@ -56,7 +58,7 @@ function copyPublicDirectory(relativePath) {
     recursive: true,
     filter: sourcePath => {
       const stat = fs.statSync(sourcePath);
-      return stat.isDirectory() || [".json", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif"].includes(path.extname(sourcePath).toLowerCase());
+      return stat.isDirectory() || [".json", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif", ".woff2", ".txt"].includes(path.extname(sourcePath).toLowerCase());
     }
   });
 }

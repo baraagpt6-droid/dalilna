@@ -20,7 +20,7 @@ test("PWA offline-first enhancements stay isolated from the protected Android We
  const androidManifest=JSON.parse(fs.readFileSync("android/app/src/main/assets/manifest.json","utf8"));
  assert.ok(html.includes("./offline-data.js?v=3.1.0-offline2"));
  assert.ok(html.includes('id="offlineStatus"'));
- assert.ok(sw.includes('CACHE_PREFIX + "v3.1.0-offline-first2"'));
+ assert.ok(sw.includes('CACHE_PREFIX + "v3.1.0-offline-first3"'));
  assert.ok(!androidIndex.includes("offline-data.js"),"The protected Android WebView shell must not be edited in this PWA-only task.");
  assert.ok(!androidIndex.includes('id="offlineStatus"'));
  assert.ok(androidSw.includes("v3.1.0-ui-unified1"),"Android retains its published OTA cache baseline.");
@@ -72,7 +72,7 @@ test("PWA version metadata and asset cache tags are 3.1.0",()=>{
  assert.ok(html.includes('content="3.1.0"'));
  assert.ok(html.includes('features-2.1.css?v=3.1.0'));
  assert.ok(html.includes('features-2.1.js?v=3.1.0'));
- assert.ok(sw.includes('CACHE_PREFIX + "v3.1.0-offline-first2"'));
+ assert.ok(sw.includes('CACHE_PREFIX + "v3.1.0-offline-first3"'));
  assert.ok(sw.includes('"./market_items.json"'));
 });
 test("main directory search loads regional data progressively and persists small chunks",()=>{
@@ -182,7 +182,7 @@ test("merchant feed SQL maps latitude, longitude and source metadata to distinct
  assert.ok(feed.includes("completeSnapshot&&skipped===0"));
 });
 test("Android 3.1.0 cache and version metadata remain synchronized",()=>{
- assert.ok(sw.includes('CACHE_PREFIX + "v3.1.0-offline-first2"'));
+ assert.ok(sw.includes('CACHE_PREFIX + "v3.1.0-offline-first3"'));
  assert.ok(html.includes('content="3.1.0"'));
  const gradle=fs.readFileSync("android/app/build.gradle.kts","utf8");
  const version=JSON.parse(fs.readFileSync("version.json","utf8"));
@@ -228,7 +228,7 @@ test("regional catalogue manifest loads quickly while full offline warming runs 
  assert.ok(sw.includes('DALILNA_WARM_OFFLINE_CATALOG'));
 });
 test("service worker refreshes regional data and the profile/Add hub assets from the network",()=>{
- assert.ok(sw.includes('CACHE_PREFIX + "v3.1.0-offline-first2"'));
+ assert.ok(sw.includes('CACHE_PREFIX + "v3.1.0-offline-first3"'));
  assert.ok(sw.includes('url.pathname.includes("/regional-catalog/")'));
  assert.ok(sw.includes('url.pathname.endsWith("/app-update.js")'));
  assert.ok(sw.includes('fetch(request, { cache: "no-store" })'));

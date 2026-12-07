@@ -100,7 +100,7 @@ test("service worker precaches every application script and stylesheet including
     "./regional-catalog/search_index_light.json"
   ]) assert.ok(sw.includes(asset), "missing from offline shell: " + asset);
   assert.match(sw, /CACHE_NAME\s*=\s*CACHE_PREFIX\s*\+\s*["'][^"']+offline[^"']*["']/i);
-  assert.match(sw, /offline-first2/);
+  assert.match(sw, /offline-first3/);
 });
 
 test("service worker installs shell entries independently and does not fail for one optional resource", () => {
@@ -120,7 +120,7 @@ test("service worker can warm every governorate catalogue for offline browsing",
 });
 
 test("service worker does not cache API, account, session or authenticated requests", () => {
-  assert.match(sw, /url\.pathname\.startsWith\(["']\/api\/["']\)/);
+  assert.match(sw, /new URL\(["']\.\/api\/["'],\s*self\.registration\.scope\)/);
   assert.match(sw, /request\.method\s*!==\s*["']GET["']/);
   assert.match(sw, /url\.origin\s*!==\s*self\.location\.origin/);
 });

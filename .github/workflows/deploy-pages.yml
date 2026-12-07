@@ -27,6 +27,8 @@ jobs:
         run: node --test tests/public-ui-safety.test.cjs
       - name: Run customer and merchant profile regression tests
         run: node --test tests/profile-role-separation.test.cjs tests/profile-favourites-marketplace.test.cjs tests/profile-manager-role-ui.test.cjs
+      - name: Verify PWA offline subpath asset regression tests
+        run: node --test tests/pwa-subpath-deploy.test.cjs tests/offline-first.test.cjs
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
@@ -35,16 +37,21 @@ jobs:
         run: python3 scripts/build_search_index_light.py --catalog-dir regional-catalog --output regional-catalog/search_index_light.json
       - name: Prepare website files
         run: |
-          mkdir -p _site/icons _site/regional-catalog _site/market-price-images _site/store _site/test
-          cp index.html app-native-bridge.js app-update.js market-price-guide.js market-price-guide.css market_prices_yemen.json regional-catalog-runtime.js marketplace-client.js profile-manager.js market_items.json features-2.1.js features-2.1.css v3.0.0.js v3.0.0.css jobs-feed.json manifest.json version.json sw.js regions-yemen.js regions-profiles.js privacy.html data-deletion.html terms.html app-ads.txt _site/
+          mkdir -p _site/icons _site/regional-catalog _site/market-price-images _site/fonts _site/store _site/test
+          cp index.html offline-data.js category-mapping.json app-native-bridge.js app-update.js market-price-guide.js market-price-guide.css market_prices_yemen.json regional-catalog-runtime.js marketplace-client.js profile-manager.js market_items.json features-2.1.js features-2.1.css v3.0.0.js v3.0.0.css jobs-feed.json manifest.json version.json sw.js regions-yemen.js regions-profiles.js privacy.html data-deletion.html terms.html app-ads.txt _site/
           cp test.html _site/test.html
           cp test.html _site/test/index.html
           cp store/index.html _site/store/index.html
           cp icons/* _site/icons/
+          cp fonts/* _site/fonts/
           cp market-price-images/*.svg _site/market-price-images/
           cp regional-catalog/*.json _site/regional-catalog/
           touch _site/.nojekyll
           test -s _site/index.html
+          test -s _site/offline-data.js
+          test -s _site/category-mapping.json
+          test -s _site/fonts/readex-pro-arabic.woff2
+          test -s _site/fonts/reem-kufi-arabic.woff2
           test -s _site/store/index.html
           test -s _site/app-ads.txt
           test -s _site/marketplace-client.js
@@ -87,7 +94,7 @@ jobs:
             }
             throw lastError;
           }
-          const [page, privacyResponse, deletionResponse, css, js, profileManagerResponse, v3jsResponse, v3cssResponse, swResponse, manifestResponse, pwaManifestResponse, versionResponse, marketItemsResponse, lightIndexResponse, priceGuideResponse, priceGuideJsResponse, nativeBridgeResponse, appUpdateResponse, jobsFeedResponse] = await Promise.all([
+          const [page, privacyResponse, deletionResponse, css, js, profileManagerResponse, v3jsResponse, v3cssResponse, swResponse, manifestResponse, pwaManifestResponse, versionResponse, marketItemsResponse, lightIndexResponse, priceGuideResponse, priceGuideJsResponse, nativeBridgeResponse, appUpdateResponse, jobsFeedResponse, offlineDataResponse, categoryMappingResponse, readexFontResponse, reemFontResponse] = await Promise.all([
             get("./index.html"),
             get("./privacy.html"),
             get("./data-deletion.html"),
@@ -106,9 +113,17 @@ jobs:
             get("./market-price-guide.js?v=3.1.0"),
             get("./app-native-bridge.js?v=3.1.0"),
             get("./app-update.js?v=3.1.0-store-safe1"),
-            get("./jobs-feed.json")
+            get("./jobs-feed.json"),
+            get("./offline-data.js?v=3.1.0-offline2"),
+            get("./category-mapping.json"),
+            get("./fonts/readex-pro-arabic.woff2"),
+            get("./fonts/reem-kufi-arabic.woff2")
           ]);
           const html = await page.text();
+          const offlineDataSource = await offlineDataResponse.text();
+          const categoryMapping = await categoryMappingResponse.json();
+          if (!offlineDataSource.includes("DalilnaOffline") || !categoryMapping || typeof categoryMapping !== "object") throw new Error("Offline data or category mapping asset is invalid.");
+          if ((await readexFontResponse.arrayBuffer()).byteLength === 0 || (await reemFontResponse.arrayBuffer()).byteLength === 0) throw new Error("Arabic WOFF2 fonts are empty.");
           const testGuideResponse = await get("./test.html");
           const testRouteResponse = await get("./test");
           const [testGuideHtml, testRouteHtml] = await Promise.all([testGuideResponse.text(), testRouteResponse.text()]);
@@ -151,7 +166,8 @@ jobs:
           if (!(await css.text()).includes(".quick-jump-btn")) throw new Error("Quick-access stylesheet was not published.");
           if (!featureJsText.includes("officialApplicationUrl")) throw new Error("Feature JavaScript is incomplete.");
           if (!profileManager.includes("DALILNA_ROLE_PROFILE_MANAGER") || !profileManager.includes("merchantSyncButton") || !profileManager.includes("profileStoreCategoryInput")) throw new Error("Role-based profile manager was not published.");
-          if (!(await swResponse.text()).includes("v3.1.0")) throw new Error("Updated service worker was not published.");
+          const serviceWorkerSource = await swResponse.text();
+          if (!serviceWorkerSource.includes("v3.1.0-offline-first3")) throw new Error("Updated service worker cache generation was not published.");
           if (!v3js.includes("dalilna:favorite-change") || !v3js.includes("cubic-bezier") || !v3css.includes(".v3-favorite-trigger")) throw new Error("Saved hub and fly-to-favorites assets are incomplete.");
           if (!Array.isArray(jobsFeed.items) || !featureJsText.includes("jobsInlineSearch") || !featureJsText.includes("jobsSavedFilter")) throw new Error("Job search, saved filter or local jobs feed is unavailable.");
           if (!v3js.includes("savedHubDialog") || !v3js.includes("profileSavedHub")) throw new Error("Unified favorites hub is incomplete.");
@@ -163,6 +179,11 @@ jobs:
           if (!priceGuideJs.includes("DalilnaPriceGuide") || !nativeBridge.includes("switchToRemote") || !appUpdate.includes("getVersionName") || !appUpdate.includes("play.google.com/store/apps/details?id=ye.dalilna.app")) throw new Error("Price guide, OTA bridge or Google Play update handoff was not published.");
           if (version.androidStoreUrl !== "https://play.google.com/store/apps/details?id=ye.dalilna.app" || Object.hasOwn(version, "androidReleaseUrl")) throw new Error("Android updates must route to Google Play only; direct APK metadata is blocked.");
           if (!Array.isArray(manifest.governorates) || manifest.governorates.length !== 22) throw new Error("Published regional manifest does not contain all 22 governorates.");
+          const governorateFiles = await Promise.all(manifest.governorates.map(async region => {
+            const response = await get("./regional-catalog/" + encodeURIComponent(region.file) + "?v=" + encodeURIComponent(manifest.snapshotDate || "3.1.0"));
+            return { file: region.file, status: response.status };
+          }));
+          if (governorateFiles.length !== 22 || governorateFiles.some(file => file.status !== 200)) throw new Error("Published offline catalogue does not serve all 22 governorate files.");
           if (!Array.isArray(manifest.districtCounts) || manifest.districtCounts.length !== 335) throw new Error("Published regional manifest does not contain all 335 districts.");
           const governorateTotal = manifest.governorates.reduce((sum, item) => sum + Number(item.count || 0), 0);
           const districtTotal = manifest.districtCounts.reduce((sum, item) => sum + Number(item.count || 0), 0);

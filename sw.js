@@ -1,5 +1,6 @@
 const CACHE_PREFIX = "dalilna-pwa-";
-const CACHE_NAME = CACHE_PREFIX + "v3.1.0-offline-first2";
+const CACHE_NAME = CACHE_PREFIX + "v3.1.0-offline-first3";
+const MAX_FETCH_ATTEMPTS = 3;
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -50,27 +51,19 @@ const REQUIRED_SHELL = [
   "./manifest.json",
   "./offline-data.js?v=3.1.0-offline2",
   "./app-native-bridge.js?v=3.1.0",
-  "./marketplace-client.js",
-  "./market-price-guide.js?v=3.1.0",
-  "./market-price-guide.css?v=3.1.0",
   "./regions-yemen.js",
   "./regions-profiles.js",
   "./regional-catalog-runtime.js",
-  "./profile-manager.js?v=3.1.0-ui-unified2",
-  "./features-2.1.js?v=3.1.0",
-  "./features-2.1.css?v=3.1.0",
-  "./v3.0.0.js?v=3.1.0-profile-identity1",
-  "./v3.0.0.css?v=3.1.0-profile-polish1",
-  "./icons/icon.svg",
-  "./fonts/readex-pro-arabic.woff2",
-  "./fonts/reem-kufi-arabic.woff2",
   "./regional-catalog/manifest.json?v=3.1.0",
   "./regional-catalog/search_index_light.json?v=3.1.0-pharmacy24"
 ];
 
 async function cacheOne(cache, asset) {
   const url = new URL(asset, self.registration.scope);
-  const request = new Request(url.href, { cache: "reload", credentials: "same-origin" });
+  const request = new Request(url.href, {
+    cache: "reload",
+    credentials: "same-origin"
+  });
   const response = await fetch(request);
   if (!response || !response.ok || response.type === "opaque") {
     throw new Error("Offline shell resource unavailable: " + asset);
@@ -82,19 +75,30 @@ async function cacheOne(cache, asset) {
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    const results = await Promise.allSettled(APP_SHELL.map(asset => cacheOne(cache, asset)));
+    const results = await Promise.allSettled(
+      APP_SHELL.map(asset => cacheOne(cache, asset))
+    );
     const failed = [];
+
     results.forEach((result, index) => {
-      if (result.status === "rejected") {
-        const asset = APP_SHELL[index];
-        failed.push(asset);
-        console.warn("Dalilna offline cache skipped:", asset, result.reason?.message || result.reason);
-      }
+      if (result.status !== "rejected") return;
+      const asset = APP_SHELL[index];
+      failed.push(asset);
+      console.warn(
+        "Dalilna offline cache skipped:",
+        asset,
+        result.reason?.message || result.reason
+      );
     });
+
     const requiredFailures = failed.filter(asset => REQUIRED_SHELL.includes(asset));
     if (requiredFailures.length) {
-      throw new Error("Required Dalilna offline shell resources failed: " + requiredFailures.join(", "));
+      throw new Error(
+        "Required Dalilna offline shell resources failed: " +
+        requiredFailures.join(", ")
+      );
     }
+
     await self.skipWaiting();
   })());
 });
@@ -103,62 +107,130 @@ self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
     await Promise.all(
-      keys.filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME).map(key => caches.delete(key))
+      keys
+        .filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
+        .map(key => caches.delete(key))
     );
+
     await self.clients.claim();
   })());
 });
 
 function sendWarmProgress(client, progress) {
   try {
-    client?.postMessage({ type: "DALILNA_OFFLINE_WARM_PROGRESS", ...progress });
+    client?.postMessage({
+      type: "DALILNA_OFFLINE_WARM_PROGRESS",
+      ...progress
+    });
   } catch (_) {}
+}
+
+function waitForRetry(attempt) {
+  return new Promise(resolve => {
+    setTimeout(resolve, 250 * attempt);
+  });
+}
+
+async function fetchAndCacheWithRetry(cache, request, label) {
+  let lastError = null;
+
+  for (let attempt = 1; attempt <= MAX_FETCH_ATTEMPTS; attempt++) {
+    try {
+      const existing = await cache.match(request);
+      if (existing) return existing;
+
+      const response = await fetch(request, { cache: "reload" });
+      if (!response || !response.ok || response.type === "opaque") {
+        throw new Error("HTTP " + (response?.status || 0));
+      }
+
+      await cache.put(request, response.clone());
+      return response;
+    } catch (error) {
+      lastError = error;
+      if (attempt < MAX_FETCH_ATTEMPTS) {
+        await waitForRetry(attempt);
+      }
+    }
+  }
+
+  throw new Error(
+    "Unable to cache " + label + " after " + MAX_FETCH_ATTEMPTS +
+    " attempts: " + (lastError?.message || lastError || "unknown error")
+  );
 }
 
 async function warmOfflineCatalog(client) {
   const cache = await caches.open(CACHE_NAME);
-  const manifestRequest = new Request(new URL("./regional-catalog/manifest.json?v=3.1.0", self.registration.scope).href);
-  let manifestResponse = await cache.match(manifestRequest);
-  if (!manifestResponse) {
-    manifestResponse = await fetch(manifestRequest);
-    if (!manifestResponse.ok) throw new Error("Regional catalogue manifest unavailable");
-    await cache.put(manifestRequest, manifestResponse.clone());
-  }
-
+  const manifestRequest = new Request(
+    new URL("./regional-catalog/manifest.json?v=3.1.0", self.registration.scope).href
+  );
+  const manifestResponse = await fetchAndCacheWithRetry(
+    cache,
+    manifestRequest,
+    "regional catalogue manifest"
+  );
   const manifest = await manifestResponse.json();
-  const regions = Array.isArray(manifest?.governorates) ? manifest.governorates : [];
-  if (!regions.length) throw new Error("Regional catalogue has no governorate files");
+  const regions = Array.isArray(manifest?.governorates)
+    ? manifest.governorates
+    : [];
+
+  if (regions.length !== 22) {
+    throw new Error(
+      "Expected 22 governorate files but the manifest contains " + regions.length
+    );
+  }
 
   let completed = 0;
   let failed = 0;
   let next = 0;
   const total = regions.length;
   const snapshot = String(manifest.snapshotDate || "3.1.0");
-  sendWarmProgress(client, { completed, total, failed, done: false, percent: 0 });
+
+  sendWarmProgress(client, {
+    completed,
+    total,
+    failed,
+    done: false,
+    percent: 0
+  });
 
   async function worker() {
     while (next < total) {
       const index = next++;
       const region = regions[index];
       const file = String(region?.file || "");
+
       if (!/^[A-Za-z0-9._-]+\.json$/.test(file)) {
         failed++;
         completed++;
-        sendWarmProgress(client, { completed, total, failed, done: false, percent: Math.round(completed / total * 100), region: region?.name || "" });
+        sendWarmProgress(client, {
+          completed,
+          total,
+          failed,
+          done: false,
+          percent: Math.round(completed / total * 100),
+          region: region?.name || ""
+        });
         continue;
       }
-      const requestUrl = new URL("./regional-catalog/" + encodeURIComponent(file) + "?v=" + encodeURIComponent(snapshot), self.registration.scope);
+
+      const requestUrl = new URL(
+        "./regional-catalog/" + encodeURIComponent(file) +
+        "?v=" + encodeURIComponent(snapshot),
+        self.registration.scope
+      );
       const request = new Request(requestUrl.href);
+
       try {
-        const existing = await cache.match(request);
-        if (!existing) {
-          const response = await fetch(request);
-          if (!response.ok || response.type === "opaque") throw new Error("HTTP " + response.status);
-          await cache.put(request, response.clone());
-        }
+        await fetchAndCacheWithRetry(cache, request, file);
       } catch (error) {
         failed++;
-        console.info("Dalilna offline catalogue file could not be cached:", file, error?.message || error);
+        console.info(
+          "Dalilna offline catalogue file could not be cached:",
+          file,
+          error?.message || error
+        );
       } finally {
         completed++;
         sendWarmProgress(client, {
@@ -173,16 +245,35 @@ async function warmOfflineCatalog(client) {
     }
   }
 
-  await Promise.all([worker(), worker()]);
-  sendWarmProgress(client, { completed: total, total, failed, done: true, percent: 100 });
-  return { completed, total, failed, snapshotDate: snapshot };
+  await Promise.all([worker(), worker(), worker()]);
+  const result = {
+    completed,
+    total,
+    failed,
+    snapshotDate: snapshot
+  };
+
+  sendWarmProgress(client, {
+    ...result,
+    done: true,
+    percent: 100
+  });
+  return result;
 }
 
 self.addEventListener("message", event => {
   const message = event.data || {};
   if (message.type !== "DALILNA_WARM_OFFLINE_CATALOG") return;
+
   event.waitUntil(warmOfflineCatalog(event.source).catch(error => {
-    sendWarmProgress(event.source, { completed: 0, total: 0, failed: 1, done: true, percent: 0, error: error?.message || "warmup_failed" });
+    sendWarmProgress(event.source, {
+      completed: 0,
+      total: 22,
+      failed: 1,
+      done: true,
+      percent: 0,
+      error: error?.message || "warmup_failed"
+    });
   }));
 });
 
@@ -197,9 +288,12 @@ async function networkUpdate(request, cache) {
 self.addEventListener("fetch", event => {
   const request = event.request;
   if (request.method !== "GET") return;
+
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith("/api/")) return;
+
+  const apiPrefix = new URL("./api/", self.registration.scope).pathname;
+  if (url.pathname.startsWith(apiPrefix)) return;
 
   if (request.mode === "navigate") {
     event.respondWith((async () => {
@@ -207,15 +301,25 @@ self.addEventListener("fetch", event => {
         const response = await fetch(request);
         if (response && response.ok) {
           const cache = await caches.open(CACHE_NAME);
-          await cache.put("./index.html", response.clone());
+          await cache.put(
+            new Request(new URL("./index.html", self.registration.scope).href),
+            response.clone()
+          );
         }
         return response;
       } catch (_) {
-        const cached = await caches.match("./index.html") || await caches.match("./");
-        return cached || new Response("دليلنا غير متاح في هذه اللحظة. افتح التطبيق مرة أخرى بعد الاتصال بالإنترنت.", {
-          status: 503,
-          headers: { "Content-Type": "text/plain; charset=utf-8" }
-        });
+        const cache = await caches.open(CACHE_NAME);
+        const cached =
+          await cache.match(new URL("./index.html", self.registration.scope).href) ||
+          await cache.match(new URL("./", self.registration.scope).href);
+
+        return cached || new Response(
+          "دليلنا غير متاح في هذه اللحظة. افتح التطبيق مرة أخرى بعد الاتصال بالإنترنت.",
+          {
+            status: 503,
+            headers: { "Content-Type": "text/plain; charset=utf-8" }
+          }
+        );
       }
     })());
     return;
@@ -234,10 +338,12 @@ self.addEventListener("fetch", event => {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
       const cached = await cache.match(request);
+
       if (cached) {
         event.waitUntil(networkUpdate(request, cache).catch(() => {}));
         return cached;
       }
+
       try {
         return await networkUpdate(request, cache);
       } catch (_) {
@@ -250,6 +356,7 @@ self.addEventListener("fetch", event => {
   event.respondWith((async () => {
     const cached = await caches.match(request);
     if (cached) return cached;
+
     try {
       const response = await fetch(request);
       if (response && response.ok && response.type !== "opaque") {
