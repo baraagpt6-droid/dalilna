@@ -81,6 +81,7 @@ test("support center is available in the header, footer and welcome screen witho
     'id="openSupportCenter"',
     'id="footerSupportCenter"',
     'id="welcomeSupportButton"',
+    'id="profileSupportButton"',
     'id="supportCenterDialog"',
     'data-support-channel="asia"',
     'data-support-channel="middleEast"',
@@ -92,6 +93,21 @@ test("support center is available in the header, footer and welcome screen witho
   ]) assert.ok(html.includes(token), token);
   assert.doesNotMatch(html, /id="floatingSupportCenter"/);
   assert.doesNotMatch(read("auth-support.css"), /floating-support-trigger/);
+});
+
+test("floating assistant button opens the assistant view and fades during scrolling", () => {
+  assert.match(html, /id="assistantFloatingButton"[^>]*class="assistant-fab"[^>]*data-go="fb"/);
+  assert.match(html, /aria-label="فتح المساعد الذكي"/);
+  assert.match(html, /\.assistant-fab\s*\{/);
+  assert.match(html, /body\.is-scrolling \.assistant-fab/);
+  assert.match(html, /window\.addEventListener\("scroll"/);
+});
+
+test("profile support card opens the official support channels", () => {
+  assert.match(html, /class="profile-support-card"/);
+  assert.match(html, /id="profileSupportButton" data-open-support/);
+  assert.match(html, /href="tel:\+60183762776"/);
+  assert.match(html, /href="tel:\+905365648731"/);
 });
 
 test("expatriate and listing reports can select either official support destination", () => {
@@ -251,4 +267,24 @@ test("only the compact app header is sticky; discovery controls remain in the sc
   assert.ok(html.includes('appSub:"دليلك لكل اليمن"'));
   assert.match(read("auth-support.css"), /box-sizing:\s*border-box/);
   assert.match(read("auth-support.css"), /\.account-avatar/);
+});
+
+
+test("mobile assistant has one floating launcher and profile exposes the support center", () => {
+  const floating = html.indexOf('id="assistantFloatingButton"');
+  const profilePanel = html.indexOf('id="profilePanel"');
+  const profileSupport = html.indexOf('class="profile-support-card"');
+  const profileButton = html.indexOf('id="profileSupportButton"');
+  assert.ok(floating >= 0, "assistant floating launcher");
+  assert.ok(html.includes('class="assistant-fab"'));
+  assert.ok(html.includes('data-go="fb"'));
+  assert.ok(html.includes('aria-label="فتح المساعد الذكي"'));
+  assert.ok(profilePanel >= 0 && profileSupport > profilePanel, "support card inside profile");
+  assert.ok(profileButton > profileSupport);
+  assert.match(html.slice(profileSupport, profileButton + 300), /data-open-support/);
+  assert.match(html, /\.assistant-fab\s*\{[^}]*position:\s*fixed/s);
+  assert.match(html, /\.assistant-fab\s*\{[^}]*border-radius:\s*50%/s);
+  assert.match(html, /body\.is-scrolling\s+\.assistant-fab\s*\{[^}]*opacity:\s*\.6/);
+  assert.match(html, /assistantLauncher\.hidden\s*=\s*v===["']fb["']/);
+  assert.doesNotMatch(html, /id="floatingSupportCenter"/);
 });

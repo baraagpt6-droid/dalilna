@@ -9,7 +9,7 @@ test("v3 app files load in PWA while offline-first enhancements remain isolated 
  assert.ok(html.includes("v3.0.0.css?v=3.1.0-profile-polish1"));
  assert.ok(html.includes("v3.0.0.js?v=3.1.0-profile-identity1"));
  assert.ok(html.includes("./offline-data.js?v=3.1.0-offline2"));
- assert.ok(read("sw.js").includes("v3.2.0-offline-first5-auth-support-qr2"));
+ assert.ok(read("sw.js").includes("v3.2.0-offline-first5-auth-support-qr3"));
  assert.ok(!androidHtml.includes("offline-data.js"));
  assert.ok(!androidHtml.includes('id="offlineStatus"'));
  assert.ok(!androidJs.includes("window.DalilnaOffline"));

@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "dalilna-pwa-";
-const CACHE_NAME = CACHE_PREFIX + "v3.2.0-offline-first5-auth-support-qr2";
+const CACHE_NAME = CACHE_PREFIX + "v3.2.0-offline-first5-auth-support-qr3";
 const MAX_FETCH_ATTEMPTS = 3;
 const APP_SHELL = [
   "./",
