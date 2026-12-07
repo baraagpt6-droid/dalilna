@@ -4,7 +4,7 @@
   if (typeof module === "object" && module.exports) module.exports = api;
   if (root) root.DalilnaSmartUpgrades = api;
   if (root && root.document) {
-    const start = () => initializeSmartUpgradeUI(root, api);
+    const start = () => api.initializeSmartUpgradeUI(root, api);
     if (root.document.readyState === "loading") root.document.addEventListener("DOMContentLoaded", start, { once: true });
     else start();
   }
@@ -133,8 +133,12 @@
     return /خدمات?\s*المغتربين|للمغتربين|المغتربون|expat\s*services?|diaspora\s*services?/i.test(values);
   }
 
-  function buildWhatsAppUrl(message) {
-    return "https://wa.me/?text=" + encodeURIComponent(String(message || ""));
+  function buildWhatsAppUrl(message, recipientNumber) {
+    const channels = { asia: "60183762776", middleEast: "905365648731" };
+    const digits = String(recipientNumber ?? "").replace(/[^0-9]/g, "");
+    const recipient = channels[String(recipientNumber || "")] ||
+      (["60183762776", "905365648731"].includes(digits) ? digits : "60183762776");
+    return "https://wa.me/" + recipient + "?text=" + encodeURIComponent(String(message || ""));
   }
 
   function buildExpatOrderMessage(data) {
@@ -327,7 +331,7 @@
         if (copy) copy.dataset.message = message;
         return;
       }
-      const target = api.buildWhatsAppUrl(message);
+      const target = api.buildWhatsAppUrl(message, data.supportChannel);
       const opened = root.open(target, "_blank", "noopener,noreferrer");
       if (!opened) toast("حُفظ الطلب. افتح واتساب من زر نسخ الرسالة لإكمال الإرسال.");
       else toast("تم تجهيز الطلب في واتساب. راجع الرسالة ثم أرسلها مباشرة.");
@@ -377,7 +381,7 @@
         $("#copyReportMessage").dataset.message = message;
         return;
       }
-      const opened = root.open(api.buildWhatsAppUrl(message), "_blank", "noopener,noreferrer");
+      const opened = root.open(api.buildWhatsAppUrl(message, data.supportChannel), "_blank", "noopener,noreferrer");
       if (!opened) toast("حُفظ البلاغ. انسخ الرسالة لإكمال الإرسال عبر واتساب.");
       else toast("تم تجهيز البلاغ في واتساب. راجع البيانات ثم أرسلها.");
       $("#copyReportMessage").dataset.message = message;
@@ -434,6 +438,7 @@
   }
 
   return {
+    initializeSmartUpgradeUI,
     YEMEN_TIME_ZONE,
     REQUEST_TYPES,
     normalizeDigits,

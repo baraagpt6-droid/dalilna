@@ -53,6 +53,8 @@ function walkPublicFiles(relativeDir) {
 }
 const publicFiles = [
   "index.html", "marketplace-client.js", "profile-manager.js", "features-2.1.js", "sw.js",
+  "smart-upgrades.js", "smart-upgrades.css", "auth-support.js", "auth-support.css",
+  "promo-qr.html", "promo-qr.js",
   "app-update.js", "app-native-bridge.js", "v3.0.0.js", "v3.0.0.css",
   "regional-catalog-runtime.js", "regions-yemen.js", "regions-profiles.js",
   "privacy.html", "terms.html", "data-deletion.html", "manifest.json",
@@ -118,7 +120,7 @@ test("Android WebView source assets remain present in this web-only release", ()
 });
 
 test("service worker cache revision is raised for the profile release", () => {
-  assert.ok(read("sw.js").includes("v3.2.0-offline-first3-smart-upgrades1"));
+  assert.ok(read("sw.js").includes("v3.2.0-offline-first4-auth-support-qr1"));
   assert.ok(read("sw.js").includes("./profile-manager.js?v=3.1.0-ui-unified2"));
 });
 

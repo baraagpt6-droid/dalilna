@@ -19,6 +19,8 @@
 <script src="./regional-catalog-runtime.js"></script>
 <link rel="stylesheet" href="./smart-upgrades.css?v=3.2.0">
 <script src="./smart-upgrades.js?v=3.2.0"></script>
+<link rel="stylesheet" href="./auth-support.css?v=3.2.0-auth1">
+<script src="./auth-support.js?v=3.2.0-auth1"></script>
 <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
 <title>دليلنا | دليل الخدمات والمحلات في اليمن</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23181411'/%3E%3Cpath d='M18 54 A32 32 0 0 1 82 54 Z' fill='none' stroke='%23F4EFE6' stroke-width='4'/%3E%3Cpath d='M22 54 L36 54 A14 14 0 0 1 42 42 L29 33 A28 28 0 0 0 22 54 Z' fill='%233A7EC2'/%3E%3Cpath d='M29 33 L42 42 A14 14 0 0 1 50 40 L50 26 A28 28 0 0 0 29 33 Z' fill='%23E8A025'/%3E%3Cpath d='M50 26 L50 40 A14 14 0 0 1 58 42 L71 33 A28 28 0 0 0 50 26 Z' fill='%23D6455D'/%3E%3Cpath d='M71 33 L58 42 A14 14 0 0 1 64 54 L78 54 A28 28 0 0 0 71 33 Z' fill='%23E8A025'/%3E%3Ccircle cx='50' cy='54' r='11' fill='%23F2B949' stroke='%23F4EFE6' stroke-width='3'/%3E%3Crect x='18' y='54' width='64' height='24' rx='4' fill='%23181411' stroke='%23F4EFE6' stroke-width='4'/%3E%3Cpath d='M50 54 v24 M18 66 h64' stroke='%23F4EFE6' stroke-width='3'/%3E%3C/svg%3E">
@@ -643,6 +645,66 @@ label{display:grid;gap:4px;font-size:13.5px;font-weight:500}
 
 </head>
 <body>
+<section id="dalilnaWelcomeScreen" class="dalilna-auth-screen" dir="rtl" hidden aria-hidden="true" data-auth-mode="login" aria-label="الترحيب وتسجيل الدخول">
+  <div class="dalilna-auth-card">
+    <header class="dalilna-auth-hero">
+      <img class="dalilna-auth-logo" src="./icons/icon.svg" alt="شعار دليلنا" width="76" height="76">
+      <h1>دليلنا — دليل اليمن</h1>
+      <p>دليلك التجاري والخدمي الشامل في كل محافظات اليمن</p>
+    </header>
+    <div class="dalilna-auth-intro">
+      <b id="authWelcomeGreeting">مرحباً بك من جديد — اختر طريقة الدخول المناسبة لك</b>
+      <span>استخدم حساباً محلياً أو ابدأ التصفح مباشرة دون انتظار الاتصال</span>
+    </div>
+    <div class="dalilna-auth-tabs" role="tablist" aria-label="طريقة الدخول">
+      <button type="button" id="authLoginTab" data-auth-tab="login" role="tab" aria-selected="true" class="is-active">تسجيل الدخول</button>
+      <button type="button" id="authRegisterTab" data-auth-tab="register" role="tab" aria-selected="false">حساب جديد</button>
+    </div>
+    <form id="localAuthForm" class="dalilna-auth-form" novalidate>
+      <h2 id="authFormHeading">تسجيل الدخول</h2>
+      <p id="authFormHint" class="dalilna-auth-disclaimer">ادخل إلى حسابك المحلي أو تابع التصفح كزائر.</p>
+      <label id="authNameField" hidden>الاسم
+        <input id="authDisplayName" type="text" maxlength="80" autocomplete="name" placeholder="الاسم الذي سيظهر في حسابك">
+      </label>
+      <label>البريد الإلكتروني أو رقم الهاتف
+        <input id="authIdentity" type="text" inputmode="email" maxlength="160" autocomplete="username" required placeholder="البريد الإلكتروني أو رقم الهاتف">
+      </label>
+      <label>كلمة المرور
+        <div class="dalilna-auth-password">
+          <input id="authPassword" type="password" minlength="8" maxlength="128" autocomplete="current-password" required placeholder="8 أحرف على الأقل">
+          <button id="authPasswordToggle" type="button" aria-pressed="false">إظهار</button>
+        </div>
+      </label>
+      <div class="dalilna-auth-links">
+        <button type="button" id="authForgotPassword">نسيت كلمة المرور؟</button>
+        <span>تُحفظ بيانات الحساب محلياً على هذا الجهاز</span>
+      </div>
+      <button id="authSubmitButton" type="submit" class="dalilna-auth-primary">تسجيل الدخول</button>
+    </form>
+    <section id="authRecoveryPanel" hidden aria-label="استعادة الحساب">
+      <p>الحساب المحلي محفوظ على هذا الجهاز فقط. لا يمكن استعادة كلمة المرور محلياً. تواصل مع فريق الدعم للمساعدة أو أنشئ حساباً محلياً جديداً.</p>
+      <label>وسيلة التواصل
+        <input id="authRecoveryContact" type="text" readonly value="فريق دعم دليلنا — خدمة العملاء">
+      </label>
+      <div class="recovery-actions">
+        <button type="button" id="authRecoverySupport">فتح الدعم الفني</button>
+        <button type="button" id="authRecoveryClose">إغلاق</button>
+      </div>
+    </section>
+    <div class="dalilna-auth-divider">أو</div>
+    <button type="button" id="authGoogleButton" class="dalilna-auth-google" aria-describedby="authGoogleDisclosure">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.7-.4-4H24v7.6h11a9.5 9.5 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.8 6.1-14.9Z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.8l-6.6-5.1c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3A20 20 0 0 0 24 44Z"/><path fill="#FBBC05" d="M12.6 27.7a12 12 0 0 1 0-7.4V15H5.8a20 20 0 0 0 0 18Z"/><path fill="#EA4335" d="M24 11.9c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 5.9 29.5 4 24 4A20 20 0 0 0 5.8 15l6.8 5.3c1.6-4.8 6.1-8.4 11.4-8.4Z"/></svg>
+      المتابعة باستخدام Google
+    </button>
+    <p id="authGoogleDisclosure" class="dalilna-auth-disclaimer">خيار Google ظاهر للتجهيز، وتسجيل الدخول الخارجي غير مفعّل في هذه النسخة.</p>
+    <button type="button" id="welcomeGuestButton" class="dalilna-auth-guest">تصفح كزائر</button>
+    <div class="dalilna-auth-links">
+      <a id="authPrivacyLink" href="#legalDialog" data-auth-legal>سياسة الخصوصية وشروط الاستخدام</a>
+      <button type="button" id="welcomeSupportButton" data-open-support>الدعم الفني والاستفسارات</button>
+    </div>
+    <p class="dalilna-auth-disclaimer">الحساب والمفضلة ومسودات الطلبات تحفظ على جهازك. لا تتم مزامنة بيانات الحساب إلى خادم خارجي.</p>
+  </div>
+</section>
 <div id="offlineStatus" class="offline-status" role="status" aria-live="polite" hidden>وضع عدم الاتصال — يتم العرض من النسخة المحفوظة</div>
 
 <header class="app">
@@ -674,6 +736,7 @@ label{display:grid;gap:4px;font-size:13.5px;font-weight:500}
     </a>
     <div class="top-tools">
       <button type="button" class="tbtn v3-favorite-trigger" id="savedHubBtn" aria-label="المفضلة والمحفوظات" title="المفضلة والمحفوظات"><span aria-hidden="true">♥</span><span class="lbl">المحفوظات</span><span class="v3-count-badge" id="savedHubCount">0</span></button>
+      <button type="button" class="tbtn" id="openSupportCenter" data-open-support="true" title="الدعم الفني والاستفسارات">الدعم</button>
       <button type="button" class="tbtn" id="accountBtn" title="تبديل الحساب">
         <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         <span class="lbl" id="accountLbl">عميل</span>
@@ -1065,7 +1128,41 @@ label{display:grid;gap:4px;font-size:13.5px;font-weight:500}
  <button type="button" class="privacy-options-entry" id="privacyOptionsEntry" hidden>خيارات خصوصية الإعلانات</button>
  <button type="button" id="openLegalModal">إخلاء المسؤولية وشروط الاستخدام</button>
  <div><a href="./privacy.html">سياسة الخصوصية</a> · <a href="./terms.html">شروط الاستخدام</a></div>
+ <button type="button" id="footerSupportCenter" class="support-footer-trigger" data-open-support>الدعم الفني والاستفسارات</button>
+ <a href="./promo-qr.html" class="support-footer-trigger">ملصق QR — A5</a>
 </footer>
+<button type="button" id="floatingSupportCenter" class="floating-support-trigger" data-open-support>الدعم الفني</button>
+<dialog id="supportCenterDialog" class="support-center-dialog" aria-labelledby="supportCenterTitle">
+  <div class="support-center-body">
+    <div class="support-center-head">
+      <div>
+        <h2 id="supportCenterTitle">الدعم الفني والاستفسارات — خدمة عملاء دليلنا</h2>
+        <p>اختر قناة التواصل المناسبة. يمكنك الاتصال أو فتح واتساب أو نسخ الرقم مباشرة.</p>
+      </div>
+      <button type="button" id="closeSupportCenter" class="support-center-close" aria-label="إغلاق">×</button>
+    </div>
+    <p class="support-channel-title">فريق دعم دليلنا — خدمة العملاء</p>
+    <section class="support-channel-card" data-support-channel="asia">
+      <b class="support-channel-title">خدمة العملاء والدعم الفني — آسيا وماليزيا</b>
+      <b class="support-channel-number" dir="ltr">+60 18-376 2776</b>
+      <div class="support-channel-actions">
+        <a href="https://wa.me/60183762776?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%A5%D9%84%D9%89%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D9%85%D9%86%20%D9%81%D8%B1%D9%8A%D9%82%20%D8%AF%D8%B9%D9%85%20%D8%AF%D9%84%D9%8A%D9%84%D9%86%D8%A7." target="_blank" rel="noopener noreferrer">واتساب مباشر</a>
+        <a href="tel:+60183762776">اتصال</a>
+        <button type="button" data-support-copy="60183762776">نسخ الرقم</button>
+      </div>
+    </section>
+    <section class="support-channel-card" data-support-channel="middleEast">
+      <b class="support-channel-title">خدمة العملاء وإدارة الأنشطة — تركيا والشرق الأوسط</b>
+      <b class="support-channel-number" dir="ltr">+90 536 564 87 31</b>
+      <div class="support-channel-actions">
+        <a href="https://wa.me/905365648731?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%A5%D9%84%D9%89%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D9%85%D9%86%20%D9%81%D8%B1%D9%8A%D9%82%20%D8%AF%D8%B9%D9%85%20%D8%AF%D9%84%D9%8A%D9%84%D9%86%D8%A7." target="_blank" rel="noopener noreferrer">واتساب مباشر</a>
+        <a href="tel:+905365648731">اتصال</a>
+        <button type="button" data-support-copy="905365648731">نسخ الرقم</button>
+      </div>
+    </section>
+    <p class="support-center-note">يُعرض الرقم بصفته قناة دعم رسمية باسم فريق دعم دليلنا — خدمة العملاء.</p>
+  </div>
+</dialog>
 
 <dialog id="expatOrderDlg" class="smart-upgrade-dialog" aria-labelledby="expatOrderTitle">
   <form id="expatOrderForm" class="smart-dialog-body">
@@ -1076,6 +1173,12 @@ label{display:grid;gap:4px;font-size:13.5px;font-weight:500}
       <label>المحافظة<select id="expatGovernorate" name="governorate" required><option value="">اختر المحافظة</option></select></label>
       <label>المديرية<select id="expatDistrict" name="district" required disabled><option value="">اختر المديرية</option></select></label>
     </div>
+    <label>جهة التواصل الرسمية
+      <select name="supportChannel" id="expatSupportChannel" data-support-channel-select required>
+        <option value="asia">فريق دعم دليلنا — خدمة العملاء (+60 18-376 2776)</option>
+        <option value="middleEast">فريق دعم دليلنا — خدمة العملاء (+90 536 564 87 31)</option>
+      </select>
+    </label>
     <div class="smart-field-grid">
       <label>اسم المستلم في اليمن<input name="recipientName" maxlength="80" required placeholder="اسم الشخص المستلم"></label>
       <label>رقم المستلم في اليمن<input name="recipientPhone" type="tel" dir="ltr" inputmode="tel" maxlength="30" required placeholder="9677xxxxxxxx"></label>
@@ -1095,6 +1198,12 @@ label{display:grid;gap:4px;font-size:13.5px;font-weight:500}
       <label>المحافظة<select id="reportGovernorate" name="governorate" required><option value="">اختر المحافظة</option></select></label>
       <label>المديرية<select id="reportDistrict" name="district" disabled><option value="">اختر المديرية</option></select></label>
     </div>
+    <label>جهة التواصل الرسمية
+      <select name="supportChannel" id="reportSupportChannel" data-support-channel-select required>
+        <option value="asia">فريق دعم دليلنا — خدمة العملاء (+60 18-376 2776)</option>
+        <option value="middleEast">فريق دعم دليلنا — خدمة العملاء (+90 536 564 87 31)</option>
+      </select>
+    </label>
     <label>اسم مقدم البلاغ<input id="reporterName" name="reporterName" maxlength="80" placeholder="اختياري"></label>
     <label>تفاصيل التعديل المطلوب<textarea id="reportDetails" name="details" maxlength="1000" required placeholder="اكتب البيانات الصحيحة أو التغيير المطلوب"></textarea></label>
     <label>رقم للتواصل (اختياري)<input id="reportContactPhone" name="contactPhone" type="tel" dir="ltr" inputmode="tel" maxlength="30" placeholder="رقم الهاتف"></label>
@@ -1191,6 +1300,7 @@ label{display:grid;gap:4px;font-size:13.5px;font-weight:500}
         </div>
       </div>
       <button type="button" class="ghost profile-edit-toggle" id="profileEditToggle">تعديل البيانات</button>
+      <button type="button" class="ghost" id="openLocalAuth">تسجيل الدخول / حساب محلي</button>
       <form id="profileEditForm" class="profile-edit-form" hidden>
         <section id="merchantSyncPanel" class="profile-sync-panel" hidden>
           <h4>استعادة بيانات متجر منشور</h4>
@@ -1368,9 +1478,16 @@ label{display:grid;gap:4px;font-size:13.5px;font-weight:500}
       <input type="checkbox" id="ugcTermsAccept" required style="width:18px;height:18px;flex:none;margin-top:3px">
       <span>أؤكد أن المعلومات والصورة التي أرسلها تخصني أو لدي إذن بنشرها، وأوافق على <a href="./terms.html" target="_blank" rel="noopener noreferrer">شروط الاستخدام وسياسة المحتوى</a>. أفهم أن الإعلان ينتظر مراجعة الإدارة، ويمكن للمستخدمين الإبلاغ عنه أو حظر البائع.</span>
     </label>
+    <label>جهة التواصل الرسمية
+      <select id="listingSupportChannel" name="supportChannel" data-support-channel-select required>
+        <option value="asia">فريق دعم دليلنا — خدمة العملاء (+60 18-376 2776)</option>
+        <option value="middleEast">فريق دعم دليلنا — خدمة العملاء (+90 536 564 87 31)</option>
+      </select>
+    </label>
     <p class="err" id="ferr"></p>
     <div class="fbtn">
       <button class="add" type="submit" id="save">حفظ ونشر</button>
+      <button type="button" class="ghost" id="sendListingSupportWhatsApp">إرسال عبر واتساب للدعم</button>
     </div>
   </form>
 </dialog>
@@ -2999,6 +3116,16 @@ const digits=p=>String(p||"").replace(/\D/g,"");
 function yemenPhoneDetails(phone){return window.DalilnaRegionalCatalog?.yemenPhone(phone)||{local:digits(phone),isMobile:false,whatsapp:""};}
 function yemenWhatsAppUrl(phone,message){const data=yemenPhoneDetails(phone);return data.isMobile?"https://wa.me/"+data.whatsapp+(message?"?text="+encodeURIComponent(message):""):"";}
 const waLink=p=>yemenWhatsAppUrl(p,"مرحباً، وجدت محلكم في تطبيق دليلنا وأريد الاستفسار عن الخدمة.");
+function buildExpatReferralHTML(item,phone,english=false){
+ const raw=item?.expat_perk??item?.expatPerk;
+ const perk=typeof raw==="string"?raw.trim():raw&&typeof raw==="object"?String(raw.text||raw.title||raw.description||"").trim():"";
+ if(!perk)return {badge:"",action:""};
+ const badge='<span class="expat-perk-badge">'+esc(perk)+'</span>';
+ const enabled=window.DalilnaAuthSupport?.isEnabledFlag?.(item?.direct_referral_enabled??item?.directReferralEnabled)===true;
+ const number=String(phone||"").replace(/[^0-9]/g,"");
+ const action=enabled&&number.length>=8?'<button type="button" data-direct-referral data-referral-phone="'+esc(number)+'" data-referral-name="'+esc(item?.name||"")+'" data-referral-perk="'+esc(perk)+'">'+(english?"Ask about the expat benefit via Dalilna":"استفسر عن ميزة المغتربين عبر دليلنا")+"</button>":"";
+ return {badge,action};
+}
 const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("on"),3200);};
 async function sha256(str){if(!window.crypto||!window.crypto.subtle)throw new Error("secure-context-required");const buf=await window.crypto.subtle.digest("SHA-256",new TextEncoder().encode(str));return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");}
 
@@ -3089,7 +3216,7 @@ const DEFAULT_STATE={
   seedCatalogVersion:0,
   pending:[],
   ads:[
-    {id:"ad1",title:"أعلن عن محلك أو مشروعك مجاناً",text:"وصل خدماتك لكل أبناء مديرية حبيش والمغتربين",phone:"967777000000"}
+    {id:"ad1",title:"أعلن عن محلك أو مشروعك مجاناً",text:"وصل خدماتك لكل أبناء مديرية حبيش والمغتربين",phone:"60183762776"}
   ],
   fx:{s:{},a:{},date:""},
   rates:{},
@@ -3114,7 +3241,7 @@ const DEFAULT_STATE={
   installDate:Date.now(),
   aiCloudConsent:false,
   onboarded:false,
-  adminWhatsApp:"967777000000",
+  adminWhatsApp:"60183762776",
   theme:"dark"
 };
 
@@ -3146,6 +3273,7 @@ function normalizeState(raw){
     gov:cleanText(x.gov,80),dist:cleanText(x.dist,80),area:cleanText(x.area,100),village:cleanText(x.village,120),
     phone:cleanText(x.phone,40),hours:cleanText(x.hours||x.work_hours||x.workHours||x.opening_hours||x.openingHours,160),work_hours:cleanText(x.work_hours||x.workHours||x.opening_hours||x.openingHours,160),is_24_hours:[x.is_24_hours,x.is24Hours,x.isTwentyFourHours,x.open24Hours].some(value=>value===true||value===1||["true","1","yes","نعم"].includes(String(value??"").trim().toLowerCase())),daily_offer:typeof x.daily_offer==="string"?cleanText(x.daily_offer,180):typeof x.dailyOffer==="string"?cleanText(x.dailyOffer,180):x.daily_offer&&typeof x.daily_offer==="object"?cleanText(x.daily_offer.text||x.daily_offer.title||x.daily_offer.description,180):x.daily_offer===true||x.dailyOffer===true?"عرض خاص متاح":"",expat_service:[x.expat_service,x.expatService,x.forExpats,x.for_expats,x.expat_services].some(value=>value===true||value===1||["true","1","yes","نعم"].includes(String(value??"").trim().toLowerCase())),price:cleanText(x.price,80),country:cleanText(x.country,80),
     desc:cleanText(x.desc,300),img:safeImageData(x.img),ownerPhone:cleanText(x.ownerPhone,40),aiChecked:x.aiChecked===true,
+    expat_perk:typeof x.expat_perk==="string"?cleanText(x.expat_perk,180):typeof x.expatPerk==="string"?cleanText(x.expatPerk,180):x.expat_perk&&typeof x.expat_perk==="object"?cleanText(x.expat_perk.text||x.expat_perk.title||x.expat_perk.description,180):"",direct_referral_enabled:[x.direct_referral_enabled,x.directReferralEnabled].some(value=>value===true||value===1||["true","1","yes","enabled"].includes(String(value??"").trim().toLowerCase())),
     isPublicSeed:x.isPublicSeed===true,seedKind:["business","product"].includes(x.seedKind)?x.seedKind:"",
     sourceName:cleanText(x.sourceName,100),sourceLabel:cleanText(x.sourceLabel,100),sourceUrl:safeExternalUrl(x.sourceUrl),
     hidden:x.hidden===true,hiddenReason:cleanText(x.hiddenReason,240),
@@ -3198,6 +3326,7 @@ function normalizeState(raw){
   const rates={};
   for(const [id,r] of Object.entries(ratesRaw))if(r&&typeof r==="object")rates[cleanText(id,80)]={n:cleanNumber(r.n,0,0,1e9),sum:cleanNumber(r.sum,0,0,5e9)};
   const arrayOfObjects=(v)=>Array.isArray(v)?v.filter(x=>x&&typeof x==="object"&&!Array.isArray(x)):[];
+  const savedAdminWhatsApp=digits(cleanText(raw.adminWhatsApp,24));
   return {
     ...base,...raw,
     fx:{s:{},a:{},date:""},
@@ -3207,6 +3336,7 @@ function normalizeState(raw){
       id:cleanText(x.id,80)||"pending_"+i,name:cleanText(x.name,80),cat:CAT_KEYS.has(x.cat)?x.cat:"other",
       gov:cleanText(x.gov,80),dist:cleanText(x.dist,80),area:cleanText(x.area,100),village:cleanText(x.village,120),
       phone:cleanText(x.phone,40),hours:cleanText(x.hours||x.work_hours||x.workHours||x.opening_hours||x.openingHours,160),work_hours:cleanText(x.work_hours||x.workHours||x.opening_hours||x.openingHours,160),is_24_hours:[x.is_24_hours,x.is24Hours,x.isTwentyFourHours,x.open24Hours].some(value=>value===true||value===1||["true","1","yes","نعم"].includes(String(value??"").trim().toLowerCase())),daily_offer:typeof x.daily_offer==="string"?cleanText(x.daily_offer,180):typeof x.dailyOffer==="string"?cleanText(x.dailyOffer,180):x.daily_offer&&typeof x.daily_offer==="object"?cleanText(x.daily_offer.text||x.daily_offer.title||x.daily_offer.description,180):x.daily_offer===true||x.dailyOffer===true?"عرض خاص متاح":"",expat_service:[x.expat_service,x.expatService,x.forExpats,x.for_expats,x.expat_services].some(value=>value===true||value===1||["true","1","yes","نعم"].includes(String(value??"").trim().toLowerCase())),price:cleanText(x.price,80),country:cleanText(x.country,80),
+      expat_perk:typeof x.expat_perk==="string"?cleanText(x.expat_perk,180):typeof x.expatPerk==="string"?cleanText(x.expatPerk,180):x.expat_perk&&typeof x.expat_perk==="object"?cleanText(x.expat_perk.text||x.expat_perk.title||x.expat_perk.description,180):"",direct_referral_enabled:[x.direct_referral_enabled,x.directReferralEnabled].some(value=>value===true||value===1||["true","1","yes","enabled"].includes(String(value??"").trim().toLowerCase())),
       desc:cleanText(x.desc,300),img:safeImageData(x.img),ownerPhone:cleanText(x.ownerPhone,40),aiChecked:x.aiChecked===true,
       requestType:["ad","listing"].includes(x.requestType)?x.requestType:"listing",
       productType:PRODUCT_TYPES_LOCAL.has(x.productType)?x.productType:"other",
@@ -3253,7 +3383,7 @@ function normalizeState(raw){
     installDate:cleanNumber(raw.installDate,base.installDate,1,Number.MAX_SAFE_INTEGER),
     aiCloudConsent:raw.aiCloudConsent===true,
     onboarded:raw.onboarded===true,
-    adminWhatsApp:digits(cleanText(raw.adminWhatsApp,24))||base.adminWhatsApp,
+    adminWhatsApp:["60183762776","905365648731"].includes(savedAdminWhatsApp)?savedAdminWhatsApp:base.adminWhatsApp,
     theme:raw.theme==="light"?"light":"dark",lang:raw.lang==="en"?"en":"ar",
     defaultGovernorate:cleanText(raw.defaultGovernorate,80),
     notificationsEnabled:raw.notificationsEnabled===true
@@ -4257,6 +4387,7 @@ function cardHTML(i){
   const hoursText=i.work_hours||i.workHours||i.hours||i.openingHours||"";
   const offerValue=i.daily_offer??i.dailyOffer;
   const offerText=typeof offerValue==="string"?offerValue:offerValue&&typeof offerValue==="object"?(offerValue.text||offerValue.title||"عرض خاص متاح"):offerValue===true?"عرض خاص متاح":"";
+  const referral=buildExpatReferralHTML(i,i.phone,curLang==="en");
   const km=(flt.near&&userPos)?calcKm(userPos.lat,userPos.lng,i.lat,i.lng):null;
   const imgSrc=safeImageData(i.img);
   const rObj=S.rates[i.id];
@@ -4281,12 +4412,14 @@ function cardHTML(i){
     </div>
     ${i.desc?`<p class="desc">${esc(i.desc)}</p>`:""}
     ${offerText?`<div class="daily-offer-ribbon">${esc(offerText)}</div>`:""}
+    ${referral.badge}
     ${i.sourceName?`<small class="where">المصدر: ${esc(i.sourceName)}</small> <span class="verification-badge">دليل مفتوح</span>`:""}
     <div class="acts">
       ${i.phone?`${yemenPhoneDetails(i.phone).isMobile?`<a class="wa" href="${waLink(i.phone)}" target="_blank" rel="noopener noreferrer">${T("wa")}</a>`:""}<a class="tel" href="tel:${digits(i.phone)}">${esc(i.phone)}</a><button type="button" class="smart-copy-number" data-copy-number="${digits(i.phone)}">نسخ الرقم</button>`:""}
       ${i.sourceUrl?`<a class="tel public-source-link" href="${esc(i.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(i.sourceLabel||"عرض المصدر")}</a>`:""}
       <button type="button" class="favorite-toggle ${isFav?"on":""}" data-fav="${esc(i.id)}" aria-pressed="${isFav}" title="${T("fltFav")}">${isFav?"★ محفوظ":"☆ حفظ"}</button>
       <button type="button" class="ibtn" data-shr="${esc(i.id)}" title="${T("share")}">${T("share")}</button>
+      ${referral.action}
       <button type="button" class="smart-report-button" data-report-listing="${esc(i.id)}" data-report-name="${esc(i.name)}" data-report-governorate="${esc(i.gov||"")}" data-report-district="${esc(i.dist||"")}">إبلاغ عن تعديل بيانات</button>
       ${canManage(i)?`<button type="button" class="del" data-edit="${esc(i.id)}">${T("edit")}</button>`:""}
       ${canDelete(i)?`<button type="button" class="del" style="color:var(--danger)" data-del="${esc(i.id)}">${T("del")}</button>`:""}
@@ -4929,6 +5062,7 @@ function liveDirectoryCardHTML(item){
  const statusBadge=verified
   ?'<span class="verification-badge verified">'+(english?"✓ Verified":"✓ موثق")+'</span>'
   :'<span class="verification-badge">'+(english?"Open directory":"دليل مفتوح")+'</span>';
+ const referral=buildExpatReferralHTML(record,phone,english);
  const category=catLabel(record.category||"other");
  const hasPoint=record.lat!=null&&record.lon!=null&&Number.isFinite(lat)&&Number.isFinite(lon);
  const shareMap=hasPoint
@@ -4945,12 +5079,12 @@ function liveDirectoryCardHTML(item){
  const itemId=String(record.id||record.osmId||record.sourceId||[record.name,gov,district].filter(Boolean).join("|"));
  const isFav=Boolean(window.DALILNA_V3_BRIDGE?.hasFavorite?.(itemId));
  const favorite=itemId?'<button type="button" class="favorite-toggle '+(isFav?"on":"")+'" data-fav="'+esc(itemId)+'" aria-pressed="'+isFav+'">'+(isFav?"★ محفوظ":"☆ حفظ")+'</button>':"";
- const quickActions='<div class="live-directory-actions smart-card-actions"><button type="button" class="smart-report-button" data-report-listing="'+esc(itemId)+'" data-report-name="'+esc(record.name||"")+'" data-report-governorate="'+esc(gov)+'" data-report-district="'+esc(district)+'">'+(english?"Report a data change":"إبلاغ عن تعديل بيانات")+'</button>'+favorite+'</div>';
+ const quickActions=referral.action+'<div class="live-directory-actions smart-card-actions"><button type="button" class="smart-report-button" data-report-listing="'+esc(itemId)+'" data-report-name="'+esc(record.name||"")+'" data-report-governorate="'+esc(gov)+'" data-report-district="'+esc(district)+'">'+(english?"Report a data change":"إبلاغ عن تعديل بيانات")+'</button>'+favorite+'</div>';
  return '<article class="live-directory-card"><div class="live-directory-card-head"><h3>'+esc(record.name||(english?"Unnamed place":"مكان بدون اسم"))+'</h3><div class="live-directory-badges"><span class="tag">'+esc(category)+'</span>'+statusBadge+'</div></div>'+
  (location?'<p>'+(english?"Governorate and district: ":"المحافظة والمديرية: ")+'<bdi dir="auto">'+esc(location)+'</bdi></p>':"")+
  (record.address?'<p>'+(english?"Address: ":"العنوان: ")+'<bdi dir="auto">'+esc(record.address)+'</bdi></p>':"")+
  (hours?'<p>'+(english?"Opening hours: ":"ساعات العمل: ")+esc(hours)+'</p>':"")+
- (phone?'<p>'+(english?"Phone: ":"الهاتف: ")+'<bdi dir="ltr" class="ltr-value">'+esc(phone)+'</bdi> <button type="button" class="smart-copy-number" data-copy-number="'+esc(phone)+'">'+(english?"Copy number":"نسخ الرقم")+'</button></p>':"")+statusHtml+offerHtml+contact+map+share+quickActions+
+ (phone?'<p>'+(english?"Phone: ":"الهاتف: ")+'<bdi dir="ltr" class="ltr-value">'+esc(phone)+'</bdi> <button type="button" class="smart-copy-number" data-copy-number="'+esc(phone)+'">'+(english?"Copy number":"نسخ الرقم")+'</button></p>':"")+statusHtml+offerHtml+referral.badge+contact+map+share+quickActions+
  "</article>";
 }
 function geoapifyDirectoryCardHTML(item){
@@ -4969,7 +5103,8 @@ function geoapifyDirectoryCardHTML(item){
  const offerText=typeof rawOffer==="string"?rawOffer:rawOffer&&typeof rawOffer==="object"?(rawOffer.text||rawOffer.title||"عرض خاص متاح"):rawOffer===true?"عرض خاص متاح":"";
  const offerHtml=offerText?'<div class="daily-offer-ribbon">'+esc(offerText)+'</div>':"";
  const gov=item.governorate||item.gov||"",district=item.district||item.dist||"";
- const itemId=String(item.id||item.placeId||item.sourceId||[item.name,gov,district].filter(Boolean).join("|"));
+ const referral=buildExpatReferralHTML(item,phone,curLang==="en");
+  const itemId=String(item.id||item.placeId||item.sourceId||[item.name,gov,district].filter(Boolean).join("|"));
  const isFav=Boolean(window.DALILNA_V3_BRIDGE?.hasFavorite?.(itemId));
  const favorite='<button type="button" class="favorite-toggle '+(isFav?"on":"")+'" data-fav="'+esc(itemId)+'" aria-pressed="'+isFav+'">'+(isFav?"★ محفوظ":"☆ حفظ")+'</button>';
  const report='<button type="button" class="smart-report-button" data-report-listing="'+esc(itemId)+'" data-report-name="'+esc(item.name||"")+'" data-report-governorate="'+esc(gov)+'" data-report-district="'+esc(district)+'">إبلاغ عن تعديل بيانات</button>';
@@ -4977,8 +5112,8 @@ function geoapifyDirectoryCardHTML(item){
   ?'<a class="google-place-open" href="'+esc(item.mapsUrl)+'" target="_blank" rel="noopener noreferrer">فتح الموقع على الخريطة</a>'
   :"";
  return '<article class="live-directory-card google-place-card"><div class="live-directory-card-head"><h3>'+esc(item.name)+'</h3><span class="tag">'+esc(item.category||"خدمة")+'</span></div>'+
-  (item.address?'<p>العنوان: <bdi dir="auto">'+esc(item.address)+'</bdi></p>':"")+phoneHtml+website+hours+statusHtml+offerHtml+
-  '<div class="live-directory-actions">'+maps+(item.sourceUrl?'<a href="'+esc(item.sourceUrl)+'" target="_blank" rel="noopener noreferrer">مصدر بيانات المكان</a>':"")+favorite+report+'</div>'+
+  (item.address?'<p>العنوان: <bdi dir="auto">'+esc(item.address)+'</bdi></p>':"")+phoneHtml+website+hours+statusHtml+offerHtml+referral.badge+
+  '<div class="live-directory-actions">'+referral.action+maps+(item.sourceUrl?'<a href="'+esc(item.sourceUrl)+'" target="_blank" rel="noopener noreferrer">مصدر بيانات المكان</a>':"")+favorite+report+'</div>'+
   '<span class="verification-badge">دليل مفتوح</span></article>';
 }
 function liveApprovedListingCardHTML(item){
@@ -6914,7 +7049,7 @@ $("#ticketForm").addEventListener("submit",e=>{
 });
 
 // First run opens the unified profile card and only its inline editor.
-if(!S.onboarded){
+if(!S.onboarded&&!window.__DALILNA_WELCOME_PENDING){
   window.setTimeout(()=>{
     showDlg("#accountDlg");
     renderProfilePanel();
@@ -6926,6 +7061,7 @@ window.setInterval(refreshPromoCountdown,60000);
 renderMerchantTools();
 
 window.DALILNA_V3_BRIDGE={
+  dismissFirstRun:()=>{S.onboarded=true;saveState();return true;},
   profile:()=>({...S.profile}),
   profileReady:()=>!!(S.profile?.phone&&(S.profile.activeRole==="merchant"?merchantProfileReady(S.profile):S.profile.customerName)),
   saveProfile:(patch={})=>{
@@ -6955,6 +7091,8 @@ window.DALILNA_V3_BRIDGE={
   snapshot:()=>({role:S.session?.role||"client",activeRole:S.profile?.activeRole||"customer",profile:{...S.profile},merchant:S.session?.merchant||S.merchantProfile||null,onboarded:S.onboarded===true,installDate:S.installDate,directoryFavorites:(Array.isArray(S.favs)?S.favs:[]).map(id=>[...SEED_ITEMS,...S.items].find(item=>String(item.id)===String(id))).filter(Boolean).map(item=>({id:String(item.id),name:item.name||item.title||"",category:CN[item.cat]||item.cat||"خدمة",cat:item.cat||"other",governorate:item.gov||"",district:item.dist||"",area:item.area||item.village||"",phone:item.phone||"",lat:item.lat??item.latitude??null,lon:item.lng??item.lon??item.longitude??null,mapsUrl:item.mapsUrl||item.mapUrl||"",website:item.website||"",sourceUrl:item.sourceUrl||"",description:item.desc||""}))}),
   setDirectoryFavorite:(id,shouldSave)=>{const key=String(id),items=Array.isArray(S.favs)?S.favs:(S.favs=[]),index=items.indexOf(key);if(shouldSave&&index<0)items.push(key);else if(!shouldSave&&index>=0)items.splice(index,1);saveState();if(typeof renderProfilePanel==="function")renderProfilePanel();render();return items.includes(key);},
   hasFavorite:(id)=>S.favs.some(value=>String(value)===String(id)),
+  directoryFavoriteIds:()=>Array.isArray(S.favs)?S.favs.map(value=>String(value)):[],
+  restoreDirectoryFavorites:(ids)=>{if(!Array.isArray(ids))return false;S.favs=[...new Set(ids.map(value=>String(value).slice(0,160)).filter(Boolean))].slice(0,2000);saveState();renderProfilePanel();render();return true;},
   getSmartQuickFilter:()=>smartQuickFilter,
   setSmartQuickFilter
 };

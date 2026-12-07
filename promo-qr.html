@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#181411">
+<meta name="robots" content="noindex">
+<title>ملصق دليلنا — رمز QR</title>
+<style>
+@font-face{font-family:Readex Pro;font-style:normal;font-weight:400 800;src:url("./fonts/readex-pro-arabic.woff2") format("woff2");font-display:swap}
+:root{--ink:#181411;--paper:#fffdf9;--teal:#167e73;--gold:#d79a2e;--line:#e6ded3}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#eee9e1;color:var(--ink);font-family:"Readex Pro",Tahoma,sans-serif}
+.toolbar{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:16px}
+.toolbar label{display:flex;align-items:center;gap:8px;font-size:13px}
+.toolbar input{min-height:42px;width:min(70vw,300px);padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit}
+.toolbar button,.toolbar a{min-height:42px;padding:9px 15px;border:1px solid var(--teal);border-radius:10px;background:var(--teal);color:#fff;font:inherit;font-size:13px;text-decoration:none;cursor:pointer}
+.poster-wrap{display:grid;place-items:center;padding:8px 16px 28px}
+.poster{
+  width:148mm;height:210mm;max-width:100%;padding:13mm 12mm;background:var(--paper);
+  border:1px solid #e6ded3;box-shadow:0 18px 55px #0002;display:grid;grid-template-rows:auto auto 1fr auto;
+  justify-items:center;text-align:center;overflow:hidden;position:relative
+}
+.poster::before{content:"";position:absolute;inset:4mm;border:1px solid #d7c8b3;border-radius:4mm;pointer-events:none}
+.brand-mark{width:25mm;height:25mm;border-radius:7mm;box-shadow:0 4px 16px #0002}
+.poster h1{margin:5mm 0 1mm;font-size:25pt;line-height:1.25}
+.poster .subtitle{margin:0;color:#52615c;font-size:11pt;line-height:1.8}
+.poster-main{align-self:center;display:grid;justify-items:center;gap:5mm}
+.poster-instruction{margin:0;color:var(--teal);font-size:17pt;font-weight:800}
+.qr-frame{width:88mm;height:88mm;padding:5mm;border:1px solid var(--line);border-radius:8mm;background:#fff;display:grid;place-items:center;box-shadow:0 7px 28px #0000000b}
+.qr-frame svg{width:100%;height:100%;display:block}
+.poster-caption{max-width:95mm;margin:0;font-size:10.5pt;line-height:1.8;color:#5d554c}
+.shop-label{min-height:12mm;padding:2mm 5mm;border-bottom:1px solid var(--gold);font-size:15pt;font-weight:800;color:var(--teal)}
+.shop-label[hidden]{display:none}
+.poster-footer{width:100%;display:grid;gap:2mm;justify-items:center}
+.poster-footer strong{font-size:13pt}
+.poster-footer span{font-size:9pt;color:#6c6258;direction:ltr}
+@media(max-width:600px){
+  .poster-wrap{padding:0 10px 22px}
+  .poster{width:min(100%,560px);height:auto;min-height:0;aspect-ratio:148/210;padding:9mm 8mm}
+  .brand-mark{width:20mm;height:20mm}
+  .poster h1{font-size:clamp(21px,6vw,30px)}
+  .poster .subtitle{font-size:11px}
+  .poster-instruction{font-size:clamp(14px,4.4vw,20px)}
+  .qr-frame{width:min(58vw,88mm);height:min(58vw,88mm);padding:4mm}
+  .poster-caption{font-size:11px}
+}
+@page { size: A5 portrait; margin: 0; }
+@media print{
+  html,body{width:148mm;height:210mm;min-height:210mm;margin:0;background:#fff}
+  .toolbar{display:none!important}
+  .poster-wrap{display:block;padding:0;margin:0}
+  .poster{width:148mm;height:210mm;max-width:none;margin:0;padding:13mm 12mm;border:0;box-shadow:none;break-after:avoid;page-break-after:avoid}
+  .poster::before{inset:4mm}
+}
+</style>
+</head>
+<body>
+<section class="toolbar" aria-label="إعداد الملصق">
+  <label for="promoShopName">اسم المحل (اختياري)<input id="promoShopName" maxlength="70" autocomplete="organization" placeholder="اكتب اسم المحل"></label>
+  <button id="promoPrintButton" type="button">طباعة / حفظ PDF</button>
+  <a href="./index.html">العودة إلى دليلنا</a>
+</section>
+<main class="poster-wrap">
+  <article class="poster" aria-label="ملصق تحميل تطبيق دليلنا">
+    <header>
+      <img class="brand-mark" src="./icons/icon.svg" alt="شعار دليلنا">
+      <h1>دليلنا — دليل اليمن</h1>
+      <p class="subtitle">دليلك التجاري والخدمي الشامل في كل محافظات اليمن</p>
+    </header>
+    <section class="poster-main">
+      <b class="poster-instruction">امسح الرمز وافتح دليلنا</b>
+      <div class="qr-frame" id="promoQrCode" aria-label="رمز QR محلي"></div>
+      <b class="shop-label" id="promoShopLabel" hidden></b>
+      <p class="poster-caption">ابحث عن المحلات والخدمات والأنشطة في محافظات اليمن، وتواصل معها مباشرة من هاتفك</p>
+    </section>
+    <footer class="poster-footer">
+      <strong>متوفر على Google Play</strong>
+      <span>ye.dalilna.app</span>
+    </footer>
+  </article>
+</main>
+<script src="./promo-qr.js?v=3.2.0"></script>
+</body>
+</html>

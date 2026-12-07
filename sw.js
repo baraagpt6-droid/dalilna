@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "dalilna-pwa-";
-const CACHE_NAME = CACHE_PREFIX + "v3.2.0-offline-first3-smart-upgrades1";
+const CACHE_NAME = CACHE_PREFIX + "v3.2.0-offline-first4-auth-support-qr1";
 const MAX_FETCH_ATTEMPTS = 3;
 const APP_SHELL = [
   "./",
@@ -16,6 +16,10 @@ const APP_SHELL = [
   "./regional-catalog-runtime.js",
   "./smart-upgrades.css?v=3.2.0",
   "./smart-upgrades.js?v=3.2.0",
+  "./auth-support.css?v=3.2.0-auth1",
+  "./auth-support.js?v=3.2.0-auth1",
+  "./promo-qr.html",
+  "./promo-qr.js?v=3.2.0",
   "./profile-manager.js?v=3.1.0-ui-unified2",
   "./features-2.1.js?v=3.1.0",
   "./features-2.1.css?v=3.1.0",
@@ -58,6 +62,10 @@ const REQUIRED_SHELL = [
   "./regional-catalog-runtime.js",
   "./smart-upgrades.css?v=3.2.0",
   "./smart-upgrades.js?v=3.2.0",
+  "./auth-support.css?v=3.2.0-auth1",
+  "./auth-support.js?v=3.2.0-auth1",
+  "./promo-qr.html",
+  "./promo-qr.js?v=3.2.0",
   "./regional-catalog/manifest.json?v=3.1.0",
   "./regional-catalog/search_index_light.json?v=3.1.0-pharmacy24"
 ];
