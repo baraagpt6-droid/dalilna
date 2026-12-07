@@ -83,7 +83,7 @@ test("smart upgrade assets stay in the offline-first app shell without replacing
   assert.ok(html.includes("./smart-upgrades.css"));
   assert.ok(serviceWorker.includes("./smart-upgrades.js"));
   assert.ok(serviceWorker.includes("./smart-upgrades.css"));
-  assert.match(serviceWorker, /CACHE_NAME = CACHE_PREFIX \+ "v3\.2\.0-offline-first5-auth-support-qr3"/);
+  assert.match(serviceWorker, /CACHE_NAME = CACHE_PREFIX \+ "v3\.2\.1-offline-first5-auth-profile-robot-family1"/);
   assert.match(styles, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
   assert.ok(styles.includes("expat"));
 });
