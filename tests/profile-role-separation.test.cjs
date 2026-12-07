@@ -40,7 +40,7 @@ test("first customer-to-merchant activation edits storeName without exposing the
 });
 
 test("account card has one role switcher and a deliberate profile editor, with no duplicate role forms", () => {
-  const dialog = html.match(/<dialog id="accountDlg">([\s\S]*?)<\/dialog>/)?.[1] || "";
+  const dialog = html.match(/<dialog id="accountDlg"(?:\s+class="[^"]*")?>([\s\S]*?)<\/dialog>/)?.[1] || "";
   assert.ok(dialog.includes('id="v3RoleSwitcher"'));
   assert.ok(dialog.includes('data-profile-role="customer"'));
   assert.ok(dialog.includes('data-profile-role="merchant"'));
@@ -105,6 +105,6 @@ test("Google Play remains the only update destination and Service Worker cache i
   assert.equal(Object.hasOwn(version, "androidReleaseUrl"), false);
   assert.ok(updater.includes("window.location.assign(PLAY_STORE_URL)"));
   assert.doesNotMatch(updater, /github\.com|app-release\.apk|androidReleaseUrl/i);
-  assert.ok(sw.includes('CACHE_PREFIX + "v3.2.0-offline-first5-auth-support-qr3"'));
+  assert.ok(sw.includes('CACHE_PREFIX + "v3.2.1-auth-profile-robot-family1"'));
   assert.ok(sw.includes("./profile-manager.js?v=3.1.0-ui-unified2"));
 });

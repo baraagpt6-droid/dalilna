@@ -60,7 +60,7 @@ test("support-aware WhatsApp builder targets the selected recipient number", () 
 test("welcome and local account interface exposes guest, login, register, reset and Google disclosure controls", () => {
   for (const token of [
     'id="dalilnaWelcomeScreen"',
-    'id="welcomeGuestButton"',
+    'id="welcomeGuestTopButton"',
     'id="authLoginTab"',
     'id="authRegisterTab"',
     'id="localAuthForm"',
@@ -251,6 +251,8 @@ test("welcome screen offers a top guest action and a working recovery form", () 
   const welcomeGate = html.indexOf("__DALILNA_WELCOME_PENDING", bodyStart);
   const welcomeScreen = html.indexOf('id="dalilnaWelcomeScreen"', bodyStart);
   assert.ok(welcomeGate > bodyStart && welcomeScreen > welcomeGate);
+  assert.equal((html.match(/id="welcomeGuestTopButton"/g) || []).length, 1);
+  assert.equal((html.match(/id="welcomeGuestButton"/g) || []).length, 0);
   assert.doesNotMatch(html, /غير مفعّل في هذه النسخة/);
   assert.doesNotMatch(html, /id="floatingSupportCenter"/);
 });
@@ -284,7 +286,7 @@ test("mobile assistant has one floating launcher and profile exposes the support
   assert.match(html.slice(profileSupport, profileButton + 300), /data-open-support/);
   assert.match(html, /\.assistant-fab\s*\{[^}]*position:\s*fixed/s);
   assert.match(html, /\.assistant-fab\s*\{[^}]*border-radius:\s*50%/s);
-  assert.match(html, /body\.is-scrolling\s+\.assistant-fab\s*\{[^}]*opacity:\s*\.6/);
+  assert.match(html, /body\.is-scrolling\s+\.assistant-fab\s*\{[^}]*opacity:\s*\.64/);
   assert.match(html, /assistantLauncher\.hidden\s*=\s*v===["']fb["']/);
   assert.doesNotMatch(html, /id="floatingSupportCenter"/);
 });

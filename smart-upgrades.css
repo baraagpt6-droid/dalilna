@@ -131,3 +131,49 @@
   .card,.live-directory-card,.shared-listing-card,.smart-upgrade-dialog[open],.expat-entry-content{animation:none}
   .card:active,.live-directory-card:active,.smart-quick-filters button:active{transform:none}
 }
+
+/* Compact family-order shortcut, placed after the directory discovery controls. */
+.expat-entry-banner.expat-entry-compact{
+  display:grid;grid-template-columns:42px minmax(0,1fr);align-items:center;
+  gap:10px;margin:12px 0 16px;padding:10px 12px;border-radius:16px;
+  border:1px solid rgba(56,182,166,.38);
+  background:linear-gradient(110deg,rgba(56,182,166,.11),rgba(232,160,37,.06)),var(--card);
+  box-shadow:0 8px 20px rgba(0,0,0,.12);
+}
+.expat-entry-compact .expat-entry-icon{
+  width:42px;height:42px;display:grid;place-items:center;flex:none;
+  color:var(--gold);border:1px solid rgba(232,160,37,.32);
+  border-radius:13px;background:rgba(232,160,37,.1);
+}
+.expat-entry-compact .expat-entry-icon svg{
+  width:24px;height:24px;fill:none;stroke:currentColor;
+  stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;
+}
+.expat-entry-main{display:grid;gap:0;min-width:0}
+.expat-entry-compact .expat-entry-head{align-items:center;gap:8px}
+.expat-entry-compact .expat-entry-copy{gap:1px}
+.expat-entry-compact .expat-entry-copy b{font-size:13px;line-height:1.5}
+.expat-entry-compact .expat-entry-copy small{font-size:10px;line-height:1.45}
+.expat-entry-quick{display:flex;align-items:center;gap:6px;flex:none}
+.expat-entry-compact .expat-entry-quick button{
+  min-height:34px;padding:5px 10px;border-radius:10px;
+  font-size:11px;font-weight:800;white-space:nowrap;
+}
+.expat-entry-compact .expat-toggle{background:var(--chip);border:1px solid var(--line);color:var(--mute)}
+.expat-entry-compact .expat-cta{background:var(--acc);border:1px solid var(--acc);color:#101815}
+.expat-entry-compact .expat-entry-content{grid-column:1/-1;margin-top:2px;padding-top:9px}
+.expat-entry-compact .expat-entry-content .dialog-hint{margin:0;font-size:11px;line-height:1.8}
+@media(max-width:600px){
+  .expat-entry-banner.expat-entry-compact{margin:10px 0 13px;padding:9px;gap:8px}
+  .expat-entry-compact .expat-entry-head{align-items:center}
+  .expat-entry-compact .expat-entry-copy b{font-size:12px}
+  .expat-entry-compact .expat-entry-copy small{font-size:9px}
+  .expat-entry-quick{gap:5px}
+  .expat-entry-compact .expat-entry-quick button{min-height:32px;padding:4px 8px;font-size:10px}
+}
+@media(max-width:380px){
+  .expat-entry-compact .expat-entry-icon{width:36px;height:36px}
+  .expat-entry-banner.expat-entry-compact{grid-template-columns:36px minmax(0,1fr)}
+  .expat-entry-quick{flex-direction:column;align-items:stretch}
+  .expat-entry-compact .expat-entry-quick button{width:100%;min-height:29px}
+}

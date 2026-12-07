@@ -205,6 +205,12 @@
       ));
   }
 
+  function shouldShowWelcome(options) {
+    const state = options || {};
+    if (state.hasChoice) return false;
+    return !(state.firebaseConfigured && state.online !== false && !state.authStateResolved);
+  }
+
   function buildProviderProfile(user) {
     if (!user || typeof user.uid !== "string" || !user.uid.trim()) return null;
     const providers = Array.isArray(user.providerData) ? user.providerData : [];
@@ -259,6 +265,7 @@
     const firebaseConfig = isFirebaseConfigReady(root.DALILNA_FIREBASE_CONFIG)
       ? root.DALILNA_FIREBASE_CONFIG
       : null;
+    let firebaseAuthStateResolved = !firebaseConfig || root.navigator.onLine === false;
 
     function loadFirebaseScript(url) {
       return new Promise((resolve, reject) => {
@@ -326,8 +333,10 @@
         accountButton.setAttribute("aria-label", accountButton.title);
       }
       const profileAvatar = $("#profileAvatar");
+      const profileAvatarFallback = $("#profileAvatarFallback");
+      const hasPhoto = /^https:\/\//i.test(String(profile?.photoURL || ""));
       if (profileAvatar) {
-        if (/^https:\/\//i.test(String(profile?.photoURL || ""))) {
+        if (hasPhoto) {
           profileAvatar.src = profile.photoURL;
           profileAvatar.hidden = false;
         } else {
@@ -335,6 +344,9 @@
           profileAvatar.hidden = true;
         }
       }
+      if (profileAvatarFallback) profileAvatarFallback.hidden = hasPhoto;
+      const localAuthButton = $("#openLocalAuth");
+      if (localAuthButton) localAuthButton.hidden = Boolean(profile?.uid);
       if (profile) {
         const profileName = $("#profileName");
         const profileContact = $("#profileContact");
@@ -360,13 +372,15 @@
         signedInAt: new Date().toISOString()
       });
       applyProviderProfile(profile);
-      if (profile.displayName && root.DALILNA_V3_BRIDGE?.saveProfile) {
-        root.DALILNA_V3_BRIDGE.saveProfile({ customerName: profile.displayName });
-      }
+      try {
+        if (profile.displayName && root.DALILNA_V3_BRIDGE?.saveProfile) {
+          root.DALILNA_V3_BRIDGE.saveProfile({ customerName: profile.displayName });
+        }
+      } catch (_) {}
       markWelcomeChoice("firebase");
+      hideWelcome();
       if (!options?.silent) {
-        hideWelcome();
-        toast("تم تسجيل الدخول باستخدام Google.");
+        toast("تم تسجيل الدخول.");
       }
       return true;
     }
@@ -381,8 +395,12 @@
       firebasePersistenceReady = auth.setPersistence(root.firebase.auth.Auth.Persistence.LOCAL);
       firebasePersistenceReady.catch(() => toast("تعذر حفظ جلسة المصادقة على هذا الجهاز."));
       auth.onAuthStateChanged(user => {
+        firebaseAuthStateResolved = true;
         if (user) completeProviderSession(user, { silent: true });
-      }, () => toast("تعذر التحقق من جلسة الحساب السحابي."));
+      }, () => {
+        firebaseAuthStateResolved = true;
+        toast("تعذر التحقق من جلسة الحساب السحابي.");
+      });
       auth.getRedirectResult().then(result => {
         if (result?.user) completeProviderSession(result.user);
       }).catch(error => {
@@ -405,6 +423,7 @@
           })
           .catch(error => {
             firebaseAuthLoading = null;
+            firebaseAuthStateResolved = true;
             toast(error?.message === "firebase-sdk-timeout" || error?.message === "firebase-sdk-unavailable"
               ? "تعذر تحميل خدمة الحسابات. تحقق من الاتصال ثم حاول مرة أخرى."
               : "تعذر تهيئة خدمة الحسابات السحابية. تحقق من إعداد Firebase.");
@@ -611,7 +630,6 @@
       hideWelcome();
       toast("يمكنك تصفح دليلنا كزائر دون اتصال.");
     };
-    $("#welcomeGuestButton")?.addEventListener("click", continueAsGuest);
     $("#welcomeGuestTopButton")?.addEventListener("click", continueAsGuest);
 
     $("#openLocalAuth")?.addEventListener("click", () => {
@@ -923,11 +941,29 @@
     let hasWelcomeChoice = false;
     try { hasWelcomeChoice = Boolean(root.localStorage.getItem(WELCOME_KEY)); } catch (_) {}
     if (welcome && !hasWelcomeChoice) {
-      welcomeTimer = root.setTimeout(() => {
+      const welcomeDeadline = Date.now() + 7000;
+      const revealWelcomeWhenReady = () => {
         let choiceSaved = false;
         try { choiceSaved = Boolean(root.localStorage.getItem(WELCOME_KEY)); } catch (_) {}
-        if (!choiceSaved) showWelcome("login");
-      }, 420);
+        if (choiceSaved) return;
+        if (!shouldShowWelcome({
+          hasChoice: choiceSaved,
+          firebaseConfigured: Boolean(firebaseConfig),
+          online: root.navigator.onLine !== false,
+          authStateResolved: firebaseAuthStateResolved
+        })) {
+          if (firebaseAuth?.currentUser) {
+            completeProviderSession(firebaseAuth.currentUser, { silent: true });
+            return;
+          }
+          if (Date.now() < welcomeDeadline) {
+            welcomeTimer = root.setTimeout(revealWelcomeWhenReady, 160);
+            return;
+          }
+        }
+        showWelcome("login");
+      };
+      welcomeTimer = root.setTimeout(revealWelcomeWhenReady, 420);
     }
 
     return () => root.clearTimeout(welcomeTimer);
@@ -981,6 +1017,7 @@
     verifyLocalAccount,
     resetLocalAccountPassword,
     isFirebaseConfigReady,
+    shouldShowWelcome,
     buildProviderProfile,
     getCachedProviderProfile,
     initialize

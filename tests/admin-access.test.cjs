@@ -7,7 +7,7 @@ const vm = require('node:vm');
 const fs = require('node:fs');
 
 const html = fs.readFileSync('index.html', 'utf8');
-const accountDialog = html.match(/<dialog id="accountDlg">([\s\S]*?)<\/dialog>/)?.[1];
+const accountDialog = html.match(/<dialog id="accountDlg"(?:\s+class="[^"]*")?>([\s\S]*?)<\/dialog>/)?.[1];
 
 function captureHandler(selector, eventName) {
   const escaped = selector.replace(/[.#]/g, '\\$&');

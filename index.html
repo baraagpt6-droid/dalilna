@@ -17,11 +17,11 @@
 <script src="./regions-yemen.js"></script>
 <script src="./regions-profiles.js"></script>
 <script src="./regional-catalog-runtime.js"></script>
-<link rel="stylesheet" href="./smart-upgrades.css?v=3.2.0">
+<link rel="stylesheet" href="./smart-upgrades.css?v=3.2.1-family-shortcut">
 <script src="./smart-upgrades.js?v=3.2.0"></script>
-<link rel="stylesheet" href="./auth-support.css?v=3.2.0-auth2">
+<link rel="stylesheet" href="./auth-support.css?v=3.2.1-profile-ux">
 <script defer src="./firebase-config.js?v=3.2.0-auth2"></script>
-<script defer src="./auth-support.js?v=3.2.0-auth2"></script>
+<script defer src="./auth-support.js?v=3.2.1-auth-restore"></script>
 <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
 <title>دليلنا | دليل الخدمات والمحلات في اليمن</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23181411'/%3E%3Cpath d='M18 54 A32 32 0 0 1 82 54 Z' fill='none' stroke='%23F4EFE6' stroke-width='4'/%3E%3Cpath d='M22 54 L36 54 A14 14 0 0 1 42 42 L29 33 A28 28 0 0 0 22 54 Z' fill='%233A7EC2'/%3E%3Cpath d='M29 33 L42 42 A14 14 0 0 1 50 40 L50 26 A28 28 0 0 0 29 33 Z' fill='%23E8A025'/%3E%3Cpath d='M50 26 L50 40 A14 14 0 0 1 58 42 L71 33 A28 28 0 0 0 50 26 Z' fill='%23D6455D'/%3E%3Cpath d='M71 33 L58 42 A14 14 0 0 1 64 54 L78 54 A28 28 0 0 0 71 33 Z' fill='%23E8A025'/%3E%3Ccircle cx='50' cy='54' r='11' fill='%23F2B949' stroke='%23F4EFE6' stroke-width='3'/%3E%3Crect x='18' y='54' width='64' height='24' rx='4' fill='%23181411' stroke='%23F4EFE6' stroke-width='4'/%3E%3Cpath d='M50 54 v24 M18 66 h64' stroke='%23F4EFE6' stroke-width='3'/%3E%3C/svg%3E">
@@ -661,19 +661,66 @@ label{display:grid;gap:4px;font-size:13.5px;font-weight:500}
 .profile-support-card>button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .assistant-fab{
   position:fixed;left:14px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:29;
-  width:54px;height:54px;min-width:54px;min-height:54px;padding:0;
-  display:grid;place-items:center;border-radius:50%;
-  border:1px solid rgba(255,255,255,.28);
-  background:linear-gradient(145deg,#27B879 0%,#087B5B 100%);
-  color:#fff;box-shadow:0 10px 26px rgba(0,0,0,.26),inset 0 1px rgba(255,255,255,.22);
-  transition:opacity .18s ease,transform .18s ease,box-shadow .18s ease;
+  width:62px;height:62px;min-width:62px;min-height:62px;padding:0;overflow:visible;
+  display:grid;place-items:center;border-radius:50%;isolation:isolate;
+  border:1px solid rgba(255,255,255,.34);
+  background:radial-gradient(circle at 32% 22%,#58D9B7 0,#24A987 45%,#087B5B 100%);
+  color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.26);
+  transition:opacity .18s ease,box-shadow .18s ease;
   -webkit-tap-highlight-color:transparent;
 }
-.assistant-fab svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.assistant-fab:active{transform:scale(.94)}
-body.is-scrolling .assistant-fab{opacity:.64;transform:scale(.96);box-shadow:0 5px 14px rgba(0,0,0,.18)}
-@media(min-width:900px){.assistant-fab{display:none}}
-@media(prefers-reduced-motion:reduce){.assistant-fab{transition:none}}
+.assistant-robot-mark{
+  position:relative;z-index:2;width:42px;height:42px;display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.22);border-radius:14px;
+  background:linear-gradient(145deg,#F7F2E8,#DCD2C2);
+  box-shadow:0 4px 10px rgba(0,0,0,.2);
+  animation:dalilna-assistant-bob 3.2s ease-in-out infinite;
+}
+.assistant-robot-mark svg{width:34px;height:34px;overflow:visible}
+.assistant-robot-mark .robot-shell{fill:#1C2C2A;stroke:#F4EFE6;stroke-width:1.8}
+.assistant-robot-mark .robot-line{fill:none;stroke:#F4EFE6;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.assistant-robot-mark .robot-eye{fill:#42D3B3;stroke:#123E37;stroke-width:.6}
+.assistant-robot-mark .robot-accent{fill:#E8A025;stroke:#FFF4D5;stroke-width:.8}
+.assistant-fab-orbit{
+  position:absolute;z-index:1;inset:-5px;border:1px dashed rgba(255,255,255,.52);
+  border-radius:50%;pointer-events:none;animation:dalilna-assistant-orbit 9s linear infinite;
+}
+.assistant-fab-orbit::before{
+  content:"";position:absolute;top:1px;right:8px;width:7px;height:7px;border-radius:50%;
+  background:#F6C35C;box-shadow:0 0 10px rgba(246,195,92,.8);
+}
+.assistant-fab:active{transform:scale(.95)}
+body.is-scrolling .assistant-fab{opacity:.64;box-shadow:0 6px 16px rgba(0,0,0,.22)}
+.assistant-view-heading{
+  display:flex;align-items:center;gap:11px;margin:14px 0 8px;
+  padding:10px 12px;border:1px solid var(--line);border-radius:17px;
+  background:linear-gradient(110deg,rgba(56,182,166,.12),rgba(232,160,37,.06)),var(--card);
+}
+.assistant-view-heading>[data-go="home"]{min-width:44px;padding-inline:10px;flex:none}
+.assistant-view-robot{
+  width:48px;height:48px;display:grid;place-items:center;flex:none;
+  border-radius:15px;background:linear-gradient(145deg,#F7F2E8,#DCD2C2);
+  border:1px solid rgba(56,182,166,.36);box-shadow:0 5px 13px rgba(0,0,0,.16);
+}
+.assistant-view-robot svg{width:40px;height:40px}
+.assistant-view-robot .robot-shell{fill:#1C2C2A;stroke:#F4EFE6;stroke-width:1.8}
+.assistant-view-robot .robot-line{fill:none;stroke:#F4EFE6;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.assistant-view-robot .robot-eye{fill:#42D3B3;stroke:#123E37;stroke-width:.6}
+.assistant-view-robot .robot-accent{fill:#E8A025;stroke:#FFF4D5;stroke-width:.8}
+.assistant-view-title{display:grid;gap:2px;min-width:0}
+.assistant-view-title h2{font-size:20px!important}
+.assistant-view-title small{font-size:11px;color:var(--mute)}
+@keyframes dalilna-assistant-bob{
+  0%,100%{transform:translateY(0) rotate(-2deg)}
+  50%{transform:translateY(-3px) rotate(2deg)}
+}
+@keyframes dalilna-assistant-orbit{to{transform:rotate(360deg)}}
+@media(min-width:900px){
+  .assistant-fab{left:24px;bottom:24px;width:66px;height:66px}
+}
+@media(prefers-reduced-motion:reduce){
+  .assistant-fab,.assistant-robot-mark,.assistant-fab-orbit{animation:none!important;transition:none!important}
+}
 </style>
 
 </head>
@@ -754,7 +801,6 @@ body.is-scrolling .assistant-fab{opacity:.64;transform:scale(.96);box-shadow:0 5
       المتابعة باستخدام Google
     </button>
     <p id="authGoogleDisclosure" class="dalilna-auth-disclaimer">تسجيل الدخول باستخدام Google يحتاج اتصالاً بالإنترنت عند أول استخدام.</p>
-    <button type="button" id="welcomeGuestButton" class="dalilna-auth-guest">تصفح كزائر</button>
     <div class="dalilna-auth-links">
       <a id="authPrivacyLink" href="#legalDialog" data-auth-legal>سياسة الخصوصية وشروط الاستخدام</a>
       <button type="button" id="welcomeSupportButton" data-open-support>الدعم الفني والاستفسارات</button>
@@ -812,17 +858,6 @@ body.is-scrolling .assistant-fab{opacity:.64;transform:scale(.96);box-shadow:0 5
 </header>
 
 <div class="page-tools">
-  <section class="expat-entry-banner" id="expatPortalBanner" aria-labelledby="expatBannerTitle">
-    <div class="expat-entry-head">
-      <div class="expat-entry-copy"><b id="expatBannerTitle">اطلب لعائلتك في اليمن</b><small>رتّب طلبك مباشرة مع المستلم أو مقدم الخدمة، دون وسيط أو عمولة</small></div>
-      <button type="button" class="expat-toggle" id="expatBannerToggle" aria-expanded="false" aria-controls="expatBannerContent">تفاصيل الخدمة⌄</button>
-    </div>
-    <div class="expat-entry-content" id="expatBannerContent" hidden>
-      <p class="dialog-hint">جهّز الطلب وحدد المحافظة والمديرية وبيانات المستلم. يفتح دليلنا رسالة جاهزة في واتساب لتراجعها وترسلها بنفسك.</p>
-      <div class="expat-entry-actions"><button type="button" class="expat-cta" id="openExpatOrder">ابدأ طلباً لعائلتك</button></div>
-    </div>
-  </section>
-
   <div class="search-bar">
     <div class="search">
       <button type="button" class="search-submit" id="searchSubmit" aria-label="تنفيذ البحث" title="بحث"><svg class="s-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
@@ -960,6 +995,26 @@ body.is-scrolling .assistant-fab{opacity:.64;transform:scale(.96);box-shadow:0 5
 
   <!-- Home View -->
   <section id="vHome">
+    <section class="expat-entry-banner expat-entry-compact" id="expatPortalBanner" aria-labelledby="expatBannerTitle">
+      <span class="expat-entry-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M3 8.5 12 3l9 5.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19.5Z"/><path d="M3 8.5h18M8 8.5v12.5m8-12.5v12.5M8 13h8"/></svg>
+      </span>
+      <div class="expat-entry-main">
+        <div class="expat-entry-head">
+          <div class="expat-entry-copy">
+            <b id="expatBannerTitle">اطلب لعائلتك في اليمن</b>
+            <small>جهّز طلبك وتواصل مباشرة مع المستلم</small>
+          </div>
+          <div class="expat-entry-quick">
+            <button type="button" class="expat-toggle" id="expatBannerToggle" aria-expanded="false" aria-controls="expatBannerContent">تفاصيل</button>
+            <button type="button" class="expat-cta" id="openExpatOrder">ابدأ الطلب</button>
+          </div>
+        </div>
+        <div class="expat-entry-content" id="expatBannerContent" hidden>
+          <p class="dialog-hint">حدد المحافظة والمديرية وبيانات المستلم. يفتح دليلنا رسالة جاهزة في واتساب لتراجعها وترسلها بنفسك. لا تُنفّذ أي دفعة داخل التطبيق.</p>
+        </div>
+      </div>
+    </section>
     <!-- Smart Categories Hub -->
     <div class="cat-hub" id="catHub">
       <div class="cat-head">
@@ -1156,9 +1211,15 @@ body.is-scrolling .assistant-fab{opacity:.64;transform:scale(.96);box-shadow:0 5
 
   <!-- AI & Feedback View -->
   <section id="vFb" hidden>
-    <div style="display:flex;align-items:center;gap:10px;margin:14px 0 8px">
-      <button class="ghost" data-go="home" style="min-width:42px;padding:0 12px">رجوع</button>
-      <h2 style="font-size:21px">مساعد دليلنا الذكي</h2>
+    <div class="assistant-view-heading">
+      <button class="ghost" data-go="home" aria-label="العودة للرئيسية">رجوع</button>
+      <span class="assistant-view-robot" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><path d="M24 5v5" class="robot-line"/><circle cx="24" cy="4" r="2.5" class="robot-accent"/><rect x="8" y="12" width="32" height="26" rx="9" class="robot-shell"/><path d="M8 23H4v9h4m32-9h4v9h-4" class="robot-line"/><circle cx="18" cy="24" r="2.4" class="robot-eye"/><circle cx="30" cy="24" r="2.4" class="robot-eye"/><path d="M18 31c3.5 3.2 8.5 3.2 12 0" class="robot-line"/></svg>
+      </span>
+      <div class="assistant-view-title">
+        <h2 style="font-size:21px">مساعد دليلنا الذكي</h2>
+        <small>مساعدك للعثور على الخدمة المناسبة</small>
+      </div>
     </div>
     <div class="panel ai-chat-panel" style="margin-top:6px">
       <p class="where" id="aiModeHint" style="margin:0 0 8px">المساعد المحلي يبحث في بيانات هذا الجهاز دون إنترنت. يمكنك تفعيل المساعد السحابي اختيارياً للحصول على إجابات أوسع.</p>
@@ -1286,11 +1347,18 @@ body.is-scrolling .assistant-fab{opacity:.64;transform:scale(.96);box-shadow:0 5
   </div>
 </dialog>
 
-<button type="button" id="assistantFloatingButton" class="assistant-fab" data-go="fb" aria-label="فتح المساعد الذكي" title="المساعد الذكي">
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M20.5 11.5a8.5 8.5 0 0 1-8.5 8.5H7l-4.5 2v-6.5a8.5 8.5 0 1 1 18-4Z"/>
-    <path d="m12 7.4.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9.9-2.4Z"/>
-  </svg>
+<button type="button" id="assistantFloatingButton" class="assistant-fab" data-go="fb" aria-label="فتح المساعد الذكي" title="مساعد دليلنا الذكي">
+  <span class="assistant-robot-mark" id="assistantRobotAvatar" aria-hidden="true">
+    <svg viewBox="0 0 48 48">
+      <path d="M24 5v5" class="robot-line"/><circle cx="24" cy="4" r="2.5" class="robot-accent"/>
+      <rect x="8" y="12" width="32" height="26" rx="9" class="robot-shell"/>
+      <path d="M8 23H4v9h4m32-9h4v9h-4" class="robot-line"/>
+      <circle cx="18" cy="24" r="2.4" class="robot-eye"/><circle cx="30" cy="24" r="2.4" class="robot-eye"/>
+      <path d="M18 31c3.5 3.2 8.5 3.2 12 0" class="robot-line"/>
+      <path d="m7 8 1.2 2.4L11 12l-2.8 1.1L7 16l-1.2-2.9L3 12l2.8-1.6Z" class="robot-accent"/>
+    </svg>
+  </span>
+  <span class="assistant-fab-orbit" aria-hidden="true"></span>
 </button>
 <script>
 (function () {
@@ -1345,23 +1413,30 @@ body.is-scrolling .assistant-fab{opacity:.64;transform:scale(.96);box-shadow:0 5
 </dialog>
 
 <!-- Unified local profile and role switcher -->
-<dialog id="accountDlg">
-  <div class="dlg-body">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
-      <h2 style="font-size:20px">ملفي الشخصي</h2>
-      <button type="button" class="x" id="accClose">✕</button>
+<dialog id="accountDlg" class="profile-dialog">
+  <div class="dlg-body profile-dialog-body">
+    <div class="profile-dialog-head">
+      <div><span class="profile-dialog-kicker">حسابك في دليلنا</span><h2>ملفي الشخصي</h2></div>
+      <button type="button" class="x" id="accClose" aria-label="إغلاق الملف الشخصي">✕</button>
     </div>
-    <section class="panel" id="profilePanel" style="margin:10px 0">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-        <h3 id="profileHeading" style="margin:0">ملفي الشخصي</h3>
-        <span id="profileBadge" class="tag">مستفيد</span>
-      </div>
-      <div style="display:grid;gap:4px;margin:10px 0">
-        <img id="profileAvatar" class="profile-avatar" alt="" referrerpolicy="no-referrer" hidden>
-        <b id="profileName">مستفيد</b>
-        <span id="profileContact" class="where">لا يوجد رقم جوال محفوظ.</span>
-        <span id="profileLocation" class="where">المحافظة / المدينة غير محددة.</span>
-        <span id="profileRoleSummary" class="where">الصفة النشطة: عميل</span>
+    <section class="panel profile-panel" id="profilePanel" style="margin:0">
+      <div class="profile-identity-card">
+        <div class="profile-avatar-shell">
+          <span id="profileAvatarFallback" class="profile-avatar-fallback" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M20 20a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>
+          </span>
+          <img id="profileAvatar" class="profile-avatar" alt="" referrerpolicy="no-referrer" hidden>
+        </div>
+        <div class="profile-identity-copy">
+          <div class="profile-identity-topline">
+            <h3 id="profileHeading">حساب دليلنا</h3>
+            <span id="profileBadge" class="tag">مستفيد</span>
+          </div>
+          <b id="profileName">مستفيد</b>
+          <span id="profileContact" class="where">لا يوجد رقم جوال محفوظ.</span>
+          <span id="profileLocation" class="where">المحافظة / المدينة غير محددة.</span>
+          <span id="profileRoleSummary" class="where">الصفة النشطة: عميل</span>
+        </div>
       </div>
       <section class="profile-support-card" aria-labelledby="profileSupportTitle">
         <div class="profile-support-copy">
@@ -1385,15 +1460,19 @@ body.is-scrolling .assistant-fab{opacity:.64;transform:scale(.96);box-shadow:0 5
         <button type="button" class="add" id="profileAddShopButton">+ إضافة محل للدليل</button>
         <button type="button" class="ghost" id="profileAddAdButton">+ نشر إعلان في السوق</button>
       </div>
-      <div id="v3RoleSwitcher" class="v3-role-switcher" aria-label="تبديل صفة الحساب">
-        <span>صفة الاستخدام</span>
-        <div>
-          <button type="button" data-profile-role="customer" aria-pressed="true">عميل</button>
-          <button type="button" data-profile-role="merchant" aria-pressed="false">بائع</button>
+      <div class="profile-role-section">
+        <div id="v3RoleSwitcher" class="v3-role-switcher" aria-label="تبديل صفة الحساب">
+          <span>صفة الاستخدام</span>
+          <div>
+            <button type="button" data-profile-role="customer" aria-pressed="true">عميل</button>
+            <button type="button" data-profile-role="merchant" aria-pressed="false">بائع</button>
+          </div>
         </div>
       </div>
-      <button type="button" class="ghost profile-edit-toggle" id="profileEditToggle">تعديل البيانات</button>
-      <button type="button" class="ghost" id="openLocalAuth">تسجيل الدخول / حساب محلي</button>
+      <div class="profile-account-actions">
+        <button type="button" class="ghost profile-edit-toggle" id="profileEditToggle">تعديل البيانات</button>
+        <button type="button" class="ghost" id="openLocalAuth">تسجيل الدخول / حساب محلي</button>
+      </div>
       <form id="profileEditForm" class="profile-edit-form" hidden>
         <section id="merchantSyncPanel" class="profile-sync-panel" hidden>
           <h4>استعادة بيانات متجر منشور</h4>
@@ -1432,17 +1511,24 @@ body.is-scrolling .assistant-fab{opacity:.64;transform:scale(.96);box-shadow:0 5
           <button type="button" class="ghost" id="profileEditCancel">إلغاء</button>
         </div>
       </form>
-      <button type="button" class="v3-profile-saved" id="profileSavedHub">♥ المفضلة والمحفوظات <span id="profileSavedHubCount">0</span></button>
-      <button type="button" class="ghost" id="profileBlockedSellersBtn">إدارة البائعين المحظورين على هذا الجهاز</button>
+      <div class="profile-preferences-grid">
+        <button type="button" class="v3-profile-saved" id="profileSavedHub">♥ المفضلة والمحفوظات <span id="profileSavedHubCount">0</span></button>
+        <button type="button" class="ghost" id="profileBlockedSellersBtn">إدارة البائعين المحظورين على هذا الجهاز</button>
+      </div>
+      <div class="profile-activity-card">
+        <div class="profile-section-heading"><h4>ملخص نشاطك</h4><span>محفوظ على هذا الجهاز</span></div>
       <div class="profile-metrics" id="profileMetrics">
         <div id="profileAdsMetric"><b id="profileAdsCount">0</b><span id="profileAdsLabel">إعلاناتي</span></div>
         <div id="profileShopsMetric"><b id="profileShopsCount">0</b><span id="profileShopsLabel">محلاتي</span></div>
         <div id="profileFavsMetric"><b id="profileFavsCount">0</b><span id="profileFavsLabel">المفضلة</span></div>
       </div>
       <div id="profileActivityList" class="profile-activity" aria-live="polite"></div>
-      <label id="profileRegionLabel" style="display:block;margin-top:10px">المحافظة الافتراضية
+      </div>
+      <section class="profile-region-card">
+      <label id="profileRegionLabel" style="display:block;margin-top:0">المحافظة الافتراضية
         <input type="hidden" id="profileDefaultGovernorate" value=""><button type="button" class="picker-btn" id="profileDefaultGovernorateBtn" aria-haspopup="dialog" aria-controls="pickerDlg"><span id="profileDefaultGovernorateLabel">كل اليمن</span><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
       </label>
+      </section>
       <div class="profile-actions">
         <button type="button" class="ghost" id="profileLanguageBtn">تغيير اللغة</button>
         <button type="button" class="ghost" id="profileThemeBtn">تبديل المظهر</button>
