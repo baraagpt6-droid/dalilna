@@ -35,8 +35,10 @@ jobs:
         run: python3 scripts/build_search_index_light.py --catalog-dir regional-catalog --output regional-catalog/search_index_light.json
       - name: Prepare website files
         run: |
-          mkdir -p _site/icons _site/regional-catalog _site/market-price-images _site/store
+          mkdir -p _site/icons _site/regional-catalog _site/market-price-images _site/store _site/test
           cp index.html app-native-bridge.js app-update.js market-price-guide.js market-price-guide.css market_prices_yemen.json regional-catalog-runtime.js marketplace-client.js profile-manager.js market_items.json features-2.1.js features-2.1.css v3.0.0.js v3.0.0.css jobs-feed.json manifest.json version.json sw.js regions-yemen.js regions-profiles.js privacy.html data-deletion.html terms.html app-ads.txt _site/
+          cp test.html _site/test.html
+          cp test.html _site/test/index.html
           cp store/index.html _site/store/index.html
           cp icons/* _site/icons/
           cp market-price-images/*.svg _site/market-price-images/
@@ -51,6 +53,8 @@ jobs:
           test -s _site/v3.0.0.js
           test -s _site/v3.0.0.css
           test -s _site/jobs-feed.json
+          test -s _site/test.html
+          test -s _site/test/index.html
       - name: Upload PWA files
         uses: actions/upload-pages-artifact@v3
         with:
@@ -105,6 +109,12 @@ jobs:
             get("./jobs-feed.json")
           ]);
           const html = await page.text();
+          const testGuideResponse = await get("./test.html");
+          const testRouteResponse = await get("./test");
+          const [testGuideHtml, testRouteHtml] = await Promise.all([testGuideResponse.text(), testRouteResponse.text()]);
+          for (const [route, guide] of [["/test.html", testGuideHtml], ["/test", testRouteHtml]]) {
+            if (!guide.includes("دليلنا — دليل اليمن") || !guide.includes("Become a tester") || !guide.includes("أنت الآن مختبِر") || !guide.includes("/icons/icon.svg")) throw new Error("The public tester guide is incomplete at " + route);
+          }
           const privacy = await privacyResponse.text();
           const deletion = await deletionResponse.text();
           const storeResponse = await get("./store/");

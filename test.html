@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0F5132">
+  <meta name="description" content="دليل مرئي وتفاعلي للانضمام إلى اختبار تطبيق دليلنا — دليل اليمن، ومطابقة حساب Google Play مع الحساب المرسل إليه رابط الدعوة.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://ye.dalilna.app/test">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="دليل الانضمام لاختبار دليلنا — دليل اليمن">
+  <meta property="og:description" content="اتبع ثلاث خطوات بسيطة للانضمام إلى اختبار تطبيق دليلنا وتثبيته.">
+  <meta property="og:url" content="https://ye.dalilna.app/test">
+  <meta property="og:image" content="https://ye.dalilna.app/icons/icon.svg">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>دليل الانضمام للاختبار | دليلنا — دليل اليمن</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --green: #0F5132;
+      --green-2: #176B46;
+      --green-3: #27835B;
+      --gold: #D4AF37;
+      --bg: #0B1712;
+      --panel: #12231B;
+      --panel-2: #192D23;
+      --line: rgba(214, 226, 216, .13);
+      --text: #F4F7F2;
+      --muted: #B8C7BC;
+      --danger: #D66A67;
+      --success: #69C58D;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .28);
+      font-family: "Cairo", Tahoma, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--text);
+      background:
+        radial-gradient(900px 500px at 90% -10%, rgba(39, 131, 91, .28), transparent 65%),
+        radial-gradient(650px 420px at -10% 35%, rgba(212, 175, 55, .08), transparent 68%),
+        var(--bg);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    .wrap { width: min(1120px, calc(100% - 36px)); margin-inline: auto; }
+    .topbar {
+      position: relative;
+      z-index: 5;
+      border-bottom: 1px solid var(--line);
+      background: rgba(11, 23, 18, .78);
+      backdrop-filter: blur(18px);
+    }
+    .topbar-inner {
+      min-height: 76px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; min-width: 0; }
+    .brand img {
+      width: 48px; height: 48px; border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.18);
+      box-shadow: 0 8px 24px rgba(0,0,0,.28);
+      flex: none;
+    }
+    .brand-copy { min-width: 0; }
+    .brand-copy strong { display: block; font-size: 17px; font-weight: 800; line-height: 1.3; }
+    .brand-copy span { display: block; color: var(--muted); font-size: 11px; letter-spacing: .2px; }
+    .top-link {
+      color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 700;
+      padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px;
+    }
+    .top-link:hover { color: var(--gold); border-color: rgba(212,175,55,.5); }
+    .hero { padding: 64px 0 42px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(270px, .7fr); gap: 34px; align-items: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border: 1px solid rgba(212,175,55,.35);
+      border-radius: 999px; color: var(--gold); background: rgba(212,175,55,.08);
+      font-size: 12px; font-weight: 800;
+    }
+    .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(212,175,55,.12); }
+    h1 { margin: 18px 0 12px; font-size: clamp(32px, 5.5vw, 54px); line-height: 1.25; letter-spacing: -.8px; font-weight: 800; }
+    h1 span { color: var(--gold); }
+    .hero-lead { max-width: 690px; margin: 0; color: #D1DDD3; font-size: clamp(15px, 2vw, 18px); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 26px; }
+    .btn {
+      display: inline-flex; justify-content: center; align-items: center; gap: 9px;
+      min-height: 48px; padding: 10px 18px; border: 1px solid transparent;
+      border-radius: 14px; font-size: 14px; font-weight: 800; text-decoration: none;
+      cursor: pointer; transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:focus-visible, button:focus-visible, a:focus-visible, summary:focus-visible {
+      outline: 3px solid rgba(212,175,55,.72); outline-offset: 3px;
+    }
+    .btn-primary { color: #fff; background: linear-gradient(135deg, #176B46, #0F5132); box-shadow: 0 12px 30px rgba(15,81,50,.32); }
+    .btn-primary:hover { background: linear-gradient(135deg, #238357, #176B46); }
+    .btn-secondary { color: var(--text); background: rgba(255,255,255,.035); border-color: var(--line); }
+    .btn-secondary:hover { border-color: rgba(212,175,55,.55); }
+    .btn-gold { color: #201A08; background: var(--gold); }
+    .btn-gold:hover { background: #E3C34C; }
+    .btn svg { width: 18px; height: 18px; flex: none; }
+    .hero-aside {
+      position: relative; overflow: hidden; padding: 26px;
+      border: 1px solid rgba(212,175,55,.22); border-radius: 24px;
+      background: linear-gradient(150deg, rgba(25,45,35,.96), rgba(15,35,25,.88));
+      box-shadow: var(--shadow);
+    }
+    .hero-aside::before {
+      content: ""; position: absolute; width: 190px; height: 190px; border-radius: 50%;
+      background: rgba(212,175,55,.08); inset: auto -70px -95px auto;
+    }
+    .aside-logo { width: 68px; height: 68px; border-radius: 19px; display: block; margin-bottom: 16px; box-shadow: 0 8px 26px rgba(0,0,0,.25); }
+    .hero-aside h2 { margin: 0 0 8px; font-size: 19px; }
+    .hero-aside p { position: relative; margin: 0; color: var(--muted); font-size: 13px; }
+    .hero-aside .mini-rule { width: 48px; height: 3px; border-radius: 10px; background: var(--gold); margin-top: 19px; }
+    .section { padding: 38px 0; }
+    .section-head { max-width: 700px; margin: 0 auto 24px; text-align: center; }
+    .section-kicker { color: var(--gold); font-size: 12px; font-weight: 800; letter-spacing: .3px; }
+    .section-head h2 { margin: 5px 0 7px; font-size: clamp(23px, 3.5vw, 33px); line-height: 1.4; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 14px; }
+    .benefits { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .benefit {
+      padding: 18px 16px; min-height: 148px;
+      background: linear-gradient(145deg, rgba(25,45,35,.92), rgba(17,34,25,.88));
+      border: 1px solid var(--line); border-radius: 18px;
+    }
+    .benefit-icon {
+      width: 39px; height: 39px; border-radius: 12px; display: grid; place-items: center;
+      color: var(--gold); background: rgba(212,175,55,.1); margin-bottom: 10px;
+    }
+    .benefit-icon svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .benefit b { display: block; font-size: 14px; }
+    .benefit p { margin: 4px 0 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .guide-section { padding-top: 50px; }
+    .guide-shell {
+      padding: 24px; border: 1px solid rgba(212,175,55,.2); border-radius: 26px;
+      background: linear-gradient(145deg, rgba(18,35,27,.96), rgba(12,25,19,.96));
+      box-shadow: var(--shadow);
+    }
+    .step-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 22px; }
+    .step-tab {
+      min-height: 54px; display: flex; align-items: center; justify-content: center; gap: 9px;
+      border: 1px solid var(--line); border-radius: 14px; color: var(--muted);
+      background: rgba(255,255,255,.025); font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .step-tab .num {
+      width: 27px; height: 27px; display: grid; place-items: center; border-radius: 9px;
+      background: rgba(255,255,255,.07); color: var(--text); font-size: 12px;
+    }
+    .step-tab[aria-selected="true"] { color: #fff; border-color: rgba(212,175,55,.65); background: rgba(212,175,55,.08); }
+    .step-tab[aria-selected="true"] .num { color: #171407; background: var(--gold); }
+    .guide-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(285px, .78fr); gap: 28px; align-items: center; }
+    .step-panel[hidden] { display: none; }
+    .step-label { color: var(--gold); font-size: 12px; font-weight: 800; }
+    .step-panel h3 { margin: 4px 0 10px; font-size: clamp(21px, 3vw, 28px); line-height: 1.4; }
+    .step-intro { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+    .instruction-list { display: grid; gap: 11px; padding: 0; margin: 0; list-style: none; }
+    .instruction-list li { display: flex; gap: 10px; align-items: flex-start; color: #E3EBE3; font-size: 13px; }
+    .instruction-list li::before {
+      content: "✓"; width: 22px; height: 22px; display: grid; place-items: center; flex: none;
+      border-radius: 7px; color: var(--success); background: rgba(105,197,141,.12);
+      font-size: 13px; font-weight: 900; margin-top: 1px;
+    }
+    .tip {
+      margin-top: 18px; padding: 12px 14px; border-right: 3px solid var(--gold);
+      border-radius: 10px 0 0 10px; background: rgba(212,175,55,.07);
+      color: #E9E0C7; font-size: 12px;
+    }
+    .step-controls { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 20px; }
+    .step-controls .btn { min-height: 42px; padding: 8px 14px; font-size: 12px; }
+    .voice-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .voice-controls .btn { min-height: 38px; padding: 6px 12px; font-size: 12px; }
+    .voice-note { color: #9EAEA2; font-size: 11px; margin-top: 8px; }
+    .phone-stage { display: flex; justify-content: center; align-items: center; padding: 4px; }
+    .phone {
+      width: min(100%, 324px); padding: 9px; border: 1px solid #65746A;
+      border-radius: 36px; background: #070B08; box-shadow: 0 22px 55px rgba(0,0,0,.42);
+    }
+    .phone-inner { min-height: 512px; border-radius: 28px; overflow: hidden; background: #F4F6F4; color: #17231B; position: relative; }
+    .phone-status {
+      height: 29px; padding: 3px 16px; display: flex; justify-content: space-between;
+      align-items: center; color: #526056; background: #F4F6F4; font-size: 10px; font-weight: 800;
+    }
+    .phone-appbar {
+      min-height: 54px; padding: 8px 14px; display: flex; align-items: center; gap: 9px;
+      border-bottom: 1px solid #E0E7E1; background: #fff;
+    }
+    .play-mark {
+      width: 30px; height: 30px; display: grid; place-items: center;
+      border-radius: 9px; color: #16834B; background: #EAF5ED; font-size: 15px;
+    }
+    .phone-appbar strong { display: block; font-size: 12px; line-height: 1.25; }
+    .phone-appbar small { display: block; color: #718076; font-size: 9px; }
+    .phone-content { padding: 16px 14px 18px; }
+    .phone-content h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
+    .phone-content p { margin: 0 0 13px; color: #607067; font-size: 10px; line-height: 1.8; }
+    .mock-card { padding: 12px; margin: 10px 0; border: 1px solid #DCE5DE; border-radius: 13px; background: #fff; }
+    .mock-card small { display: block; color: #69766D; font-size: 9px; }
+    .mock-card strong { display: block; direction: ltr; text-align: left; color: #26372B; font-family: Arial, sans-serif; font-size: 11px; margin: 4px 0; overflow-wrap: anywhere; }
+    .mock-state {
+      padding: 9px 10px; border-radius: 10px; margin-top: 9px;
+      background: #FCEFED; color: #9C3934; font-size: 10px; font-weight: 800; line-height: 1.7;
+    }
+    .mock-state.good { color: #17653B; background: #E8F5EB; }
+    .mock-button {
+      width: 100%; min-height: 39px; margin-top: 8px; border: 0; border-radius: 10px;
+      background: #176B46; color: #fff; font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+    .mock-button.light { color: #176B46; background: #E7F2E9; border: 1px solid #BED7C4; }
+    .mock-button.gold { background: #D4AF37; color: #201A08; }
+    .mock-button:disabled { opacity: .75; cursor: default; }
+    .mock-divider { height: 1px; background: #E4EAE5; margin: 14px 0; }
+    .mock-app-icon { width: 52px; height: 52px; border-radius: 14px; display: block; border: 1px solid #DDE5DE; }
+    .mock-app-row { display: flex; gap: 11px; align-items: center; margin-bottom: 12px; }
+    .mock-app-row strong { display: block; font-size: 12px; }
+    .mock-app-row small { color: #718076; font-size: 9px; }
+    .mock-check { display: flex; gap: 8px; align-items: center; color: #17653B; font-size: 10px; margin: 10px 0; font-weight: 800; }
+    .mock-check span { width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; background: #E5F4E9; }
+    .phone-home-indicator { width: 92px; height: 4px; border-radius: 9px; background: #B6C0B8; margin: 10px auto 8px; }
+    .account-demo-note { text-align: center; color: #718076; font-size: 9px !important; margin-top: 10px !important; }
+    .faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
+    details.faq {
+      overflow: hidden; border: 1px solid var(--line); border-radius: 15px;
+      background: rgba(20,39,29,.78);
+    }
+    details.faq summary {
+      list-style: none; position: relative; cursor: pointer;
+      padding: 15px 44px 15px 16px; font-size: 13px; font-weight: 800;
+    }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::before {
+      content: "+"; position: absolute; right: 15px; top: 50%; transform: translateY(-50%);
+      width: 21px; height: 21px; display: grid; place-items: center;
+      color: var(--gold); background: rgba(212,175,55,.1); border-radius: 7px; font-size: 16px;
+    }
+    details.faq[open] summary::before { content: "−"; }
+    .faq-answer { padding: 0 16px 15px; color: var(--muted); font-size: 12px; }
+    .faq-answer p { margin: 0; }
+    .faq-answer ol { padding-right: 18px; margin: 7px 0 0; }
+    .cta-band {
+      margin: 28px 0 54px; padding: 26px; display: flex; align-items: center;
+      justify-content: space-between; gap: 22px; border-radius: 22px;
+      border: 1px solid rgba(212,175,55,.26);
+      background: linear-gradient(110deg, rgba(15,81,50,.74), rgba(25,45,35,.92));
+    }
+    .cta-band h2 { margin: 0 0 5px; font-size: 21px; }
+    .cta-band p { margin: 0; color: #D2DED4; font-size: 12px; }
+    .cta-buttons { display: flex; flex-wrap: wrap; gap: 9px; flex: none; }
+    footer { padding: 22px 0 32px; border-top: 1px solid var(--line); color: #91A297; font-size: 11px; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .footer-brand { display: flex; align-items: center; gap: 9px; }
+    .footer-brand img { width: 29px; height: 29px; border-radius: 9px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 14px; }
+    .footer-links a { color: #B7C5BA; text-decoration: none; }
+    .footer-links a:hover { color: var(--gold); }
+    .toast {
+      position: fixed; z-index: 20; inset-inline: 16px; bottom: 18px; margin-inline: auto;
+      width: fit-content; max-width: min(460px, calc(100% - 32px));
+      padding: 11px 16px; border: 1px solid rgba(212,175,55,.35); border-radius: 13px;
+      color: #fff; background: #183A28; box-shadow: var(--shadow); font-size: 12px;
+      opacity: 0; transform: translateY(12px); pointer-events: none; transition: .2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (max-width: 800px) {
+      .hero { padding: 42px 0 26px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 22px; }
+      .hero-aside { display: grid; grid-template-columns: 58px 1fr; column-gap: 14px; align-items: center; padding: 17px; }
+      .aside-logo { width: 56px; height: 56px; grid-row: span 2; margin: 0; }
+      .hero-aside h2 { align-self: end; }
+      .hero-aside p { align-self: start; }
+      .hero-aside .mini-rule { display: none; }
+      .benefits { grid-template-columns: repeat(2, 1fr); }
+      .guide-grid { grid-template-columns: 1fr; }
+      .phone-stage { order: 2; }
+      .phone { width: min(100%, 350px); }
+      .phone-inner { min-height: 475px; }
+      .guide-shell { padding: 17px; }
+      .cta-band { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 520px) {
+      .wrap { width: min(100% - 24px, 1120px); }
+      .topbar-inner { min-height: 66px; }
+      .brand img { width: 42px; height: 42px; }
+      .brand-copy strong { font-size: 14px; }
+      .brand-copy span { font-size: 9px; }
+      .top-link { padding: 7px 9px; font-size: 11px; }
+      h1 { font-size: 34px; }
+      .hero-lead { font-size: 14px; }
+      .hero-actions .btn { flex: 1 1 100%; }
+      .section { padding: 26px 0; }
+      .benefit { min-height: 140px; padding: 14px 12px; }
+      .benefit b { font-size: 12px; }
+      .benefit p { font-size: 11px; }
+      .step-tabs { gap: 6px; }
+      .step-tab { flex-direction: column; gap: 3px; min-height: 67px; font-size: 10px; }
+      .step-tab .num { width: 23px; height: 23px; }
+      .phone { width: min(100%, 320px); }
+      .phone-inner { min-height: 490px; }
+      .faq-grid { grid-template-columns: 1fr; }
+      .cta-band { padding: 19px; }
+      .cta-buttons { width: 100%; }
+      .cta-buttons .btn { flex: 1 1 100%; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="https://ye.dalilna.app/" aria-label="الصفحة الرئيسية لدليلنا">
+        <img src="/icons/icon.svg" alt="شعار دليلنا">
+        <span class="brand-copy">
+          <strong>دليلنا — دليل اليمن</strong>
+          <span>دليل الخدمات والمحلات في اليمن</span>
+        </span>
+      </a>
+      <a class="top-link" href="#steps">طريقة الانضمام</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow"><i aria-hidden="true"></i> دليل المختبرين · ثلاث خطوات</span>
+          <h1 id="hero-title">انضم إلى اختبار <span>دليلنا</span></h1>
+          <p class="hero-lead">
+            ساعدنا في تجهيز دليل اليمن. اتبع الخطوات التالية باستخدام حساب Gmail نفسه الذي وصلته دعوة الاختبار،
+            ثم انضم إلى الاختبار وثبّت التطبيق من متجر Google Play.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://play.google.com/apps/testing/ye.dalilna.app" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3.8v16.4L19 12 5 3.8Z" fill="currentColor"/></svg>
+              فتح صفحة الانضمام للاختبار
+            </a>
+            <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=ye.dalilna.app" target="_blank" rel="noopener noreferrer">
+              فتح صفحة التطبيق في Google Play
+            </a>
+          </div>
+        </div>
+        <aside class="hero-aside" aria-label="عن تطبيق دليلنا">
+          <img class="aside-logo" src="/icons/icon.svg" alt="أيقونة تطبيق دليلنا">
+          <h2>دليل اليمن في مكان واحد</h2>
+          <p>تعرّف على الخدمات والمحلات والشركات والأرقام المهمة في المحافظات اليمنية، من خلال واجهة سهلة وسريعة تساعدك في الوصول إلى ما تبحث عنه.</p>
+          <div class="mini-rule" aria-hidden="true"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="benefits-title">
+      <div class="section-head">
+        <span class="section-kicker">عن التطبيق</span>
+        <h2 id="benefits-title">ماذا يقدم لك دليلنا؟</h2>
+        <p>مساحة واحدة للوصول إلى معلومات وخدمات يحتاج إليها المستخدم داخل اليمن.</p>
+      </div>
+      <div class="benefits">
+        <article class="benefit">
+          <span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M9 20v-6h6v6"/></svg></span>
+          <b>المحلات والخدمات</b>
+          <p>ابحث عن المتاجر ومقدمي الخدمات حسب احتياجك.</p>
+        </article>
+        <article class="benefit">
+          <span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h10M7 13h4M16 13h1"/></svg></span>
+          <b>الشركات والأنشطة</b>
+          <p>تعرّف على الشركات والأنشطة التجارية في منطقتك.</p>
+        </article>
+        <article class="benefit">
+          <span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></span>
+          <b>الأرقام المهمة</b>
+          <p>اعثر على أرقام التواصل والمعلومات التي تحتاج إليها.</p>
+        </article>
+        <article class="benefit">
+          <span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M6 3v6M18 3v6M5 10h14v10H5zM8 14h3M8 17h7"/></svg></span>
+          <b>تغطية المحافظات</b>
+          <p>دليل يساعدك على استكشاف الخدمات في مختلف أنحاء اليمن.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section guide-section wrap" id="steps" aria-labelledby="guide-title">
+      <div class="section-head">
+        <span class="section-kicker">دليل تفاعلي</span>
+        <h2 id="guide-title">أكمل الانضمام خطوة بخطوة</h2>
+        <p>اختر أي خطوة لتشاهد شرحها ومحاكاة مبسطة لشاشة الهاتف.</p>
+      </div>
+      <div class="guide-shell">
+        <div class="step-tabs" role="tablist" aria-label="خطوات الانضمام">
+          <button class="step-tab" type="button" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true" data-step="0"><span class="num">١</span><span>تطابق الحساب</span></button>
+          <button class="step-tab" type="button" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" data-step="1"><span class="num">٢</span><span>تأكيد الانضمام</span></button>
+          <button class="step-tab" type="button" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" data-step="2"><span class="num">٣</span><span>التنزيل والتثبيت</span></button>
+        </div>
+
+        <div class="guide-grid">
+          <div class="instructions">
+            <article class="step-panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
+              <span class="step-label">الخطوة ١ من ٣</span>
+              <h3>استخدم حساب Gmail الذي وصلته الدعوة</h3>
+              <p class="step-intro">يجب أن يكون حساب Google المستخدم في صفحة الدعوة ومتجر Play هو الحساب نفسه المضاف إلى قائمة المختبرين.</p>
+              <ul class="instruction-list">
+                <li>افتح متجر Google Play واضغط صورة الحساب أعلى الشاشة.</li>
+                <li>تأكد من اختيار عنوان Gmail الذي أرسلته لإدارة الاختبار.</li>
+                <li>افتح Chrome وتأكد من استخدام الحساب نفسه عند فتح رابط الدعوة.</li>
+                <li>عند وجود أكثر من حساب، بدّل إلى الحساب الصحيح ثم أعد فتح الرابط.</li>
+              </ul>
+              <div class="tip">ظهور رسالة App not available قد يعني أن الصفحة فُتحت بحساب مختلف عن الحساب الذي تلقى الدعوة.</div>
+            </article>
+
+            <article class="step-panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+              <span class="step-label">الخطوة ٢ من ٣</span>
+              <h3>اضغط زر الانضمام إلى الاختبار</h3>
+              <p class="step-intro">بعد فتح صفحة الاختبار بالحساب الصحيح، أكّد رغبتك في المشاركة.</p>
+              <ul class="instruction-list">
+                <li>افتح رابط الاختبار الرسمي من الزر الموجود في هذه الصفحة.</li>
+                <li>اضغط على «الانضمام للاختبار» أو Become a tester.</li>
+                <li>انتظر ظهور تأكيد «أنت الآن مختبِر» أو You are a tester.</li>
+                <li>إذا لم يظهر التأكيد، راجع الحساب المستخدم ثم أعد المحاولة.</li>
+              </ul>
+              <div class="tip">مشاهدة عبارة «أنت الآن مختبِر» تعني أن حسابك انضم إلى مجموعة الاختبار.</div>
+            </article>
+
+            <article class="step-panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+              <span class="step-label">الخطوة ٣ من ٣</span>
+              <h3>نزّل التطبيق واحتفظ به لمدة ١٤ يوماً</h3>
+              <p class="step-intro">بعد تأكيد الانضمام، انتقل إلى صفحة التطبيق في Google Play وثبّته على هاتفك.</p>
+              <ul class="instruction-list">
+                <li>اضغط «تنزيله على Google Play» من صفحة الاختبار.</li>
+                <li>ثبّت تطبيق «دليلنا — دليل اليمن» من المتجر الرسمي.</li>
+                <li>افتح التطبيق وجرّب البحث والتصفح وأرسل ملاحظاتك عند الحاجة.</li>
+                <li>احتفظ بالتطبيق وانضمامك للاختبار لمدة ١٤ يوماً، ولا تلغِ الاشتراك خلال هذه المدة.</li>
+              </ul>
+              <div class="tip">استخدم صفحة Google Play الرسمية فقط لتثبيت التطبيق وتحديثه.</div>
+            </article>
+
+            <div class="voice-controls">
+              <button class="btn btn-secondary" id="speak-btn" type="button" aria-label="قراءة تعليمات الخطوة الحالية صوتياً">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M17 9a5 5 0 0 1 0 6M19 6a9 9 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                استمع إلى التعليمات
+              </button>
+              <button class="btn btn-secondary" id="stop-speech-btn" type="button" hidden>إيقاف القراءة</button>
+            </div>
+            <p class="voice-note" id="voice-note">تظهر التعليمات مكتوبة دائماً. تتوفر القراءة الصوتية عندما يدعم المتصفح Web Speech API.</p>
+
+            <div class="step-controls">
+              <button class="btn btn-secondary" id="prev-step" type="button" disabled>الخطوة السابقة</button>
+              <button class="btn btn-gold" id="next-step" type="button">الخطوة التالية</button>
+            </div>
+          </div>
+
+          <div class="phone-stage">
+            <div class="phone" aria-label="محاكاة تفاعلية لشاشة هاتف أندرويد">
+              <div class="phone-inner">
+                <div class="phone-status"><span>٩:٤١</span><span>● ● ● ▰</span></div>
+                <div class="phone-appbar">
+                  <span class="play-mark" aria-hidden="true">▶</span>
+                  <span><strong>Google Play</strong><small>محاكاة توضيحية للخطوات</small></span>
+                </div>
+                <div class="phone-content" id="phone-content" aria-live="polite">
+                  <h4>تحقق من حساب Google</h4>
+                  <p>يجب أن يتطابق الحساب الحالي مع الحساب الذي تلقى دعوة الاختبار.</p>
+                  <div class="mock-card">
+                    <small>الحساب المضاف إلى الدعوة — مثال</small>
+                    <strong>tester.invited@gmail.com</strong>
+                    <div class="mock-divider"></div>
+                    <small>الحساب المستخدم حالياً — مثال</small>
+                    <strong id="mock-current-email">another.account@gmail.com</strong>
+                    <div class="mock-state" id="mock-account-state">الحسابان مختلفان — قد تظهر رسالة App not available</div>
+                  </div>
+                  <button class="mock-button" id="mock-account-toggle" type="button">تجربة الحساب الصحيح</button>
+                  <p class="account-demo-note">هذه محاكاة تعليمية ولا تفحص حسابات هاتفك.</p>
+                </div>
+                <div class="phone-home-indicator" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="faq-title">
+      <div class="section-head">
+        <span class="section-kicker">المساعدة</span>
+        <h2 id="faq-title">أسئلة وحلول سريعة</h2>
+        <p>افتح السؤال المناسب لعرض خطوات المعالجة.</p>
+      </div>
+      <div class="faq-grid">
+        <details class="faq">
+          <summary>تظهر لي رسالة App not available</summary>
+          <div class="faq-answer">
+            <p>تحقق أولاً من الحساب الذي تستخدمه. يجب أن يكون عنوان Gmail المحدد في متجر Play هو نفسه الذي أُضيف إلى قائمة المختبرين. افتح رابط الدعوة في Chrome بعد اختيار الحساب الصحيح. إذا استمرت الرسالة، فقد لا يكون الحساب ضمن قائمة الدعوة أو قد تحتاج الصفحة إلى إعادة تحميل.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>نسيت أي بريد إلكتروني أرسلت للدعوة</summary>
+          <div class="faq-answer">
+            <p>افتح Gmail وابحث عن رسالة دعوة الاختبار، ثم راجع عنوان الحساب الظاهر أعلى التطبيق. ويمكنك أيضاً فتح متجر Play والضغط على صورة الحساب لمراجعة الحسابات المسجلة والتبديل بينها. استخدم الحساب الذي أُرسلت إليه الدعوة.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>يفتح الرابط داخل متصفح WhatsApp</summary>
+          <div class="faq-answer">
+            <p>من قائمة المتصفح الداخلي اضغط على النقاط الثلاث، ثم اختر «فتح في Chrome». راجع حساب Google في Chrome، وبعدها افتح رابط الاختبار. أكمل الانضمام من الصفحة التي تفتح في المتصفح.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>انضممت، لكن زر التنزيل لا يظهر</summary>
+          <div class="faq-answer">
+            <p>تأكد من ظهور عبارة «أنت الآن مختبِر»، ثم افتح رابط Google Play مرة أخرى بالحساب نفسه. أغلق صفحة المتجر وأعد فتحها عند الحاجة، وتحقق من اتصال الإنترنت ومن اختيار الحساب الصحيح في تطبيق Play Store.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="wrap" aria-label="روابط المشاركة والانضمام">
+      <div class="cta-band">
+        <div>
+          <h2>جاهز للانضمام؟</h2>
+          <p>افتح صفحة الاختبار، وأكمل الخطوات باستخدام حساب Gmail الصحيح.</p>
+        </div>
+        <div class="cta-buttons">
+          <a class="btn btn-gold" href="https://play.google.com/apps/testing/ye.dalilna.app" target="_blank" rel="noopener noreferrer">الانضمام للاختبار</a>
+          <button class="btn btn-secondary" id="copy-link" type="button">نسخ رابط الانضمام</button>
+          <a class="btn btn-secondary" id="whatsapp-share" href="#" target="_blank" rel="noopener noreferrer">مشاركة الدليل عبر واتساب</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="/icons/icon.svg" alt="">
+        <span>دليلنا — دليل اليمن</span>
+      </div>
+      <nav class="footer-links" aria-label="روابط مهمة">
+        <a href="https://ye.dalilna.app/" target="_blank" rel="noopener noreferrer">الموقع الرئيسي</a>
+        <a href="https://play.google.com/apps/testing/ye.dalilna.app" target="_blank" rel="noopener noreferrer">رابط الاختبار</a>
+        <a href="https://play.google.com/store/apps/details?id=ye.dalilna.app" target="_blank" rel="noopener noreferrer">Google Play</a>
+      </nav>
+      <span>© <span id="current-year">2026</span> دليلنا</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const INVITE_URL = "https://play.google.com/apps/testing/ye.dalilna.app";
+      const STORE_URL = "https://play.google.com/store/apps/details?id=ye.dalilna.app";
+      const GUIDE_URL = "https://ye.dalilna.app/test";
+      const stepTabs = Array.from(document.querySelectorAll(".step-tab"));
+      const stepPanels = Array.from(document.querySelectorAll(".step-panel"));
+      const phoneContent = document.getElementById("phone-content");
+      const prevButton = document.getElementById("prev-step");
+      const nextButton = document.getElementById("next-step");
+      const speakButton = document.getElementById("speak-btn");
+      const stopSpeechButton = document.getElementById("stop-speech-btn");
+      const voiceNote = document.getElementById("voice-note");
+      const toast = document.getElementById("toast");
+      let currentStep = 0;
+      let accountMatches = false;
+      let joined = false;
+      let toastTimer = null;
+
+      const speechText = [
+        "الخطوة الأولى. استخدم حساب جيميل الذي وصلته دعوة الاختبار. افتح متجر جوجل بلاي واضغط صورة الحساب. تأكد من اختيار عنوان جيميل الذي أرسلته لإدارة الاختبار. افتح كروم بالحساب نفسه ثم افتح رابط الدعوة. عند وجود أكثر من حساب، بدّل إلى الحساب الصحيح وأعد فتح الرابط.",
+        "الخطوة الثانية. افتح رابط الاختبار الرسمي بالحساب الصحيح. اضغط على زر الانضمام للاختبار أو بيكَم أ تيستر. انتظر ظهور عبارة أنت الآن مختبِر أو يو آر أ تيستر. هذه العبارة تؤكد انضمام حسابك إلى مجموعة الاختبار.",
+        "الخطوة الثالثة. اضغط تنزيله على جوجل بلاي. ثبّت تطبيق دليلنا دليل اليمن من المتجر الرسمي. افتح التطبيق وجرّب البحث والتصفح. احتفظ بالتطبيق وبانضمامك للاختبار لمدة أربعة عشر يوماً، ولا تلغِ الاشتراك خلال هذه المدة."
+      ];
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function () {
+          toast.classList.remove("show");
+        }, 3000);
+      }
+
+      function renderPhone() {
+        if (currentStep === 0) {
+          const currentEmail = accountMatches ? "tester.invited@gmail.com" : "another.account@gmail.com";
+          const stateClass = accountMatches ? "mock-state good" : "mock-state";
+          const stateText = accountMatches
+            ? "الحسابان متطابقان — الدعوة متاحة لهذا الحساب"
+            : "الحسابان مختلفان — قد تظهر رسالة App not available";
+          phoneContent.innerHTML =
+            '<h4>تحقق من حساب Google</h4>' +
+            '<p>يجب أن يتطابق الحساب الحالي مع الحساب الذي تلقى دعوة الاختبار.</p>' +
+            '<div class="mock-card">' +
+              '<small>الحساب المضاف إلى الدعوة — مثال</small>' +
+              '<strong>tester.invited@gmail.com</strong>' +
+              '<div class="mock-divider"></div>' +
+              '<small>الحساب المستخدم حالياً — مثال</small>' +
+              '<strong id="mock-current-email">' + currentEmail + '</strong>' +
+              '<div class="' + stateClass + '" id="mock-account-state">' + stateText + '</div>' +
+            '</div>' +
+            '<button class="mock-button" id="mock-account-toggle" type="button">' +
+              (accountMatches ? "عرض حالة الحساب المختلف" : "تجربة الحساب الصحيح") +
+            '</button>' +
+            '<p class="account-demo-note">هذه محاكاة تعليمية ولا تفحص حسابات هاتفك.</p>';
+          const toggle = document.getElementById("mock-account-toggle");
+          toggle.addEventListener("click", function () {
+            accountMatches = !accountMatches;
+            renderPhone();
+          });
+          return;
+        }
+
+        if (currentStep === 1) {
+          phoneContent.innerHTML =
+            '<h4>الانضمام إلى الاختبار</h4>' +
+            '<p>صفحة اختبار تطبيق دليلنا على Google Play.</p>' +
+            '<div class="mock-card">' +
+              '<div class="mock-app-row">' +
+                '<img class="mock-app-icon" src="/icons/icon.svg" alt="">' +
+                '<span><strong>دليلنا — دليل اليمن</strong><small>برنامج الاختبار</small></span>' +
+              '</div>' +
+              '<div class="mock-divider"></div>' +
+              '<small>حالة المشاركة</small>' +
+              '<div class="' + (joined ? "mock-state good" : "mock-state") + '">' +
+                (joined ? "أنت الآن مختبِر" : "لم يتم تأكيد الانضمام بعد") +
+              '</div>' +
+              '<button class="mock-button" id="mock-join-button" type="button" ' + (joined ? "disabled" : "") + '>' +
+                (joined ? "You are a tester ✓" : "Become a tester · الانضمام للاختبار") +
+              '</button>' +
+            '</div>' +
+            '<p class="account-demo-note">اضغط الزر داخل المحاكاة لمشاهدة رسالة التأكيد. للانضمام الفعلي استخدم الرابط الرسمي أسفل الصفحة.</p>';
+          const joinButton = document.getElementById("mock-join-button");
+          joinButton.addEventListener("click", function () {
+            joined = true;
+            renderPhone();
+            showToast("تم عرض حالة الانضمام في المحاكاة. أكمل الانضمام الفعلي من رابط الاختبار الرسمي.");
+          });
+          return;
+        }
+
+        phoneContent.innerHTML =
+          '<h4>نزّل التطبيق من المتجر</h4>' +
+          '<p>بعد تأكيد الانضمام، انتقل إلى صفحة التطبيق في Google Play.</p>' +
+          '<div class="mock-card">' +
+            '<div class="mock-app-row">' +
+              '<img class="mock-app-icon" src="/icons/icon.svg" alt="">' +
+              '<span><strong>دليلنا — دليل اليمن</strong><small>تطبيق دليل الخدمات في اليمن</small></span>' +
+            '</div>' +
+            '<div class="mock-check"><span>✓</span><b>أنت الآن مختبِر / You are a tester</b></div>' +
+            '<button class="mock-button gold" id="mock-store-button" type="button">تنزيله على Google Play</button>' +
+          '</div>' +
+          '<p class="account-demo-note">زر المحاكاة يفتح صفحة التطبيق الرسمية في المتجر.</p>';
+        document.getElementById("mock-store-button").addEventListener("click", openStore);
+      }
+
+      function setStep(index) {
+        currentStep = Math.max(0, Math.min(2, index));
+        stepTabs.forEach(function (tab, i) {
+          const active = i === currentStep;
+          tab.setAttribute("aria-selected", active ? "true" : "false");
+          tab.tabIndex = active ? 0 : -1;
+        });
+        stepPanels.forEach(function (panel, i) {
+          panel.hidden = i !== currentStep;
+        });
+        prevButton.disabled = currentStep === 0;
+        nextButton.textContent = currentStep === 2 ? "العودة إلى البداية" : "الخطوة التالية";
+        renderPhone();
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        stopSpeechButton.hidden = true;
+      }
+
+      stepTabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          setStep(Number(tab.dataset.step));
+        });
+      });
+      prevButton.addEventListener("click", function () { setStep(currentStep - 1); });
+      nextButton.addEventListener("click", function () { setStep(currentStep === 2 ? 0 : currentStep + 1); });
+
+      function openStore() {
+        window.open(STORE_URL, "_blank", "noopener,noreferrer");
+      }
+
+      function readStep() {
+        if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+          voiceNote.textContent = "القراءة الصوتية غير مدعومة في هذا المتصفح. اتبع التعليمات المكتوبة أعلاه.";
+          showToast("القراءة الصوتية غير متاحة في هذا المتصفح.");
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(speechText[currentStep]);
+        utterance.lang = "ar-SA";
+        utterance.rate = 0.92;
+        utterance.pitch = 1;
+        const voices = window.speechSynthesis.getVoices();
+        const arabicVoice = voices.find(function (voice) {
+          return voice.lang && voice.lang.toLowerCase().indexOf("ar") === 0;
+        });
+        if (arabicVoice) utterance.voice = arabicVoice;
+        utterance.onstart = function () {
+          stopSpeechButton.hidden = false;
+          voiceNote.textContent = "تتم قراءة تعليمات الخطوة الحالية باللغة العربية.";
+        };
+        utterance.onend = function () {
+          stopSpeechButton.hidden = true;
+          voiceNote.textContent = "انتهت القراءة. يمكنك تشغيلها مرة أخرى أو متابعة الخطوة التالية.";
+        };
+        utterance.onerror = function () {
+          stopSpeechButton.hidden = true;
+          voiceNote.textContent = "تعذرت القراءة الصوتية. استخدم التعليمات المكتوبة الظاهرة في الصفحة.";
+        };
+        window.speechSynthesis.speak(utterance);
+      }
+
+      speakButton.addEventListener("click", readStep);
+      stopSpeechButton.addEventListener("click", function () {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        stopSpeechButton.hidden = true;
+        voiceNote.textContent = "تم إيقاف القراءة الصوتية.";
+      });
+
+      async function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch (_) {
+            // Continue to the local copy fallback when clipboard permission is denied.
+          }
+        }
+        const helper = document.createElement("textarea");
+        helper.value = text;
+        helper.setAttribute("readonly", "");
+        helper.style.position = "fixed";
+        helper.style.opacity = "0";
+        document.body.appendChild(helper);
+        helper.select();
+        let copied = false;
+        try { copied = document.execCommand("copy"); } catch (_) { copied = false; }
+        helper.remove();
+        return copied;
+      }
+
+      document.getElementById("copy-link").addEventListener("click", async function () {
+        const copied = await copyText(INVITE_URL);
+        showToast(copied ? "تم نسخ رابط الانضمام للاختبار." : "تعذر النسخ تلقائياً. افتح رابط الانضمام من الزر الرئيسي.");
+      });
+
+      const shareMessage =
+        "انضم إلى اختبار تطبيق دليلنا — دليل اليمن\n" +
+        "اتبع دليل الخطوات الثلاث لمطابقة حساب Gmail والانضمام وتثبيت التطبيق.\n\n" +
+        "دليل الانضمام: " + GUIDE_URL + "\n" +
+        "رابط الاختبار: " + INVITE_URL;
+      document.getElementById("whatsapp-share").href =
+        "https://wa.me/?text=" + encodeURIComponent(shareMessage);
+
+      document.getElementById("current-year").textContent = String(new Date().getFullYear());
+      setStep(0);
+    })();
+  </script>
+</body>
+</html>
