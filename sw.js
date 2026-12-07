@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "dalilna-pwa-";
-const CACHE_NAME = CACHE_PREFIX + "v3.2.2-offline-first5-auth-session-profile-assistant-bidi-family2";
+const CACHE_NAME = CACHE_PREFIX + "v3.2.3-offline-google-popup-mobile-auth-profile-assistant-bidi";
 const MAX_FETCH_ATTEMPTS = 3;
 const APP_SHELL = [
   "./",
@@ -17,7 +17,7 @@ const APP_SHELL = [
   "./smart-upgrades.css?v=3.2.2-quick-jump",
   "./smart-upgrades.js?v=3.2.2-family-order-shortcut",
   "./auth-support.css?v=3.2.2-profile-sections",
-  "./auth-support.js?v=3.2.2-auth-state",
+  "./auth-support.js?v=3.2.3-google-popup-mobile",
   "./firebase-config.js?v=3.2.0-auth2",
   "./promo-qr.html",
   "./promo-qr.js?v=3.2.0",
@@ -64,7 +64,7 @@ const REQUIRED_SHELL = [
   "./smart-upgrades.css?v=3.2.2-quick-jump",
   "./smart-upgrades.js?v=3.2.2-family-order-shortcut",
   "./auth-support.css?v=3.2.2-profile-sections",
-  "./auth-support.js?v=3.2.2-auth-state",
+  "./auth-support.js?v=3.2.3-google-popup-mobile",
   "./firebase-config.js?v=3.2.0-auth2",
   "./promo-qr.html",
   "./promo-qr.js?v=3.2.0",

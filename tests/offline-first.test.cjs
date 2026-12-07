@@ -100,7 +100,7 @@ test("service worker precaches every application script and stylesheet including
     "./regional-catalog/search_index_light.json"
   ]) assert.ok(sw.includes(asset), "missing from offline shell: " + asset);
   assert.match(sw, /CACHE_NAME\s*=\s*CACHE_PREFIX\s*\+\s*["'][^"']+offline[^"']*["']/i);
-  assert.match(sw, /offline-first5/);
+  assert.match(sw, /google-popup-mobile-auth/);
 });
 
 test("service worker installs shell entries independently and does not fail for one optional resource", () => {

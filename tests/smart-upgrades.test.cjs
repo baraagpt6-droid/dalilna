@@ -84,7 +84,7 @@ test("smart upgrade assets stay in the offline-first app shell without replacing
   assert.ok(html.includes("./smart-upgrades.css"));
   assert.ok(serviceWorker.includes("./smart-upgrades.js"));
   assert.ok(serviceWorker.includes("./smart-upgrades.css"));
-  assert.match(serviceWorker, /CACHE_NAME = CACHE_PREFIX \+ "v3\.2\.2-offline-first5-auth-session-profile-assistant-bidi-family2"/);
+  assert.match(serviceWorker, /CACHE_NAME = CACHE_PREFIX \+ "v3\.2\.3-offline-google-popup-mobile-auth-profile-assistant-bidi"/);
   assert.match(styles, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
   assert.ok(styles.includes("expat"));
 });

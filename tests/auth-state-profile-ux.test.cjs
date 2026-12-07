@@ -127,5 +127,5 @@ test("live currency assistant answer is Arabic, isolates values and formats the 
 test("assistant is compact and fades out during scroll, and PWA cache generation is advanced", () => {
   assert.match(html, /\.assistant-fab\s*\{[^}]*width:\s*44px[^}]*height:\s*44px/s);
   assert.match(html, /body\.is-scrolling\s+\.assistant-fab\s*\{[^}]*opacity:\s*0/);
-  assert.match(sw, /const CACHE_NAME = CACHE_PREFIX \+ "v3\.2\.2-/);
+  assert.match(sw, /const CACHE_NAME = CACHE_PREFIX \+ "v3\.2\.3-/);
 });

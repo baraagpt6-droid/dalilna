@@ -120,7 +120,7 @@ test("Android WebView source assets remain present in this web-only release", ()
 });
 
 test("service worker cache revision is raised for the profile release", () => {
-  assert.ok(read("sw.js").includes("v3.2.2-offline-first5-auth-session-profile-assistant-bidi-family2"));
+  assert.ok(read("sw.js").includes("v3.2.3-offline-google-popup-mobile-auth-profile-assistant-bidi"));
   assert.ok(read("sw.js").includes("./profile-manager.js?v=3.2.2-auth-state-listener"));
 });
 

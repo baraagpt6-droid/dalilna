@@ -105,6 +105,6 @@ test("Google Play remains the only update destination and Service Worker cache i
   assert.equal(Object.hasOwn(version, "androidReleaseUrl"), false);
   assert.ok(updater.includes("window.location.assign(PLAY_STORE_URL)"));
   assert.doesNotMatch(updater, /github\.com|app-release\.apk|androidReleaseUrl/i);
-  assert.ok(sw.includes('CACHE_PREFIX + "v3.2.2-offline-first5-auth-session-profile-assistant-bidi-family2"'));
+  assert.ok(sw.includes('CACHE_PREFIX + "v3.2.3-offline-google-popup-mobile-auth-profile-assistant-bidi"'));
   assert.ok(sw.includes("./profile-manager.js?v=3.2.2-auth-state-listener"));
 });

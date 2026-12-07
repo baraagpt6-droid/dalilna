@@ -92,7 +92,7 @@ test("Arabic profile messages avoid raw service and network error codes", () => 
 });
 
 test("the service worker cache is versioned for the published profile manager and offline-first shell", () => {
-  assert.match(sw, /const CACHE_NAME = CACHE_PREFIX \+ "v3\.2\.2-offline-first5-auth-session-profile-assistant-bidi-family2"/);
+  assert.match(sw, /const CACHE_NAME = CACHE_PREFIX \+ "v3\.2\.3-offline-google-popup-mobile-auth-profile-assistant-bidi"/);
   assert.ok(sw.includes("./profile-manager.js?v=3.2.2-auth-state-listener"));
   assert.ok(sw.includes('url.pathname.endsWith("/profile-manager.js")'));
 });

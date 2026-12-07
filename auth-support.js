@@ -554,7 +554,11 @@
         "auth/weak-password": "اختر كلمة مرور من 8 أحرف على الأقل.",
         "auth/network-request-failed": "تعذر الاتصال بخدمة الحسابات. تحقق من الإنترنت.",
         "auth/popup-closed-by-user": "أُغلقت نافذة Google قبل اكتمال تسجيل الدخول.",
-        "auth/popup-blocked": "حظر المتصفح نافذة Google. أعد المحاولة.",
+        "auth/popup-blocked": "منع المتصفح نافذة Google المنبثقة. اسمح بالنوافذ المنبثقة لهذا الموقع ثم أعد المحاولة.",
+        "auth/cancelled-popup-request": "أُلغيت نافذة تسجيل Google السابقة. أعد المحاولة.",
+        "auth/operation-not-supported-in-this-environment": "هذا المتصفح لا يدعم نافذة تسجيل Google. افتح دليلنا في متصفح Brave أو Chrome مباشرة ثم أعد المحاولة.",
+        "auth/web-storage-unsupported": "تعذر الوصول إلى تخزين المتصفح اللازم لتسجيل Google. افتح التطبيق في متصفح كامل ثم أعد المحاولة.",
+        "auth/no-user-credential": "لم يرجع Google بيانات الحساب. أغلق نافذة التسجيل ثم أعد المحاولة.",
         "auth/unauthorized-domain": "هذا النطاق غير مضاف إلى النطاقات المسموح بها في Firebase.",
         "auth/operation-not-allowed": "فعّل مزود تسجيل الدخول المطلوب في Firebase Authentication."
       };
@@ -921,13 +925,11 @@
         provider.addScope("email");
         provider.addScope("profile");
         provider.setCustomParameters({ prompt: "select_account" });
-        const isMobile = root.matchMedia?.("(max-width: 600px)")?.matches;
-        if (isMobile) {
-          await cloudAuth.signInWithRedirect(provider);
-        } else {
-          const result = await cloudAuth.signInWithPopup(provider);
-          completeProviderSession(result.user);
+        const result = await cloudAuth.signInWithPopup(provider);
+        if (!result?.user) {
+          throw new Error("auth/no-user-credential");
         }
+        completeProviderSession(result.user);
       } catch (error) {
         toast(firebaseErrorMessage(error));
       } finally {

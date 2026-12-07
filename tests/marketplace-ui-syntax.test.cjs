@@ -20,7 +20,7 @@ test("PWA offline-first enhancements stay isolated from the protected Android We
  const androidManifest=JSON.parse(fs.readFileSync("android/app/src/main/assets/manifest.json","utf8"));
  assert.ok(html.includes("./offline-data.js?v=3.1.0-offline2"));
  assert.ok(html.includes('id="offlineStatus"'));
- assert.ok(sw.includes('CACHE_PREFIX + "v3.2.2-offline-first5-auth-session-profile-assistant-bidi-family2"'));
+ assert.ok(sw.includes('CACHE_PREFIX + "v3.2.3-offline-google-popup-mobile-auth-profile-assistant-bidi"'));
  assert.ok(html.includes("./smart-upgrades.js?v=3.2.2-family-order-shortcut"));
  assert.ok(html.includes("./smart-upgrades.css?v=3.2.2-quick-jump"));
  assert.ok(sw.includes("./smart-upgrades.js?v=3.2.2-family-order-shortcut"));
@@ -80,7 +80,7 @@ test("protected store metadata stays 3.1.0 while PWA smart-upgrade assets use 3.
  assert.ok(html.includes('features-2.1.js?v=3.1.0'));
  assert.ok(html.includes("./smart-upgrades.css?v=3.2.2-quick-jump"));
  assert.ok(html.includes("./smart-upgrades.js?v=3.2.2-family-order-shortcut"));
- assert.ok(sw.includes('CACHE_PREFIX + "v3.2.2-offline-first5-auth-session-profile-assistant-bidi-family2"'));
+ assert.ok(sw.includes('CACHE_PREFIX + "v3.2.3-offline-google-popup-mobile-auth-profile-assistant-bidi"'));
  assert.ok(sw.includes('"./market_items.json"'));
 });
 test("main directory search loads regional data progressively and persists small chunks",()=>{
@@ -193,7 +193,7 @@ test("Android 3.1.0 metadata and its protected WebView cache remain unchanged",(
  const androidSw=fs.readFileSync("android/app/src/main/assets/sw.js","utf8");
  assert.ok(androidSw.includes("v3.1.0-ui-unified1"));
  assert.ok(!androidSw.includes("smart-upgrades.js"));
- assert.ok(sw.includes('CACHE_PREFIX + "v3.2.2-offline-first5-auth-session-profile-assistant-bidi-family2"'));
+ assert.ok(sw.includes('CACHE_PREFIX + "v3.2.3-offline-google-popup-mobile-auth-profile-assistant-bidi"'));
  assert.ok(html.includes('content="3.1.0"'));
  const gradle=fs.readFileSync("android/app/build.gradle.kts","utf8");
  const version=JSON.parse(fs.readFileSync("version.json","utf8"));
@@ -240,7 +240,7 @@ test("regional catalogue manifest loads quickly while full offline warming runs 
  assert.ok(sw.includes('DALILNA_WARM_OFFLINE_CATALOG'));
 });
 test("service worker refreshes regional data and the profile/Add hub assets from the network",()=>{
- assert.ok(sw.includes('CACHE_PREFIX + "v3.2.2-offline-first5-auth-session-profile-assistant-bidi-family2"'));
+ assert.ok(sw.includes('CACHE_PREFIX + "v3.2.3-offline-google-popup-mobile-auth-profile-assistant-bidi"'));
  assert.ok(sw.includes('url.pathname.includes("/regional-catalog/")'));
  assert.ok(sw.includes('url.pathname.endsWith("/app-update.js")'));
  assert.ok(sw.includes('fetch(request, { cache: "no-store" })'));
