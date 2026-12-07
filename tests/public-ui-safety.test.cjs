@@ -118,7 +118,7 @@ test("Android WebView source assets remain present in this web-only release", ()
 });
 
 test("service worker cache revision is raised for the profile release", () => {
-  assert.ok(read("sw.js").includes("v3.1.0-offline-first3"));
+  assert.ok(read("sw.js").includes("v3.2.0-offline-first3-smart-upgrades1"));
   assert.ok(read("sw.js").includes("./profile-manager.js?v=3.1.0-ui-unified2"));
 });
 

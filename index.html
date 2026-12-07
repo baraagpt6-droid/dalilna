@@ -17,6 +17,8 @@
 <script src="./regions-yemen.js"></script>
 <script src="./regions-profiles.js"></script>
 <script src="./regional-catalog-runtime.js"></script>
+<link rel="stylesheet" href="./smart-upgrades.css?v=3.2.0">
+<script src="./smart-upgrades.js?v=3.2.0"></script>
 <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
 <title>دليلنا | دليل الخدمات والمحلات في اليمن</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23181411'/%3E%3Cpath d='M18 54 A32 32 0 0 1 82 54 Z' fill='none' stroke='%23F4EFE6' stroke-width='4'/%3E%3Cpath d='M22 54 L36 54 A14 14 0 0 1 42 42 L29 33 A28 28 0 0 0 22 54 Z' fill='%233A7EC2'/%3E%3Cpath d='M29 33 L42 42 A14 14 0 0 1 50 40 L50 26 A28 28 0 0 0 29 33 Z' fill='%23E8A025'/%3E%3Cpath d='M50 26 L50 40 A14 14 0 0 1 58 42 L71 33 A28 28 0 0 0 50 26 Z' fill='%23D6455D'/%3E%3Cpath d='M71 33 L58 42 A14 14 0 0 1 64 54 L78 54 A28 28 0 0 0 71 33 Z' fill='%23E8A025'/%3E%3Ccircle cx='50' cy='54' r='11' fill='%23F2B949' stroke='%23F4EFE6' stroke-width='3'/%3E%3Crect x='18' y='54' width='64' height='24' rx='4' fill='%23181411' stroke='%23F4EFE6' stroke-width='4'/%3E%3Cpath d='M50 54 v24 M18 66 h64' stroke='%23F4EFE6' stroke-width='3'/%3E%3C/svg%3E">
@@ -687,6 +689,17 @@ label{display:grid;gap:4px;font-size:13.5px;font-weight:500}
     </div>
   </div>
 
+  <section class="expat-entry-banner" id="expatPortalBanner" aria-labelledby="expatBannerTitle">
+    <div class="expat-entry-head">
+      <div class="expat-entry-copy"><b id="expatBannerTitle">اطلب لعائلتك في اليمن</b><small>رتّب طلبك مباشرة مع المستلم أو مقدم الخدمة، دون وسيط أو عمولة</small></div>
+      <button type="button" class="expat-toggle" id="expatBannerToggle" aria-expanded="false" aria-controls="expatBannerContent">تفاصيل الخدمة⌄</button>
+    </div>
+    <div class="expat-entry-content" id="expatBannerContent" hidden>
+      <p class="dialog-hint">جهّز الطلب وحدد المحافظة والمديرية وبيانات المستلم. يفتح دليلنا رسالة جاهزة في واتساب لتراجعها وترسلها بنفسك.</p>
+      <div class="expat-entry-actions"><button type="button" class="expat-cta" id="openExpatOrder">ابدأ طلباً لعائلتك</button></div>
+    </div>
+  </section>
+
   <div class="search-bar">
     <div class="search">
       <button type="button" class="search-submit" id="searchSubmit" aria-label="تنفيذ البحث" title="بحث"><svg class="s-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
@@ -701,6 +714,14 @@ label{display:grid;gap:4px;font-size:13.5px;font-weight:500}
       <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
     </button>
   </div>
+
+  <nav class="smart-quick-filters" id="smartQuickFilters" aria-label="فلاتر الدليل السريعة">
+    <button type="button" data-smart-filter="all" aria-pressed="true">الكل</button>
+    <button type="button" data-smart-filter="favorites" aria-pressed="false">المفضلة ★</button>
+    <button type="button" data-smart-filter="open" aria-pressed="false">مفتوح الآن</button>
+    <button type="button" data-smart-filter="open24" aria-pressed="false">خدمة 24 ساعة</button>
+    <button type="button" data-smart-filter="expat" aria-pressed="false">خدمات المغتربين</button>
+  </nav>
 
   <nav class="quick-jump-bar" id="quickJumpBar" aria-label="وصول سريع إلى الخدمات">
     <a class="quick-jump-btn" href="#fxBox" data-quick-jump="fxBox" aria-label="الانتقال إلى أسعار الصرف والذهب">
@@ -1042,8 +1063,60 @@ label{display:grid;gap:4px;font-size:13.5px;font-weight:500}
 <footer class="live-directory-attribution" style="padding:18px 16px 92px;text-align:center;line-height:1.8;font-size:10px;color:var(--mute)">
  <div id="liveDirectoryAttribution">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · <a href="https://docs.overturemaps.org/guides/places/" target="_blank" rel="noopener noreferrer">Overture Maps</a> · <a href="https://docs.foursquare.com/data-products/docs/fsq-places-open-source" target="_blank" rel="noopener noreferrer">Foursquare Open Places</a> · Open Admin Data Yemen · geoBoundaries.</div>
  <button type="button" class="privacy-options-entry" id="privacyOptionsEntry" hidden>خيارات خصوصية الإعلانات</button>
+ <button type="button" id="openLegalModal">إخلاء المسؤولية وشروط الاستخدام</button>
  <div><a href="./privacy.html">سياسة الخصوصية</a> · <a href="./terms.html">شروط الاستخدام</a></div>
 </footer>
+
+<dialog id="expatOrderDlg" class="smart-upgrade-dialog" aria-labelledby="expatOrderTitle">
+  <form id="expatOrderForm" class="smart-dialog-body">
+    <div class="smart-dialog-head"><div><h2 id="expatOrderTitle">طلب لعائلتك في اليمن</h2><p class="smart-dialog-subtitle">املأ البيانات ثم راجع الرسالة في واتساب. لا تُنفّذ أي دفعة داخل دليلنا.</p></div><button type="button" class="smart-dialog-close" id="closeExpatOrder" aria-label="إغلاق">×</button></div>
+    <label>اسم المغترب<input name="expatName" maxlength="80" required autocomplete="name" placeholder="اسمك"></label>
+    <label>نوع الطلب<select name="requestType" required><option value="">اختر نوع الطلب</option><option>سلة غذائية ومقاضي منزلية</option><option>هدايا ومناسبات</option><option>أدوية ومستلزمات صحية</option><option>تجهيز طلب خاص</option></select></label>
+    <div class="smart-field-grid">
+      <label>المحافظة<select id="expatGovernorate" name="governorate" required><option value="">اختر المحافظة</option></select></label>
+      <label>المديرية<select id="expatDistrict" name="district" required disabled><option value="">اختر المديرية</option></select></label>
+    </div>
+    <div class="smart-field-grid">
+      <label>اسم المستلم في اليمن<input name="recipientName" maxlength="80" required placeholder="اسم الشخص المستلم"></label>
+      <label>رقم المستلم في اليمن<input name="recipientPhone" type="tel" dir="ltr" inputmode="tel" maxlength="30" required placeholder="9677xxxxxxxx"></label>
+    </div>
+    <label>تفاصيل الطلب<textarea name="details" maxlength="1200" required placeholder="اكتب الكمية أو المواصفات أو موعد التسليم المناسب"></textarea></label>
+    <p class="dialog-hint">سيُحفظ الطلب كمسودة محلية على هذا الجهاز. عند الاتصال يفتح واتساب برسالة جاهزة دون تحديد رقم مستلم أو وسيط.</p>
+    <div class="smart-dialog-actions"><button type="submit" class="smart-primary">متابعة عبر واتساب</button><button type="button" class="smart-secondary" id="copyExpatOrderMessage">نسخ الرسالة</button></div>
+  </form>
+</dialog>
+
+<dialog id="reportDataDlg" class="smart-upgrade-dialog" aria-labelledby="reportDataTitle">
+  <form id="reportDataForm" class="smart-dialog-body">
+    <div class="smart-dialog-head"><div><h2 id="reportDataTitle">إبلاغ عن تعديل بيانات</h2><p class="smart-dialog-subtitle">يرسل البلاغ إلى جهة المراجعة التي تختارها عبر واتساب، ويُحفظ محلياً أيضاً.</p></div><button type="button" class="smart-dialog-close" id="closeReportData" aria-label="إغلاق">×</button></div>
+    <input type="hidden" id="reportActivityId" name="activityId">
+    <label>اسم النشاط<input id="reportActivityName" name="activityName" readonly required></label>
+    <div class="smart-field-grid">
+      <label>المحافظة<select id="reportGovernorate" name="governorate" required><option value="">اختر المحافظة</option></select></label>
+      <label>المديرية<select id="reportDistrict" name="district" disabled><option value="">اختر المديرية</option></select></label>
+    </div>
+    <label>اسم مقدم البلاغ<input id="reporterName" name="reporterName" maxlength="80" placeholder="اختياري"></label>
+    <label>تفاصيل التعديل المطلوب<textarea id="reportDetails" name="details" maxlength="1000" required placeholder="اكتب البيانات الصحيحة أو التغيير المطلوب"></textarea></label>
+    <label>رقم للتواصل (اختياري)<input id="reportContactPhone" name="contactPhone" type="tel" dir="ltr" inputmode="tel" maxlength="30" placeholder="رقم الهاتف"></label>
+    <div class="smart-dialog-actions"><button type="submit" class="smart-primary">إرسال البلاغ عبر واتساب</button><button type="button" class="smart-secondary" id="copyReportMessage">نسخ الرسالة</button></div>
+  </form>
+</dialog>
+
+<dialog id="legalDialog" class="smart-upgrade-dialog" aria-labelledby="legalDialogTitle">
+  <div class="smart-dialog-body">
+    <div class="smart-dialog-head"><div><h2 id="legalDialogTitle">إخلاء المسؤولية وشروط الاستخدام</h2><p class="smart-dialog-subtitle">معلومات مهمة قبل الاعتماد على الدليل أو إرسال الطلبات.</p></div><button type="button" class="smart-dialog-close" id="closeLegalDialog" aria-label="إغلاق">×</button></div>
+    <ul class="smart-legal-points">
+      <li>دليلنا مبادرة مجتمعية مستقلة وغير حكومية، ولا يمثل جهة رسمية أو حكومية.</li>
+      <li>المعلومات المعروضة إرشادية وقد تتغير. تحقق من النشاط والأسعار والتوفر قبل الزيارة أو الشراء.</li>
+      <li>التواصل والاتفاق والدفع يتم مباشرة بين المستخدم والنشاط أو مقدم الخدمة. لا يتوسط دليلنا في المعاملات ولا يفرض عمولة عليها.</li>
+      <li>تُحفظ المفضلة ومسودات الطلبات والبلاغات محلياً على جهازك. وتظل الرسائل التي تختار إرسالها عبر واتساب خاضعة لسياسة واتساب.</li>
+      <li>يحق لصاحب أي نشاط طلب تعديل بياناته أو حذف إدراجه. تُعالج طلبات التعديل والحذف فور التحقق من ملكية النشاط وصحة الطلب.</li>
+      <li>لا ترسل كلمات مرور أو بيانات بطاقات الدفع أو معلومات شخصية لا تلزم لتنفيذ الطلب.</li>
+    </ul>
+    <div class="smart-legal-links"><a href="./privacy.html">سياسة الخصوصية الكاملة</a><a href="./terms.html">شروط الاستخدام الكاملة</a></div>
+    <div class="smart-dialog-actions"><button type="button" class="smart-primary" id="legalCloseFooter">إغلاق</button></div>
+  </div>
+</dialog>
 
 <!-- Bottom Navigation Bar -->
 <nav class="bottom" aria-label="التنقل الرئيسي">
@@ -3071,7 +3144,7 @@ function normalizeState(raw){
     id:cleanText(x.id,80)||("imp_"+idx+"_"+Date.now().toString(36)),
     name:cleanText(x.name,80),cat:CAT_KEYS.has(x.cat)?x.cat:"other",
     gov:cleanText(x.gov,80),dist:cleanText(x.dist,80),area:cleanText(x.area,100),village:cleanText(x.village,120),
-    phone:cleanText(x.phone,40),hours:cleanText(x.hours,80),price:cleanText(x.price,80),country:cleanText(x.country,80),
+    phone:cleanText(x.phone,40),hours:cleanText(x.hours||x.work_hours||x.workHours||x.opening_hours||x.openingHours,160),work_hours:cleanText(x.work_hours||x.workHours||x.opening_hours||x.openingHours,160),is_24_hours:[x.is_24_hours,x.is24Hours,x.isTwentyFourHours,x.open24Hours].some(value=>value===true||value===1||["true","1","yes","نعم"].includes(String(value??"").trim().toLowerCase())),daily_offer:typeof x.daily_offer==="string"?cleanText(x.daily_offer,180):typeof x.dailyOffer==="string"?cleanText(x.dailyOffer,180):x.daily_offer&&typeof x.daily_offer==="object"?cleanText(x.daily_offer.text||x.daily_offer.title||x.daily_offer.description,180):x.daily_offer===true||x.dailyOffer===true?"عرض خاص متاح":"",expat_service:[x.expat_service,x.expatService,x.forExpats,x.for_expats,x.expat_services].some(value=>value===true||value===1||["true","1","yes","نعم"].includes(String(value??"").trim().toLowerCase())),price:cleanText(x.price,80),country:cleanText(x.country,80),
     desc:cleanText(x.desc,300),img:safeImageData(x.img),ownerPhone:cleanText(x.ownerPhone,40),aiChecked:x.aiChecked===true,
     isPublicSeed:x.isPublicSeed===true,seedKind:["business","product"].includes(x.seedKind)?x.seedKind:"",
     sourceName:cleanText(x.sourceName,100),sourceLabel:cleanText(x.sourceLabel,100),sourceUrl:safeExternalUrl(x.sourceUrl),
@@ -3133,7 +3206,7 @@ function normalizeState(raw){
     pending:arrayOfObjects(raw.pending).map((x,i)=>({
       id:cleanText(x.id,80)||"pending_"+i,name:cleanText(x.name,80),cat:CAT_KEYS.has(x.cat)?x.cat:"other",
       gov:cleanText(x.gov,80),dist:cleanText(x.dist,80),area:cleanText(x.area,100),village:cleanText(x.village,120),
-      phone:cleanText(x.phone,40),hours:cleanText(x.hours,80),price:cleanText(x.price,80),country:cleanText(x.country,80),
+      phone:cleanText(x.phone,40),hours:cleanText(x.hours||x.work_hours||x.workHours||x.opening_hours||x.openingHours,160),work_hours:cleanText(x.work_hours||x.workHours||x.opening_hours||x.openingHours,160),is_24_hours:[x.is_24_hours,x.is24Hours,x.isTwentyFourHours,x.open24Hours].some(value=>value===true||value===1||["true","1","yes","نعم"].includes(String(value??"").trim().toLowerCase())),daily_offer:typeof x.daily_offer==="string"?cleanText(x.daily_offer,180):typeof x.dailyOffer==="string"?cleanText(x.dailyOffer,180):x.daily_offer&&typeof x.daily_offer==="object"?cleanText(x.daily_offer.text||x.daily_offer.title||x.daily_offer.description,180):x.daily_offer===true||x.dailyOffer===true?"عرض خاص متاح":"",expat_service:[x.expat_service,x.expatService,x.forExpats,x.for_expats,x.expat_services].some(value=>value===true||value===1||["true","1","yes","نعم"].includes(String(value??"").trim().toLowerCase())),price:cleanText(x.price,80),country:cleanText(x.country,80),
       desc:cleanText(x.desc,300),img:safeImageData(x.img),ownerPhone:cleanText(x.ownerPhone,40),aiChecked:x.aiChecked===true,
       requestType:["ad","listing"].includes(x.requestType)?x.requestType:"listing",
       productType:PRODUCT_TYPES_LOCAL.has(x.productType)?x.productType:"other",
@@ -3674,14 +3747,25 @@ $("#toggleAdmPass").addEventListener("click",()=>{
 /* Navigation & Smart Shortcuts */
 let view="home",curCat="",scope=S.defaultGovernorate?"gov:"+S.defaultGovernorate:"",catGroup="all",catExpanded=false,homeLim=24;
 let flt={open:false,ver:false,fav:false,near:false,open24:false};
+let smartQuickFilter="all";
 let userPos=null;
+function setSmartQuickFilter(key){
+  const allowed=["all","favorites","open","open24","expat"];
+  smartQuickFilter=allowed.includes(key)?key:"all";
+  flt.open=smartQuickFilter==="open";
+  flt.open24=smartQuickFilter==="open24";
+  flt.fav=smartQuickFilter==="favorites";
+  render();
+  window.dispatchEvent(new CustomEvent("dalilna:smart-filter-change",{detail:{filter:smartQuickFilter}}));
+  return smartQuickFilter;
+}
 
 function go(v,c){
   const detailDialog=$("#ddlg");
   if(detailDialog&&detailDialog.open)closeDlg(detailDialog);
   else setDetailBannerVisible(false);
   if(v==="souq"&&!S.perms.souqEnabled){toast("سوق البيع والشراء متوقف حالياً.");v="home";}
-  if(v!=="cat"||c!=="pharmacy")flt.open24=false;
+  if((v!=="cat"||c!=="pharmacy")&&smartQuickFilter!=="open24")flt.open24=false;
   view=v;curCat=c||"";
   $("#vHome").hidden=v!=="home";
   $("#vAdd").hidden=v!=="add";
@@ -3702,7 +3786,7 @@ function go(v,c){
 }
 $("#logoHome").addEventListener("click",e=>{
   e.preventDefault();
-  $("#q").value="";liveDirectoryCategoryOverride="";liveDirectoryListingTypeOverride="";flt={open:false,ver:false,fav:false,near:false,open24:false};scope="";buildScopeSelector();go("home");
+  $("#q").value="";liveDirectoryCategoryOverride="";liveDirectoryListingTypeOverride="";smartQuickFilter="all";flt={open:false,ver:false,fav:false,near:false,open24:false};scope="";window.dispatchEvent(new CustomEvent("dalilna:smart-filter-change",{detail:{filter:"all"}}));buildScopeSelector();go("home");
 });
 
 document.querySelector(".bottom").addEventListener("click",e=>{
@@ -4022,31 +4106,18 @@ function toggleNearRadar(){
   },{enableHighAccuracy:true,maximumAge:60000,timeout:12000});
 }
 
-/* Open Now Helper */
-function isTwentyFourHours(h){
-  if(!h)return false;
-  const text=String(h).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).toLowerCase();
-  return /24\s*\/\s*7|24\s*(?:ساعة|hours?|h\b)|00:00\s*-\s*24:00|على مدار الساعة|دوام مستمر/.test(text);
+/* Open Now Helper — shared Yemen-time parser for web and local catalogue records. */
+function isTwentyFourHours(value){
+  return Boolean(window.DalilnaSmartUpgrades?.isTwentyFourHours(value));
 }
-function isOpenNow(h){
-  if(!h)return null;
-  const text=String(h).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).toLowerCase();
-  if(/24\s*(ساعة|hour)?|على مدار الساعة/.test(text))return true;
-  if(/مغلق|closed/.test(text))return false;
-  const found=[...text.matchAll(/(\d{1,2})(?::(\d{2}))?\s*(ص|م|am|pm)?/gi)];
-  if(found.length<2)return null;
-  const toMinutes=m=>{
-    let hr=Number(m[1]),min=Number(m[2]||0),suffix=(m[3]||"").toLowerCase();
-    if(hr>23||min>59)return null;
-    if((suffix==="م"||suffix==="pm")&&hr<12)hr+=12;
-    if((suffix==="ص"||suffix==="am")&&hr===12)hr=0;
-    return hr*60+min;
-  };
-  let open=toMinutes(found[0]),close=toMinutes(found[1]);
-  if(open===null||close===null||open===close)return null;
-  const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Aden",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
-  const now=Number(parts.find(p=>p.type==="hour")?.value||0)*60+Number(parts.find(p=>p.type==="minute")?.value||0);
-  return close<open?(now>=open||now<close):(now>=open&&now<close);
+function getActivityOpeningStatus(record){
+  return window.DalilnaSmartUpgrades?.resolveOpeningStatus(record)||"contact";
+}
+function isOpenNow(value){
+  const status=window.DalilnaSmartUpgrades
+    ?window.DalilnaSmartUpgrades.resolveOpeningStatus(value)
+    : "contact";
+  return status==="open"||status==="open_24"?true:status==="closed"?false:null;
 }
 
 /* Smart Categories Rendering */
@@ -4061,7 +4132,9 @@ $("#pharmacy24QuickBtn").addEventListener("click",()=>{
   $("#q").value="";
   liveDirectoryCategoryOverride="";
   liveDirectoryListingTypeOverride="";
+  smartQuickFilter="open24";
   flt={open:false,ver:false,fav:false,near:false,open24:true};
+  window.dispatchEvent(new CustomEvent("dalilna:smart-filter-change",{detail:{filter:smartQuickFilter}}));
   go("cat","pharmacy");
 });
 $("#tiles").addEventListener("click",e=>{
@@ -4105,7 +4178,15 @@ document.addEventListener("click",e=>{
   const b=e.target.closest("[data-flt]");
   if(b){
     const k=b.dataset.flt;
-    if(k==="near")toggleNearRadar();else{flt[k]=!flt[k];if(k==="open24"&&flt.open24)flt.open=false;render();}
+    if(k==="near")toggleNearRadar();else{
+      flt[k]=!flt[k];
+      if(k==="open24"&&flt.open24)flt.open=false;
+      if(k==="open")smartQuickFilter=flt.open?"open":"all";
+      if(k==="open24")smartQuickFilter=flt.open24?"open24":"all";
+      if(k==="fav")smartQuickFilter=flt.fav?"favorites":"all";
+      render();
+      window.dispatchEvent(new CustomEvent("dalilna:smart-filter-change",{detail:{filter:smartQuickFilter}}));
+    }
     return;
   }
   const f=e.target.closest("[data-fav]");
@@ -4171,8 +4252,11 @@ $("#merchantAddBtn").addEventListener("click",()=>openAdd("grocery"));
 $("#merchantPromoBtn").addEventListener("click",()=>showDlg("#promoReleaseDlg"));
 
 function cardHTML(i){
-  const isFav=S.favs.includes(i.id);
-  const openSt=isOpenNow(i.hours);
+  const isFav=S.favs.some(id=>String(id)===String(i.id));
+  const statusInfo=window.DalilnaSmartUpgrades?.statusDescriptor(i,new Date(),curLang==="en");
+  const hoursText=i.work_hours||i.workHours||i.hours||i.openingHours||"";
+  const offerValue=i.daily_offer??i.dailyOffer;
+  const offerText=typeof offerValue==="string"?offerValue:offerValue&&typeof offerValue==="object"?(offerValue.text||offerValue.title||"عرض خاص متاح"):offerValue===true?"عرض خاص متاح":"";
   const km=(flt.near&&userPos)?calcKm(userPos.lat,userPos.lng,i.lat,i.lng):null;
   const imgSrc=safeImageData(i.img);
   const rObj=S.rates[i.id];
@@ -4185,8 +4269,8 @@ function cardHTML(i){
     </div>
     <div class="where">
       ${esc([i.village,i.area,i.gov].filter(Boolean).join(" · "))}
-      ${i.hours?" · "+esc(i.hours):""}
-      ${openSt===true?` · <span class="opn">${T("open")}</span>`:openSt===false?` · <span class="cls">${T("closed")}</span>`:""}
+      ${hoursText?" · "+esc(hoursText):""}
+      ${statusInfo?` · <span class="smart-hours-status ${statusInfo.className}">${esc(statusInfo.label)}</span>`:""}
       ${km!==null?` · <span class="dist-badge">${km<1?Math.round(km*1000)+" m":km.toFixed(1)+" km"}</span>`:""}
     </div>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
@@ -4196,12 +4280,14 @@ function cardHTML(i){
       ${i.price?`<span class="price">${esc(i.price)}</span>`:""}
     </div>
     ${i.desc?`<p class="desc">${esc(i.desc)}</p>`:""}
+    ${offerText?`<div class="daily-offer-ribbon">${esc(offerText)}</div>`:""}
     ${i.sourceName?`<small class="where">المصدر: ${esc(i.sourceName)}</small> <span class="verification-badge">دليل مفتوح</span>`:""}
     <div class="acts">
-      ${i.phone?`${yemenPhoneDetails(i.phone).isMobile?`<a class="wa" href="${waLink(i.phone)}" target="_blank" rel="noopener noreferrer">${T("wa")}</a>`:""}<a class="tel" href="tel:${digits(i.phone)}">${esc(i.phone)}</a>`:""}
+      ${i.phone?`${yemenPhoneDetails(i.phone).isMobile?`<a class="wa" href="${waLink(i.phone)}" target="_blank" rel="noopener noreferrer">${T("wa")}</a>`:""}<a class="tel" href="tel:${digits(i.phone)}">${esc(i.phone)}</a><button type="button" class="smart-copy-number" data-copy-number="${digits(i.phone)}">نسخ الرقم</button>`:""}
       ${i.sourceUrl?`<a class="tel public-source-link" href="${esc(i.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(i.sourceLabel||"عرض المصدر")}</a>`:""}
-      <button type="button" class="ibtn ${isFav?"on":""}" data-fav="${esc(i.id)}" title="${T("fltFav")}">${isFav?"♥":"♡"}</button>
+      <button type="button" class="favorite-toggle ${isFav?"on":""}" data-fav="${esc(i.id)}" aria-pressed="${isFav}" title="${T("fltFav")}">${isFav?"★ محفوظ":"☆ حفظ"}</button>
       <button type="button" class="ibtn" data-shr="${esc(i.id)}" title="${T("share")}">${T("share")}</button>
+      <button type="button" class="smart-report-button" data-report-listing="${esc(i.id)}" data-report-name="${esc(i.name)}" data-report-governorate="${esc(i.gov||"")}" data-report-district="${esc(i.dist||"")}">إبلاغ عن تعديل بيانات</button>
       ${canManage(i)?`<button type="button" class="del" data-edit="${esc(i.id)}">${T("edit")}</button>`:""}
       ${canDelete(i)?`<button type="button" class="del" style="color:var(--danger)" data-del="${esc(i.id)}">${T("del")}</button>`:""}
     </div>
@@ -4215,9 +4301,11 @@ function applyFilters(arr){
     else if(scope.startsWith("dist:"))r=r.filter(i=>i.dist===scope.slice(5));
     else r=r.filter(i=>i.area===scope||i.gov===scope||i.dist===scope);
   }
-  if(flt.open)r=r.filter(i=>isOpenNow(i.hours)===true);
+  if(flt.open||smartQuickFilter==="open")r=r.filter(i=>{const status=window.DalilnaSmartUpgrades?.resolveOpeningStatus(i)||"contact";return status==="open"||status==="open_24";});
+  if(flt.open24||smartQuickFilter==="open24")r=r.filter(i=>window.DalilnaSmartUpgrades?.isTwentyFourHours(i));
+  if(smartQuickFilter==="expat")r=r.filter(i=>window.DalilnaSmartUpgrades?.isExpatService(i));
   if(flt.ver)r=r.filter(i=>i.verifiedAt);
-  if(flt.fav)r=r.filter(i=>S.favs.includes(i.id));
+  if(flt.fav)r=r.filter(i=>S.favs.some(id=>String(id)===String(i.id)));
   if(flt.near&&userPos){
     r.sort((a,b)=>(calcKm(userPos.lat,userPos.lng,a.lat,a.lng)??999)-(calcKm(userPos.lat,userPos.lng,b.lat,b.lng)??999));
   }else{
@@ -4264,7 +4352,7 @@ function openDetail(i){
     ${i.price?`<div class="price">${esc(i.price)}</div>`:""}
     ${i.desc?`<p class="desc">${esc(i.desc)}</p>`:""}
     <div class="fbtn">
-      ${i.phone?`${yemenPhoneDetails(i.phone).isMobile?`<a class="wa" href="${waLink(i.phone)}" target="_blank" rel="noopener noreferrer">واتساب</a>`:""}<a class="lnk" href="tel:${digits(i.phone)}">اتصال: ${esc(i.phone)}</a>`:""}
+      ${i.phone?`${yemenPhoneDetails(i.phone).isMobile?`<a class="wa" href="${waLink(i.phone)}" target="_blank" rel="noopener noreferrer">واتساب</a>`:""}<a class="lnk" href="tel:${digits(i.phone)}">اتصال: ${esc(i.phone)}</a><button type="button" class="smart-copy-number" data-copy-number="${digits(i.phone)}">نسخ الرقم</button>`:""}
     </div>
     <div style="display:flex;align-items:center;gap:12px;background:var(--bg);padding:12px;border-radius:14px;border:1px solid var(--line)">
       ${generateQRSVG((location.protocol==="http:"||location.protocol==="https:")?new URL("?item="+encodeURIComponent(i.id),location.href).href:"DALILNA:ITEM:"+i.id)}
@@ -4848,28 +4936,49 @@ function liveDirectoryCardHTML(item){
   :"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent([record.name,record.address,district,gov,"Yemen"].filter(Boolean).join(" "));
  const shareText=[record.name,location,phone?((english?"Phone: ":"الهاتف: ")+phone):"",shareMap].filter(Boolean).join("\n");
  const share='<div class="live-directory-actions"><a href="https://wa.me/?text='+esc(encodeURIComponent(shareText))+'" target="_blank" rel="noopener noreferrer">'+(english?"Share on WhatsApp":"مشاركة واتساب")+'</a></div>';
+ const hours=record.work_hours||record.workHours||record.openingHours||record.opening_hours||record.hours||"";
+ const statusInfo=window.DalilnaSmartUpgrades?.statusDescriptor({...record,work_hours:hours},new Date(),english);
+ const statusHtml=statusInfo?'<div class="smart-card-meta"><span class="smart-hours-status '+statusInfo.className+'">'+esc(statusInfo.label)+'</span></div>':"";
+ const rawOffer=record.daily_offer??record.dailyOffer;
+ const offerText=typeof rawOffer==="string"?rawOffer:rawOffer&&typeof rawOffer==="object"?(rawOffer.text||rawOffer.title||"عرض خاص متاح"):rawOffer===true?"عرض خاص متاح":"";
+ const offerHtml=offerText?'<div class="daily-offer-ribbon">'+esc(offerText)+'</div>':"";
+ const itemId=String(record.id||record.osmId||record.sourceId||[record.name,gov,district].filter(Boolean).join("|"));
+ const isFav=Boolean(window.DALILNA_V3_BRIDGE?.hasFavorite?.(itemId));
+ const favorite=itemId?'<button type="button" class="favorite-toggle '+(isFav?"on":"")+'" data-fav="'+esc(itemId)+'" aria-pressed="'+isFav+'">'+(isFav?"★ محفوظ":"☆ حفظ")+'</button>':"";
+ const quickActions='<div class="live-directory-actions smart-card-actions"><button type="button" class="smart-report-button" data-report-listing="'+esc(itemId)+'" data-report-name="'+esc(record.name||"")+'" data-report-governorate="'+esc(gov)+'" data-report-district="'+esc(district)+'">'+(english?"Report a data change":"إبلاغ عن تعديل بيانات")+'</button>'+favorite+'</div>';
  return '<article class="live-directory-card"><div class="live-directory-card-head"><h3>'+esc(record.name||(english?"Unnamed place":"مكان بدون اسم"))+'</h3><div class="live-directory-badges"><span class="tag">'+esc(category)+'</span>'+statusBadge+'</div></div>'+
  (location?'<p>'+(english?"Governorate and district: ":"المحافظة والمديرية: ")+'<bdi dir="auto">'+esc(location)+'</bdi></p>':"")+
  (record.address?'<p>'+(english?"Address: ":"العنوان: ")+'<bdi dir="auto">'+esc(record.address)+'</bdi></p>':"")+
- (record.openingHours?'<p>'+(english?"Opening hours: ":"ساعات العمل: ")+esc(record.openingHours)+'</p>':"")+
- (phone?'<p>'+(english?"Phone: ":"الهاتف: ")+'<bdi dir="ltr" class="ltr-value">'+esc(phone)+'</bdi></p>':"")+contact+map+share+
+ (hours?'<p>'+(english?"Opening hours: ":"ساعات العمل: ")+esc(hours)+'</p>':"")+
+ (phone?'<p>'+(english?"Phone: ":"الهاتف: ")+'<bdi dir="ltr" class="ltr-value">'+esc(phone)+'</bdi> <button type="button" class="smart-copy-number" data-copy-number="'+esc(phone)+'">'+(english?"Copy number":"نسخ الرقم")+'</button></p>':"")+statusHtml+offerHtml+contact+map+share+quickActions+
  "</article>";
 }
 function geoapifyDirectoryCardHTML(item){
  const phone=String(item.phone||"").trim(),phoneHref=phone.replace(/[^+\d]/g,"");
  const phoneHtml=phone
-  ?'<p class="google-place-phone">الهاتف: <a href="tel:'+esc(phoneHref)+'"><bdi dir="ltr" class="ltr-value">'+esc(phone)+'</bdi></a> <small>غير مؤكد ميدانياً</small></p>'
+  ?'<p class="google-place-phone">الهاتف: <a href="tel:'+esc(phoneHref)+'"><bdi dir="ltr" class="ltr-value">'+esc(phone)+'</bdi></a> <button type="button" class="smart-copy-number" data-copy-number="'+esc(phone)+'">نسخ الرقم</button> <small>غير مؤكد ميدانياً</small></p>'
   :'<p class="google-place-phone muted">رقم الهاتف غير متوفر في بيانات هذا المكان.</p>';
  const website=item.website
   ?'<p><a href="'+esc(item.website)+'" target="_blank" rel="noopener noreferrer">الموقع الإلكتروني</a></p>'
   :"";
- const hours=item.openingHours?'<p>ساعات العمل: '+esc(item.openingHours)+'</p>':"";
+ const hoursValue=item.work_hours||item.workHours||item.openingHours||item.opening_hours||item.hours||"";
+ const hours=hoursValue?'<p>ساعات العمل: '+esc(hoursValue)+'</p>':"";
+ const statusInfo=window.DalilnaSmartUpgrades?.statusDescriptor({...item,work_hours:hoursValue},new Date(),curLang==="en");
+ const statusHtml=statusInfo?'<div class="smart-card-meta"><span class="smart-hours-status '+statusInfo.className+'">'+esc(statusInfo.label)+'</span></div>':"";
+ const rawOffer=item.daily_offer??item.dailyOffer;
+ const offerText=typeof rawOffer==="string"?rawOffer:rawOffer&&typeof rawOffer==="object"?(rawOffer.text||rawOffer.title||"عرض خاص متاح"):rawOffer===true?"عرض خاص متاح":"";
+ const offerHtml=offerText?'<div class="daily-offer-ribbon">'+esc(offerText)+'</div>':"";
+ const gov=item.governorate||item.gov||"",district=item.district||item.dist||"";
+ const itemId=String(item.id||item.placeId||item.sourceId||[item.name,gov,district].filter(Boolean).join("|"));
+ const isFav=Boolean(window.DALILNA_V3_BRIDGE?.hasFavorite?.(itemId));
+ const favorite='<button type="button" class="favorite-toggle '+(isFav?"on":"")+'" data-fav="'+esc(itemId)+'" aria-pressed="'+isFav+'">'+(isFav?"★ محفوظ":"☆ حفظ")+'</button>';
+ const report='<button type="button" class="smart-report-button" data-report-listing="'+esc(itemId)+'" data-report-name="'+esc(item.name||"")+'" data-report-governorate="'+esc(gov)+'" data-report-district="'+esc(district)+'">إبلاغ عن تعديل بيانات</button>';
  const maps=item.mapsUrl
   ?'<a class="google-place-open" href="'+esc(item.mapsUrl)+'" target="_blank" rel="noopener noreferrer">فتح الموقع على الخريطة</a>'
   :"";
  return '<article class="live-directory-card google-place-card"><div class="live-directory-card-head"><h3>'+esc(item.name)+'</h3><span class="tag">'+esc(item.category||"خدمة")+'</span></div>'+
-  (item.address?'<p>العنوان: <bdi dir="auto">'+esc(item.address)+'</bdi></p>':"")+phoneHtml+website+hours+
-  '<div class="live-directory-actions">'+maps+(item.sourceUrl?'<a href="'+esc(item.sourceUrl)+'" target="_blank" rel="noopener noreferrer">مصدر بيانات المكان</a>':"")+'</div>'+
+  (item.address?'<p>العنوان: <bdi dir="auto">'+esc(item.address)+'</bdi></p>':"")+phoneHtml+website+hours+statusHtml+offerHtml+
+  '<div class="live-directory-actions">'+maps+(item.sourceUrl?'<a href="'+esc(item.sourceUrl)+'" target="_blank" rel="noopener noreferrer">مصدر بيانات المكان</a>':"")+favorite+report+'</div>'+
   '<span class="verification-badge">دليل مفتوح</span></article>';
 }
 function liveApprovedListingCardHTML(item){
@@ -5123,10 +5232,11 @@ function renderLiveDirectoryResponse(data){
  const english=curLang==="en",status=$("#liveDirectoryStatus"),box=$("#liveDirectoryItems"),attribution=$("#liveDirectoryAttribution");
  if(!status||!box)return;
  let items=Array.isArray(data?.items)?data.items:[];
- if(flt.open)items=items.filter(item=>isOpenNow(item?.openingHours||item?.hours)===true);
- if(flt.open24)items=items.filter(item=>item.category==="pharmacy"&&isTwentyFourHours(item?.openingHours||item?.hours));
+ if(flt.open||smartQuickFilter==="open")items=items.filter(item=>{const state=window.DalilnaSmartUpgrades?.resolveOpeningStatus(item)||"contact";return state==="open"||state==="open_24";});
+ if(flt.open24||smartQuickFilter==="open24")items=items.filter(item=>window.DalilnaSmartUpgrades?.isTwentyFourHours(item));
+ if(smartQuickFilter==="expat")items=items.filter(item=>window.DalilnaSmartUpgrades?.isExpatService(item));
  if(flt.ver)items=items.filter(item=>!!item?.verifiedAt);
- if(flt.fav)items=items.filter(item=>S.favs.includes(String(item?.id||"")));
+ if(flt.fav)items=items.filter(item=>S.favs.some(id=>String(id)===String(item?.id||"")));
  if(flt.near&&userPos)items=items.slice().sort((a,b)=>(calcKm(userPos.lat,userPos.lng,a?.lat??a?.latitude,a?.lon??a?.longitude)??999)-(calcKm(userPos.lat,userPos.lng,b?.lat??b?.latitude,b?.lon??b?.longitude)??999));
  liveDirectoryLastData=data;
  const shared=liveDirectorySharedMatchesHTML();
@@ -5398,7 +5508,7 @@ async function runLiveDirectorySearch(force){
   status.textContent=curLang==="en"?"Searching local Yemen catalogue…":"جارٍ البحث في فهرس اليمن المحلي…";
   box.innerHTML='<div class="live-directory-empty">'+(curLang==="en"?"Searching local records and live map sources in parallel…":"يتم البحث في السجلات المحلية ومصادر الخرائط بالتوازي…")+'</div>';
  }
- if(!context.gov&&!query&&category==="all"&&!Object.values(flt).some(Boolean)){
+ if(!context.gov&&!query&&category==="all"&&!Object.values(flt).some(Boolean)&&smartQuickFilter==="all"){
   try{
    const manifest=await loadRegionalCatalogManifest(false);
    if(!isCurrent()){finishRequest();return;}
@@ -6580,7 +6690,7 @@ function render(){
   const liveWanted=view==="home"||view==="cat";
   const liveInfo=directoryMapSearchInfo(q);
   liveDirectoryLast={query:q,category:liveDirectoryCategoryOverride||(view==="cat"?curCat:(liveInfo?liveInfo.category:"all")),productType:liveInfo?liveInfo.productType:"",listingType:liveDirectoryListingTypeOverride};
-  const searchActive=!!q||Object.values(flt).some(Boolean);
+  const searchActive=!!q||Object.values(flt).some(Boolean)||smartQuickFilter!=="all";
   const liveTop=$("#liveDirectoryTop"),liveAnchor=view==="cat"?$("#catFltRow"):$("#fltRow"),searchLiveMount=$("#searchLiveMount");
   if(liveTop&&view==="home"&&searchActive&&searchLiveMount)searchLiveMount.appendChild(liveTop);
   else if(liveTop&&liveAnchor?.parentNode)liveAnchor.parentNode.insertBefore(liveTop,liveAnchor.nextSibling);
@@ -6843,7 +6953,10 @@ window.DALILNA_V3_BRIDGE={
   },
   profileRecords:()=>{const phone=S.profile?.phone?phoneKey(S.profile.phone):"";const records=phone?S.items.filter(item=>phoneKey(item.ownerPhone||item.phone)===phone):[];return {shops:records.filter(item=>!["jobs","souq","land"].includes(item.cat)),marketplaceAds:records.filter(item=>["jobs","souq","land"].includes(item.cat)),otherAds:(S.ads||[]).filter(item=>phone&&phoneKey(item.phone)===phone)};},
   snapshot:()=>({role:S.session?.role||"client",activeRole:S.profile?.activeRole||"customer",profile:{...S.profile},merchant:S.session?.merchant||S.merchantProfile||null,onboarded:S.onboarded===true,installDate:S.installDate,directoryFavorites:(Array.isArray(S.favs)?S.favs:[]).map(id=>[...SEED_ITEMS,...S.items].find(item=>String(item.id)===String(id))).filter(Boolean).map(item=>({id:String(item.id),name:item.name||item.title||"",category:CN[item.cat]||item.cat||"خدمة",cat:item.cat||"other",governorate:item.gov||"",district:item.dist||"",area:item.area||item.village||"",phone:item.phone||"",lat:item.lat??item.latitude??null,lon:item.lng??item.lon??item.longitude??null,mapsUrl:item.mapsUrl||item.mapUrl||"",website:item.website||"",sourceUrl:item.sourceUrl||"",description:item.desc||""}))}),
-  setDirectoryFavorite:(id,shouldSave)=>{const key=String(id),items=Array.isArray(S.favs)?S.favs:(S.favs=[]),index=items.indexOf(key);if(shouldSave&&index<0)items.push(key);else if(!shouldSave&&index>=0)items.splice(index,1);saveState();if(typeof renderProfilePanel==="function")renderProfilePanel();render();return items.includes(key);}
+  setDirectoryFavorite:(id,shouldSave)=>{const key=String(id),items=Array.isArray(S.favs)?S.favs:(S.favs=[]),index=items.indexOf(key);if(shouldSave&&index<0)items.push(key);else if(!shouldSave&&index>=0)items.splice(index,1);saveState();if(typeof renderProfilePanel==="function")renderProfilePanel();render();return items.includes(key);},
+  hasFavorite:(id)=>S.favs.some(value=>String(value)===String(id)),
+  getSmartQuickFilter:()=>smartQuickFilter,
+  setSmartQuickFilter
 };
 window.DalilnaMarketplaceBridge={
   exportLocalListings:()=>S.items.filter(item=>!item.isPublicSeed&&!item.sharedDatabaseId).map(item=>({

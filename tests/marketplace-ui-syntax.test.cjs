@@ -20,7 +20,13 @@ test("PWA offline-first enhancements stay isolated from the protected Android We
  const androidManifest=JSON.parse(fs.readFileSync("android/app/src/main/assets/manifest.json","utf8"));
  assert.ok(html.includes("./offline-data.js?v=3.1.0-offline2"));
  assert.ok(html.includes('id="offlineStatus"'));
- assert.ok(sw.includes('CACHE_PREFIX + "v3.1.0-offline-first3"'));
+ assert.ok(sw.includes('CACHE_PREFIX + "v3.2.0-offline-first3-smart-upgrades1"'));
+ assert.ok(html.includes("./smart-upgrades.js?v=3.2.0"));
+ assert.ok(html.includes("./smart-upgrades.css?v=3.2.0"));
+ assert.ok(sw.includes("./smart-upgrades.js?v=3.2.0"));
+ assert.ok(sw.includes("./smart-upgrades.css?v=3.2.0"));
+ assert.ok(!androidIndex.includes("smart-upgrades.js"),"The protected Android WebView shell must not be edited in this PWA-only task.");
+ assert.ok(!androidSw.includes("smart-upgrades.js"),"The protected Android Service Worker must remain unchanged.");
  assert.ok(!androidIndex.includes("offline-data.js"),"The protected Android WebView shell must not be edited in this PWA-only task.");
  assert.ok(!androidIndex.includes('id="offlineStatus"'));
  assert.ok(androidSw.includes("v3.1.0-ui-unified1"),"Android retains its published OTA cache baseline.");
@@ -68,11 +74,13 @@ test("job cards only render apply buttons from approved official provider hosts"
  assert.ok(jobs.includes('function isOfficialApplicationUrl'));
 });
 
-test("PWA version metadata and asset cache tags are 3.1.0",()=>{
+test("protected store metadata stays 3.1.0 while PWA smart-upgrade assets use 3.2.0",()=>{
  assert.ok(html.includes('content="3.1.0"'));
  assert.ok(html.includes('features-2.1.css?v=3.1.0'));
  assert.ok(html.includes('features-2.1.js?v=3.1.0'));
- assert.ok(sw.includes('CACHE_PREFIX + "v3.1.0-offline-first3"'));
+ assert.ok(html.includes("./smart-upgrades.css?v=3.2.0"));
+ assert.ok(html.includes("./smart-upgrades.js?v=3.2.0"));
+ assert.ok(sw.includes('CACHE_PREFIX + "v3.2.0-offline-first3-smart-upgrades1"'));
  assert.ok(sw.includes('"./market_items.json"'));
 });
 test("main directory search loads regional data progressively and persists small chunks",()=>{
@@ -181,8 +189,11 @@ test("merchant feed SQL maps latitude, longitude and source metadata to distinct
  assert.ok(feed.includes("ON CONFLICT(client_ref) DO UPDATE"));
  assert.ok(feed.includes("completeSnapshot&&skipped===0"));
 });
-test("Android 3.1.0 cache and version metadata remain synchronized",()=>{
- assert.ok(sw.includes('CACHE_PREFIX + "v3.1.0-offline-first3"'));
+test("Android 3.1.0 metadata and its protected WebView cache remain unchanged",()=>{
+ const androidSw=fs.readFileSync("android/app/src/main/assets/sw.js","utf8");
+ assert.ok(androidSw.includes("v3.1.0-ui-unified1"));
+ assert.ok(!androidSw.includes("smart-upgrades.js"));
+ assert.ok(sw.includes('CACHE_PREFIX + "v3.2.0-offline-first3-smart-upgrades1"'));
  assert.ok(html.includes('content="3.1.0"'));
  const gradle=fs.readFileSync("android/app/build.gradle.kts","utf8");
  const version=JSON.parse(fs.readFileSync("version.json","utf8"));
@@ -228,7 +239,7 @@ test("regional catalogue manifest loads quickly while full offline warming runs 
  assert.ok(sw.includes('DALILNA_WARM_OFFLINE_CATALOG'));
 });
 test("service worker refreshes regional data and the profile/Add hub assets from the network",()=>{
- assert.ok(sw.includes('CACHE_PREFIX + "v3.1.0-offline-first3"'));
+ assert.ok(sw.includes('CACHE_PREFIX + "v3.2.0-offline-first3-smart-upgrades1"'));
  assert.ok(sw.includes('url.pathname.includes("/regional-catalog/")'));
  assert.ok(sw.includes('url.pathname.endsWith("/app-update.js")'));
  assert.ok(sw.includes('fetch(request, { cache: "no-store" })'));
@@ -236,6 +247,8 @@ test("service worker refreshes regional data and the profile/Add hub assets from
  assert.ok(sw.includes('v3.0.0.js?v=3.1.0-profile-identity1'));
  assert.ok(sw.includes('v3.0.0.css?v=3.1.0-profile-polish1'));
  assert.ok(sw.includes('features-2.1.css?v=3.1.0'));
+ assert.ok(sw.includes('./smart-upgrades.js?v=3.2.0'));
+ assert.ok(sw.includes('./smart-upgrades.css?v=3.2.0'));
 });
 
 test("home results stay mounted in a stable slot and can move to the top search panel",()=>{for(const token of ['id="homeListSlot"','id="latestT"','id="list"','id="searchResultsTop"','id="searchResultList"','id="clearSearch"'])assert.ok(html.includes(token),token);});
