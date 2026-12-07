@@ -59,7 +59,7 @@ test("expat order message includes the recipient, real region and request detail
 
 test("PWA wires the expat portal, five quick filters, report modal and legal dialog", () => {
   for (const token of [
-    'id="expatPortalBanner"',
+    'id="quickJumpExpatOrder"',
     'id="expatOrderDlg"',
     'id="smartQuickFilters"',
     'data-smart-filter="all"',
@@ -73,6 +73,7 @@ test("PWA wires the expat portal, five quick filters, report modal and legal dia
     'data-report-listing='
   ]) assert.ok(html.includes(token), token);
   assert.ok(html.includes("window.DALILNA_YEMEN_DISTRICTS"));
+  assert.equal((html.match(/id="expatPortalBanner"/g) || []).length, 0);
   assert.ok(html.includes("data-report-listing"));
   assert.ok(html.includes("daily_offer"));
   assert.ok(html.includes("work_hours"));
@@ -83,7 +84,7 @@ test("smart upgrade assets stay in the offline-first app shell without replacing
   assert.ok(html.includes("./smart-upgrades.css"));
   assert.ok(serviceWorker.includes("./smart-upgrades.js"));
   assert.ok(serviceWorker.includes("./smart-upgrades.css"));
-  assert.match(serviceWorker, /CACHE_NAME = CACHE_PREFIX \+ "v3\.2\.1-offline-first5-auth-profile-robot-family1"/);
+  assert.match(serviceWorker, /CACHE_NAME = CACHE_PREFIX \+ "v3\.2\.2-offline-first5-auth-session-profile-assistant-bidi-family2"/);
   assert.match(styles, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
   assert.ok(styles.includes("expat"));
 });

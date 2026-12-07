@@ -120,8 +120,8 @@ test("Android WebView source assets remain present in this web-only release", ()
 });
 
 test("service worker cache revision is raised for the profile release", () => {
-  assert.ok(read("sw.js").includes("v3.2.1-offline-first5-auth-profile-robot-family1"));
-  assert.ok(read("sw.js").includes("./profile-manager.js?v=3.1.0-ui-unified2"));
+  assert.ok(read("sw.js").includes("v3.2.2-offline-first5-auth-session-profile-assistant-bidi-family2"));
+  assert.ok(read("sw.js").includes("./profile-manager.js?v=3.2.2-auth-state-listener"));
 });
 
 test("Android public WebView assets contain no known credentials or database URLs", () => {

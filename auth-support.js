@@ -229,6 +229,44 @@
     return target ? safeStorage(target, "dalilna-firebase-profile-v1") : null;
   }
 
+  function resolveAccountIdentity(firebaseProfile, authState, localSession) {
+    if (firebaseProfile && firebaseProfile.uid && authState !== "guest") {
+      return {
+        state: "connected",
+        displayName: String(firebaseProfile.displayName || firebaseProfile.email || "مستخدم دليلنا").trim(),
+        email: String(firebaseProfile.email || "").trim(),
+        isConnected: true
+      };
+    }
+    if (authState === "guest") {
+      return { state: "guest", displayName: "زائر", email: "", isConnected: false };
+    }
+    if (authState === "checking") {
+      return { state: "checking", displayName: "جارٍ التحقق من الحساب", email: "", isConnected: false };
+    }
+    if (authState === "local" && localSession?.mode === "local") {
+      return {
+        state: "local",
+        displayName: String(localSession.displayName || "مستخدم محلي").trim(),
+        email: String(localSession.identity || "").trim(),
+        isConnected: false
+      };
+    }
+    return { state: "guest", displayName: "زائر", email: "", isConnected: false };
+  }
+
+  function clearProviderSessionStorage(root) {
+    if (!root) return false;
+    try {
+      root.localStorage.removeItem("dalilna-firebase-profile-v1");
+      root.localStorage.removeItem(SESSION_KEY);
+    } catch (_) {}
+    root.DALILNA_AUTH_PROFILE = null;
+    root.DALILNA_AUTH_STATE = "guest";
+    root.DALILNA_AUTH_IDENTITY = resolveAccountIdentity(null, "guest", null);
+    return true;
+  }
+
   function initialize(root) {
     const doc = root.document;
     if (doc.documentElement.dataset.authSupportReady === "true") return;
@@ -266,6 +304,11 @@
       ? root.DALILNA_FIREBASE_CONFIG
       : null;
     let firebaseAuthStateResolved = !firebaseConfig || root.navigator.onLine === false;
+    let signingOut = false;
+    if (!root.DALILNA_AUTH_STATE) {
+      root.DALILNA_AUTH_STATE = firebaseConfig ? "checking" : "guest";
+      root.DALILNA_AUTH_IDENTITY = resolveAccountIdentity(null, root.DALILNA_AUTH_STATE, null);
+    }
 
     function loadFirebaseScript(url) {
       return new Promise((resolve, reject) => {
@@ -313,11 +356,22 @@
     }
 
     function applyProviderProfile(profile) {
+      const localSession = profile ? null : safeStorage(root, SESSION_KEY);
+      const authState = profile?.uid ? "connected" :
+        (localSession?.mode === "local" ? "local" : "guest");
+      const identity = resolveAccountIdentity(profile, authState, localSession);
+      root.DALILNA_AUTH_PROFILE = profile || null;
+      root.DALILNA_AUTH_STATE = identity.state;
+      root.DALILNA_AUTH_IDENTITY = identity;
+
       const avatar = $("#accountAvatar");
       const icon = $("#accountBtn svg");
       const accountButton = $("#accountBtn");
+      const accountLabel = $("#accountLbl");
+      const accountEmail = $("#accountEmailLbl");
+      const accountConnectedBadge = $("#accountConnectedBadge");
+      const photo = profile && /^https:\/\//i.test(String(profile.photoURL || "")) ? profile.photoURL : "";
       if (avatar) {
-        const photo = /^https:\/\//i.test(String(profile?.photoURL || "")) ? profile.photoURL : "";
         if (photo) {
           avatar.src = photo;
           avatar.hidden = false;
@@ -328,34 +382,70 @@
           if (icon) icon.hidden = false;
         }
       }
-      if (accountButton && profile) {
-        accountButton.title = profile.displayName || profile.email || "حساب Google";
-        accountButton.setAttribute("aria-label", accountButton.title);
+      const headerLabel = identity.isConnected || identity.state === "local" ? identity.displayName : "دخول";
+      if (accountLabel) accountLabel.textContent = headerLabel;
+      if (accountEmail) {
+        accountEmail.textContent = identity.isConnected ? identity.email : "";
+        accountEmail.hidden = !identity.isConnected || !identity.email;
+        accountEmail.dir = "ltr";
       }
+      if (accountConnectedBadge) {
+        accountConnectedBadge.hidden = !identity.isConnected;
+        accountConnectedBadge.textContent = identity.isConnected ? "حساب متصل" : "";
+      }
+      if (accountButton) {
+        accountButton.title = identity.isConnected
+          ? identity.displayName + " — " + identity.email
+          : identity.state === "local" ? identity.displayName : "تسجيل الدخول";
+        accountButton.setAttribute("aria-label", accountButton.title);
+        accountButton.dataset.authState = identity.state;
+      }
+
       const profileAvatar = $("#profileAvatar");
       const profileAvatarFallback = $("#profileAvatarFallback");
-      const hasPhoto = /^https:\/\//i.test(String(profile?.photoURL || ""));
       if (profileAvatar) {
-        if (hasPhoto) {
-          profileAvatar.src = profile.photoURL;
+        if (photo) {
+          profileAvatar.src = photo;
           profileAvatar.hidden = false;
         } else {
           profileAvatar.removeAttribute("src");
           profileAvatar.hidden = true;
         }
       }
-      if (profileAvatarFallback) profileAvatarFallback.hidden = hasPhoto;
+      if (profileAvatarFallback) profileAvatarFallback.hidden = Boolean(photo);
+
+      const profileName = $("#profileName");
+      const profileContact = $("#profileContact");
+      const profileEmail = $("#profileEmail");
+      const profileBadge = $("#profileBadge");
+      const logoutButton = $("#profileLogoutBtn");
       const localAuthButton = $("#openLocalAuth");
-      if (localAuthButton) localAuthButton.hidden = Boolean(profile?.uid);
-      if (profile) {
-        const profileName = $("#profileName");
-        const profileContact = $("#profileContact");
-        if (profileName) profileName.textContent = profile.displayName || "مستخدم دليلنا";
-        if (profileContact) profileContact.textContent = profile.email || profileContact.textContent;
-        const greeting = $("#authWelcomeGreeting");
-        if (greeting) greeting.textContent = "مرحباً بك " + (profile.displayName || "");
+      if (profileName) profileName.textContent = identity.displayName;
+      if (profileContact) profileContact.textContent = identity.isConnected
+        ? identity.email
+        : identity.state === "local" ? identity.email || "حساب محلي على هذا الجهاز" : "سجّل الدخول لمزامنة حسابك";
+      if (profileEmail) {
+        profileEmail.textContent = identity.email || (identity.state === "guest" ? "لم تسجّل الدخول بعد" : "حساب محلي");
+        profileEmail.hidden = !identity.email;
+        profileEmail.dir = identity.email ? "ltr" : "rtl";
       }
-      root.dispatchEvent?.(new root.CustomEvent("dalilna:auth-profile", { detail: profile || null }));
+      if (profileBadge) {
+        profileBadge.textContent = identity.isConnected ? "حساب متصل" : identity.state === "local" ? "حساب محلي" : "زائر";
+        profileBadge.dataset.state = identity.state;
+        profileBadge.classList.toggle("is-connected", identity.isConnected);
+      }
+      if (logoutButton) logoutButton.hidden = identity.state === "guest";
+      if (localAuthButton) {
+        localAuthButton.hidden = identity.state !== "guest";
+        localAuthButton.textContent = "تسجيل الدخول";
+      }
+      const greeting = $("#authWelcomeGreeting");
+      if (greeting && identity.isConnected) greeting.textContent = "مرحباً بك " + identity.displayName;
+      root.dispatchEvent?.(new root.CustomEvent("dalilna:auth-profile", { detail: {
+        profile: profile || null,
+        identity,
+        state: identity.state
+      }}));
     }
 
     function completeProviderSession(user, options) {
@@ -372,11 +462,6 @@
         signedInAt: new Date().toISOString()
       });
       applyProviderProfile(profile);
-      try {
-        if (profile.displayName && root.DALILNA_V3_BRIDGE?.saveProfile) {
-          root.DALILNA_V3_BRIDGE.saveProfile({ customerName: profile.displayName });
-        }
-      } catch (_) {}
       markWelcomeChoice("firebase");
       hideWelcome();
       if (!options?.silent) {
@@ -396,9 +481,31 @@
       firebasePersistenceReady.catch(() => toast("تعذر حفظ جلسة المصادقة على هذا الجهاز."));
       auth.onAuthStateChanged(user => {
         firebaseAuthStateResolved = true;
-        if (user) completeProviderSession(user, { silent: true });
+        if (signingOut) {
+          if (!user) {
+            clearProviderSessionStorage(root);
+            applyProviderProfile(null);
+            signingOut = false;
+          }
+          return;
+        }
+        if (user) {
+          completeProviderSession(user, { silent: true });
+        } else {
+          const localSession = safeStorage(root, SESSION_KEY);
+          if (localSession?.mode === "local") {
+            applyProviderProfile(null);
+          } else {
+            clearProviderSessionStorage(root);
+            applyProviderProfile(null);
+          }
+        }
       }, () => {
         firebaseAuthStateResolved = true;
+        if (safeStorage(root, SESSION_KEY)?.mode !== "local") {
+          clearProviderSessionStorage(root);
+        }
+        applyProviderProfile(null);
         toast("تعذر التحقق من جلسة الحساب السحابي.");
       });
       auth.getRedirectResult().then(result => {
@@ -424,6 +531,10 @@
           .catch(error => {
             firebaseAuthLoading = null;
             firebaseAuthStateResolved = true;
+            if (safeStorage(root, SESSION_KEY)?.mode !== "local") {
+              clearProviderSessionStorage(root);
+            }
+            applyProviderProfile(null);
             toast(error?.message === "firebase-sdk-timeout" || error?.message === "firebase-sdk-unavailable"
               ? "تعذر تحميل خدمة الحسابات. تحقق من الاتصال ثم حاول مرة أخرى."
               : "تعذر تهيئة خدمة الحسابات السحابية. تحقق من إعداد Firebase.");
@@ -451,19 +562,28 @@
     }
 
     function signOutProvider() {
+      signingOut = true;
+      clearProviderSessionStorage(root);
+      applyProviderProfile(null);
+      markWelcomeChoice("guest");
       const finish = () => {
-        try { root.localStorage.removeItem("dalilna-firebase-profile-v1"); } catch (_) {}
-        const session = safeStorage(root, SESSION_KEY);
-        if (session?.mode === "firebase") {
-          try { root.localStorage.removeItem(SESSION_KEY); } catch (_) {}
-        }
+        clearProviderSessionStorage(root);
         applyProviderProfile(null);
+        signingOut = false;
+        toast("تم تسجيل الخروج. أنت الآن تتصفح كزائر.");
       };
-      if (!firebaseAuth) {
-        finish();
-        return Promise.resolve();
-      }
-      return firebaseAuth.signOut().then(finish);
+      return getFirebaseAuth().then(auth => auth ? auth.signOut() : null)
+        .then(finish)
+        .catch(error => {
+          signingOut = false;
+          if (firebaseAuth?.currentUser) {
+            completeProviderSession(firebaseAuth.currentUser, { silent: true });
+          } else {
+            clearProviderSessionStorage(root);
+            applyProviderProfile(null);
+          }
+          throw error;
+        });
     }
 
     const openDialog = dialog => {
@@ -620,6 +740,7 @@
       }
       restoreLocalAccountContext(credential.identity);
       persistLocalAccountContext();
+      applyProviderProfile(null);
       hideWelcome();
       toast("تم تسجيل الدخول إلى الحساب المحلي على هذا الجهاز.");
     }
@@ -1006,6 +1127,8 @@
     AUTH_KEY,
     SESSION_KEY,
     WELCOME_KEY,
+    resolveAccountIdentity,
+    clearProviderSessionStorage,
     PASSWORD_ITERATIONS,
     SUPPORT_CHANNELS,
     buildSupportWhatsAppUrl,

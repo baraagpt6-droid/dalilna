@@ -7,6 +7,7 @@ const vm = require('node:vm');
 const fs = require('node:fs');
 
 const html = fs.readFileSync('index.html', 'utf8');
+const authCss = fs.readFileSync('auth-support.css', 'utf8');
 const accountDialog = html.match(/<dialog id="accountDlg"(?:\s+class="[^"]*")?>([\s\S]*?)<\/dialog>/)?.[1];
 
 function captureHandler(selector, eventName) {
@@ -33,16 +34,18 @@ function makeElements() {
   return { $, elements };
 }
 
-test('admin login is a discreet footer action, not a prominent role card', () => {
+test('admin login remains discreet inside the advanced profile accordion', () => {
   assert.ok(accountDialog, 'account dialog exists');
-  const footerStart = accountDialog.indexOf('<div class="admin-entry-footer">');
-  const footerEnd = accountDialog.indexOf('</div>', footerStart);
-  const footer = footerStart >= 0 && footerEnd > footerStart ? accountDialog.slice(footerStart, footerEnd) : '';
-  assert.ok(footer.includes('class="admin-entry-link" id="roleAdminBtn"'));
-  assert.ok(footer.includes('aria-controls="adminLoginForm"'));
+  const advancedStart = accountDialog.indexOf('<details class="profile-advanced">');
+  const advancedEnd = accountDialog.indexOf("</details>", advancedStart);
+  const advanced = advancedStart >= 0 && advancedEnd > advancedStart
+    ? accountDialog.slice(advancedStart, advancedEnd)
+    : "";
+  assert.ok(advanced.includes('class="admin-entry-link" id="roleAdminBtn"'));
+  assert.ok(advanced.includes('aria-controls="adminLoginForm"'));
   assert.ok(!accountDialog.includes('class="role-opt" id="roleAdminBtn"'));
   assert.ok(!accountDialog.includes('data-v3-role="admin"'));
-  assert.ok(html.includes('.admin-entry-link{') && html.includes('font-size:11px'));
+  assert.ok(authCss.includes('.profile-advanced>summary'));
 });
 
 test('logo long-press login mechanism and stale click state are removed', () => {

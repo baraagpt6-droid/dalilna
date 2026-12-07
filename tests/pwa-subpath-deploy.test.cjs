@@ -20,7 +20,7 @@ function arrayBlock(source, name) {
 }
 
 test("service worker uses the requested isolated cache generation", () => {
-  assert.match(sw, /CACHE_NAME\s*=\s*CACHE_PREFIX\s*\+\s*["']v3\.2\.1-offline-first5-auth-profile-robot-family1["']/);
+  assert.match(sw, /CACHE_NAME\s*=\s*CACHE_PREFIX\s*\+\s*["']v3\.2\.2-offline-first5-auth-session-profile-assistant-bidi-family2["']/);
 });
 
 test("GitHub Pages workflow publishes every offline shell file that exists in the repository", () => {

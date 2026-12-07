@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "dalilna-pwa-";
-const CACHE_NAME = CACHE_PREFIX + "v3.2.1-offline-first5-auth-profile-robot-family1";
+const CACHE_NAME = CACHE_PREFIX + "v3.2.2-offline-first5-auth-session-profile-assistant-bidi-family2";
 const MAX_FETCH_ATTEMPTS = 3;
 const APP_SHELL = [
   "./",
@@ -14,14 +14,14 @@ const APP_SHELL = [
   "./regions-yemen.js",
   "./regions-profiles.js",
   "./regional-catalog-runtime.js",
-  "./smart-upgrades.css?v=3.2.1-family-shortcut",
-  "./smart-upgrades.js?v=3.2.0",
-  "./auth-support.css?v=3.2.1-profile-ux",
-  "./auth-support.js?v=3.2.1-auth-restore",
+  "./smart-upgrades.css?v=3.2.2-quick-jump",
+  "./smart-upgrades.js?v=3.2.2-family-order-shortcut",
+  "./auth-support.css?v=3.2.2-profile-sections",
+  "./auth-support.js?v=3.2.2-auth-state",
   "./firebase-config.js?v=3.2.0-auth2",
   "./promo-qr.html",
   "./promo-qr.js?v=3.2.0",
-  "./profile-manager.js?v=3.1.0-ui-unified2",
+  "./profile-manager.js?v=3.2.2-auth-state-listener",
   "./features-2.1.js?v=3.1.0",
   "./features-2.1.css?v=3.1.0",
   "./v3.0.0.js?v=3.1.0-profile-identity1",
@@ -61,10 +61,10 @@ const REQUIRED_SHELL = [
   "./regions-yemen.js",
   "./regions-profiles.js",
   "./regional-catalog-runtime.js",
-  "./smart-upgrades.css?v=3.2.1-family-shortcut",
-  "./smart-upgrades.js?v=3.2.0",
-  "./auth-support.css?v=3.2.1-profile-ux",
-  "./auth-support.js?v=3.2.1-auth-restore",
+  "./smart-upgrades.css?v=3.2.2-quick-jump",
+  "./smart-upgrades.js?v=3.2.2-family-order-shortcut",
+  "./auth-support.css?v=3.2.2-profile-sections",
+  "./auth-support.js?v=3.2.2-auth-state",
   "./firebase-config.js?v=3.2.0-auth2",
   "./promo-qr.html",
   "./promo-qr.js?v=3.2.0",

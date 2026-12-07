@@ -286,7 +286,7 @@ test("mobile assistant has one floating launcher and profile exposes the support
   assert.match(html.slice(profileSupport, profileButton + 300), /data-open-support/);
   assert.match(html, /\.assistant-fab\s*\{[^}]*position:\s*fixed/s);
   assert.match(html, /\.assistant-fab\s*\{[^}]*border-radius:\s*50%/s);
-  assert.match(html, /body\.is-scrolling\s+\.assistant-fab\s*\{[^}]*opacity:\s*\.64/);
+  assert.match(html, /body\.is-scrolling\s+\.assistant-fab\s*\{[^}]*opacity:\s*0[^}]*visibility:\s*hidden/);
   assert.match(html, /assistantLauncher\.hidden\s*=\s*v===["']fb["']/);
   assert.doesNotMatch(html, /id="floatingSupportCenter"/);
 });

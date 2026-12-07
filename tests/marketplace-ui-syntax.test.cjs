@@ -20,11 +20,11 @@ test("PWA offline-first enhancements stay isolated from the protected Android We
  const androidManifest=JSON.parse(fs.readFileSync("android/app/src/main/assets/manifest.json","utf8"));
  assert.ok(html.includes("./offline-data.js?v=3.1.0-offline2"));
  assert.ok(html.includes('id="offlineStatus"'));
- assert.ok(sw.includes('CACHE_PREFIX + "v3.2.1-offline-first5-auth-profile-robot-family1"'));
- assert.ok(html.includes("./smart-upgrades.js?v=3.2.0"));
- assert.ok(html.includes("./smart-upgrades.css?v=3.2.1-family-shortcut"));
- assert.ok(sw.includes("./smart-upgrades.js?v=3.2.0"));
- assert.ok(sw.includes("./smart-upgrades.css?v=3.2.1-family-shortcut"));
+ assert.ok(sw.includes('CACHE_PREFIX + "v3.2.2-offline-first5-auth-session-profile-assistant-bidi-family2"'));
+ assert.ok(html.includes("./smart-upgrades.js?v=3.2.2-family-order-shortcut"));
+ assert.ok(html.includes("./smart-upgrades.css?v=3.2.2-quick-jump"));
+ assert.ok(sw.includes("./smart-upgrades.js?v=3.2.2-family-order-shortcut"));
+ assert.ok(sw.includes("./smart-upgrades.css?v=3.2.2-quick-jump"));
  assert.ok(!androidIndex.includes("smart-upgrades.js"),"The protected Android WebView shell must not be edited in this PWA-only task.");
  assert.ok(!androidSw.includes("smart-upgrades.js"),"The protected Android Service Worker must remain unchanged.");
  assert.ok(!androidIndex.includes("offline-data.js"),"The protected Android WebView shell must not be edited in this PWA-only task.");
@@ -78,9 +78,9 @@ test("protected store metadata stays 3.1.0 while PWA smart-upgrade assets use 3.
  assert.ok(html.includes('content="3.1.0"'));
  assert.ok(html.includes('features-2.1.css?v=3.1.0'));
  assert.ok(html.includes('features-2.1.js?v=3.1.0'));
- assert.ok(html.includes("./smart-upgrades.css?v=3.2.1-family-shortcut"));
- assert.ok(html.includes("./smart-upgrades.js?v=3.2.0"));
- assert.ok(sw.includes('CACHE_PREFIX + "v3.2.1-offline-first5-auth-profile-robot-family1"'));
+ assert.ok(html.includes("./smart-upgrades.css?v=3.2.2-quick-jump"));
+ assert.ok(html.includes("./smart-upgrades.js?v=3.2.2-family-order-shortcut"));
+ assert.ok(sw.includes('CACHE_PREFIX + "v3.2.2-offline-first5-auth-session-profile-assistant-bidi-family2"'));
  assert.ok(sw.includes('"./market_items.json"'));
 });
 test("main directory search loads regional data progressively and persists small chunks",()=>{
@@ -193,7 +193,7 @@ test("Android 3.1.0 metadata and its protected WebView cache remain unchanged",(
  const androidSw=fs.readFileSync("android/app/src/main/assets/sw.js","utf8");
  assert.ok(androidSw.includes("v3.1.0-ui-unified1"));
  assert.ok(!androidSw.includes("smart-upgrades.js"));
- assert.ok(sw.includes('CACHE_PREFIX + "v3.2.1-offline-first5-auth-profile-robot-family1"'));
+ assert.ok(sw.includes('CACHE_PREFIX + "v3.2.2-offline-first5-auth-session-profile-assistant-bidi-family2"'));
  assert.ok(html.includes('content="3.1.0"'));
  const gradle=fs.readFileSync("android/app/build.gradle.kts","utf8");
  const version=JSON.parse(fs.readFileSync("version.json","utf8"));
@@ -223,9 +223,10 @@ test("empty merchant snapshots never archive existing feed listings",()=>{
 test("quick-jump fallback prevents intrinsic SVGs from rendering as giant black shapes",()=>{
  const start=html.indexOf('<nav class="quick-jump-bar"'),end=html.indexOf('</nav>',start);
  const bar=html.slice(start,end);
- assert.equal((bar.match(/<svg width="18" height="18"/g)||[]).length,3);
- assert.ok(html.includes(".quick-jump-bar{display:grid!important"));
+ assert.equal((bar.match(/<svg width="18" height="18"/g)||[]).length,4);
+ assert.ok(html.includes("grid-template-columns:repeat(2,minmax(0,1fr))"));
  assert.ok(html.includes(".quick-jump-icon svg{display:block!important;width:18px!important;height:18px!important"));
+ assert.ok(bar.includes('id="quickJumpExpatOrder"'));
  assert.ok(html.includes('.quick-jump-btn{display:flex;min-width:0;min-height:48px;align-items:center;justify-content:center;gap:6px;padding:6px 5px;border:1px solid var(--line);border-radius:13px;background:var(--card);color:var(--ink);font:600 11.5px \'Readex Pro\',Tahoma,sans-serif;text-decoration:none;white-space:normal;text-align:center;overflow:hidden}'));
 });
 test("regional catalogue manifest loads quickly while full offline warming runs after Service Worker activation",()=>{
@@ -239,7 +240,7 @@ test("regional catalogue manifest loads quickly while full offline warming runs 
  assert.ok(sw.includes('DALILNA_WARM_OFFLINE_CATALOG'));
 });
 test("service worker refreshes regional data and the profile/Add hub assets from the network",()=>{
- assert.ok(sw.includes('CACHE_PREFIX + "v3.2.1-offline-first5-auth-profile-robot-family1"'));
+ assert.ok(sw.includes('CACHE_PREFIX + "v3.2.2-offline-first5-auth-session-profile-assistant-bidi-family2"'));
  assert.ok(sw.includes('url.pathname.includes("/regional-catalog/")'));
  assert.ok(sw.includes('url.pathname.endsWith("/app-update.js")'));
  assert.ok(sw.includes('fetch(request, { cache: "no-store" })'));
@@ -247,8 +248,8 @@ test("service worker refreshes regional data and the profile/Add hub assets from
  assert.ok(sw.includes('v3.0.0.js?v=3.1.0-profile-identity1'));
  assert.ok(sw.includes('v3.0.0.css?v=3.1.0-profile-polish1'));
  assert.ok(sw.includes('features-2.1.css?v=3.1.0'));
- assert.ok(sw.includes('./smart-upgrades.js?v=3.2.0'));
- assert.ok(sw.includes('./smart-upgrades.css?v=3.2.1-family-shortcut'));
+ assert.ok(sw.includes('./smart-upgrades.js?v=3.2.2-family-order-shortcut'));
+ assert.ok(sw.includes('./smart-upgrades.css?v=3.2.2-quick-jump'));
 });
 
 test("home results stay mounted in a stable slot and can move to the top search panel",()=>{for(const token of ['id="homeListSlot"','id="latestT"','id="list"','id="searchResultsTop"','id="searchResultList"','id="clearSearch"'])assert.ok(html.includes(token),token);});

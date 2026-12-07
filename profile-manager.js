@@ -312,6 +312,7 @@
     },0),true);
     document.addEventListener("dalilna:favorite-change",render);
     document.addEventListener("dalilna:languagechange",render);
+    window.addEventListener("dalilna:auth-profile",render);
     const dialog = $("accountDlg");
     if (dialog) dialog.addEventListener("close",() => {if (!form.hidden) form.hidden = true;show("profileEditToggle",true);});
     render();

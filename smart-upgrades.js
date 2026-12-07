@@ -276,16 +276,8 @@
     });
     syncFilter();
 
-    $("#expatBannerToggle")?.addEventListener("click", () => {
-      const content = $("#expatBannerContent");
-      const button = $("#expatBannerToggle");
-      if (!content || !button) return;
-      const expanded = button.getAttribute("aria-expanded") === "true";
-      button.setAttribute("aria-expanded", String(!expanded));
-      content.hidden = expanded;
-    });
     const orderModal = $("#expatOrderDlg");
-    $("#openExpatOrder")?.addEventListener("click", () => openDialog(orderModal));
+    $("#quickJumpExpatOrder")?.addEventListener("click", () => openDialog(orderModal));
 
     const regions = root.DALILNA_YEMEN_DISTRICTS && typeof root.DALILNA_YEMEN_DISTRICTS === "object"
       ? root.DALILNA_YEMEN_DISTRICTS : {};
