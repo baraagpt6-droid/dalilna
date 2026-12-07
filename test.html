@@ -563,7 +563,27 @@
 
       const INVITE_URL = "https://play.google.com/apps/testing/ye.dalilna.app";
       const STORE_URL = "https://play.google.com/store/apps/details?id=ye.dalilna.app";
-      const GUIDE_URL = "https://ye.dalilna.app/test";
+      const PAGE_BASE = location.hostname === "baraagpt6-droid.github.io" ? "/dalilna/" : "/";
+      const GUIDE_URL = `${location.origin}${PAGE_BASE}test`;
+      const appIconUrl = `${PAGE_BASE}icons/icon.svg`;
+      const applyAppIconPaths = (root) => {
+        root.querySelectorAll('img[src="/icons/icon.svg"]').forEach((image) => {
+          image.src = appIconUrl;
+        });
+      };
+      applyAppIconPaths(document);
+      const siteIcon = document.querySelector('link[rel="icon"]');
+      if (siteIcon) siteIcon.href = appIconUrl;
+      const socialImage = document.querySelector('meta[property="og:image"]');
+      if (socialImage) socialImage.content = `${location.origin}${appIconUrl}`;
+      const canonicalLink = document.querySelector('link[rel="canonical"]');
+      if (canonicalLink) canonicalLink.href = GUIDE_URL;
+      const socialUrl = document.querySelector('meta[property="og:url"]');
+      if (socialUrl) socialUrl.content = GUIDE_URL;
+      if ("MutationObserver" in window) {
+        const logoObserver = new MutationObserver(() => applyAppIconPaths(document));
+        logoObserver.observe(document.body, { childList: true, subtree: true });
+      }
       const stepTabs = Array.from(document.querySelectorAll(".step-tab"));
       const stepPanels = Array.from(document.querySelectorAll(".step-panel"));
       const phoneContent = document.getElementById("phone-content");
