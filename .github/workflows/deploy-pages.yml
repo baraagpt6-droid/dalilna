@@ -38,7 +38,7 @@ jobs:
       - name: Prepare website files
         run: |
           mkdir -p _site/icons _site/regional-catalog _site/market-price-images _site/fonts _site/store _site/test
-          cp index.html offline-data.js category-mapping.json app-native-bridge.js app-update.js market-price-guide.js market-price-guide.css market_prices_yemen.json regional-catalog-runtime.js marketplace-client.js profile-manager.js market_items.json features-2.1.js features-2.1.css v3.0.0.js v3.0.0.css jobs-feed.json manifest.json version.json sw.js regions-yemen.js regions-profiles.js privacy.html data-deletion.html terms.html app-ads.txt _site/
+          cp index.html offline-data.js category-mapping.json app-native-bridge.js app-update.js market-price-guide.js market-price-guide.css market_prices_yemen.json regional-catalog-runtime.js smart-upgrades.js smart-upgrades.css auth-support.js auth-support.css promo-qr.html promo-qr.js marketplace-client.js profile-manager.js market_items.json features-2.1.js features-2.1.css v3.0.0.js v3.0.0.css jobs-feed.json manifest.json version.json sw.js regions-yemen.js regions-profiles.js privacy.html data-deletion.html terms.html app-ads.txt _site/
           cp test.html _site/test.html
           cp test.html _site/test/index.html
           cp store/index.html _site/store/index.html
@@ -56,6 +56,12 @@ jobs:
           test -s _site/app-ads.txt
           test -s _site/marketplace-client.js
           test -s _site/profile-manager.js
+          test -s _site/smart-upgrades.js
+          test -s _site/smart-upgrades.css
+          test -s _site/auth-support.js
+          test -s _site/auth-support.css
+          test -s _site/promo-qr.html
+          test -s _site/promo-qr.js
           test -s _site/features-2.1.js
           test -s _site/v3.0.0.js
           test -s _site/v3.0.0.css
