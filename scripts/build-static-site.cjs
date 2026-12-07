@@ -8,6 +8,7 @@ const output = path.join(root, "dist");
 
 const publicFiles = [
   "index.html",
+  "firebase-config.js",
   "offline-data.js",
   "category-mapping.json",
   "app-native-bridge.js",
@@ -75,6 +76,23 @@ function build() {
   fs.mkdirSync(output, { recursive: true });
   for (const file of publicFiles) copyFile(file);
   for (const directory of publicDirectories) copyPublicDirectory(directory);
+
+  const firebaseConfig = {
+    apiKey: process.env.DALILNA_FIREBASE_API_KEY || "",
+    authDomain: process.env.DALILNA_FIREBASE_AUTH_DOMAIN || "",
+    projectId: process.env.DALILNA_FIREBASE_PROJECT_ID || "",
+    appId: process.env.DALILNA_FIREBASE_APP_ID || "",
+    messagingSenderId: process.env.DALILNA_FIREBASE_MESSAGING_SENDER_ID || "",
+    storageBucket: process.env.DALILNA_FIREBASE_STORAGE_BUCKET || ""
+  };
+  const firebaseAuthConfigured = ["apiKey", "authDomain", "projectId", "appId"]
+    .every(key => firebaseConfig[key].trim().length > 0);
+  const runtimeFirebaseConfig = firebaseAuthConfigured ? firebaseConfig : null;
+  fs.writeFileSync(
+    path.join(output, "firebase-config.js"),
+    "window.DALILNA_FIREBASE_CONFIG = " + JSON.stringify(runtimeFirebaseConfig) + ";\n"
+  );
+
   fs.writeFileSync(path.join(output, ".nojekyll"), "");
 
   const required = [

@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "dalilna-pwa-";
-const CACHE_NAME = CACHE_PREFIX + "v3.2.0-offline-first4-auth-support-qr1";
+const CACHE_NAME = CACHE_PREFIX + "v3.2.0-offline-first5-auth-support-qr2";
 const MAX_FETCH_ATTEMPTS = 3;
 const APP_SHELL = [
   "./",
@@ -16,8 +16,9 @@ const APP_SHELL = [
   "./regional-catalog-runtime.js",
   "./smart-upgrades.css?v=3.2.0",
   "./smart-upgrades.js?v=3.2.0",
-  "./auth-support.css?v=3.2.0-auth1",
-  "./auth-support.js?v=3.2.0-auth1",
+  "./auth-support.css?v=3.2.0-auth2",
+  "./auth-support.js?v=3.2.0-auth2",
+  "./firebase-config.js?v=3.2.0-auth2",
   "./promo-qr.html",
   "./promo-qr.js?v=3.2.0",
   "./profile-manager.js?v=3.1.0-ui-unified2",
@@ -62,8 +63,9 @@ const REQUIRED_SHELL = [
   "./regional-catalog-runtime.js",
   "./smart-upgrades.css?v=3.2.0",
   "./smart-upgrades.js?v=3.2.0",
-  "./auth-support.css?v=3.2.0-auth1",
-  "./auth-support.js?v=3.2.0-auth1",
+  "./auth-support.css?v=3.2.0-auth2",
+  "./auth-support.js?v=3.2.0-auth2",
+  "./firebase-config.js?v=3.2.0-auth2",
   "./promo-qr.html",
   "./promo-qr.js?v=3.2.0",
   "./regional-catalog/manifest.json?v=3.1.0",

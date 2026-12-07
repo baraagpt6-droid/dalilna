@@ -179,6 +179,50 @@
     return difference === 0 ? credential : null;
   }
 
+  async function resetLocalAccountPassword(root, identity, newPassword) {
+    const normalizedIdentity = String(identity || "").trim().toLowerCase();
+    const credential = safeStorage(root, AUTH_KEY);
+    if (!credential || credential.identity !== normalizedIdentity) throw new Error("account-not-found");
+    if (String(newPassword || "").length < 8) throw new Error("password-too-short");
+    if (!root.crypto?.getRandomValues || !root.crypto?.subtle) throw new Error("secure-crypto-unavailable");
+    const salt = root.crypto.getRandomValues(new Uint8Array(16));
+    const hash = await derivePasswordHash(root, newPassword, salt, PASSWORD_ITERATIONS);
+    const updated = {
+      ...credential,
+      salt: bytesToHex(salt),
+      hash: bytesToHex(hash),
+      iterations: PASSWORD_ITERATIONS,
+      passwordUpdatedAt: new Date().toISOString()
+    };
+    if (!writeStorage(root, AUTH_KEY, updated)) throw new Error("storage-unavailable");
+    return updated;
+  }
+
+  function isFirebaseConfigReady(config) {
+    return Boolean(config && typeof config === "object" &&
+      ["apiKey", "authDomain", "projectId", "appId"].every(key =>
+        typeof config[key] === "string" && config[key].trim().length > 0
+      ));
+  }
+
+  function buildProviderProfile(user) {
+    if (!user || typeof user.uid !== "string" || !user.uid.trim()) return null;
+    const providers = Array.isArray(user.providerData) ? user.providerData : [];
+    const provider = providers.find(item => item && item.providerId)?.providerId || "google.com";
+    return {
+      uid: user.uid,
+      email: String(user.email || "").trim(),
+      displayName: String(user.displayName || user.email || "مستخدم دليلنا").trim(),
+      photoURL: String(user.photoURL || "").trim(),
+      provider
+    };
+  }
+
+  function getCachedProviderProfile(root) {
+    const target = root || (typeof window !== "undefined" ? window : null);
+    return target ? safeStorage(target, "dalilna-firebase-profile-v1") : null;
+  }
+
   function initialize(root) {
     const doc = root.document;
     if (doc.documentElement.dataset.authSupportReady === "true") return;
@@ -208,6 +252,200 @@
       root.clearTimeout(node._authTimer);
       node._authTimer = root.setTimeout(() => node.classList.remove("is-visible"), 3000);
     };
+
+    let firebaseAuth = null;
+    let firebaseAuthLoading = null;
+    let firebasePersistenceReady = Promise.resolve();
+    const firebaseConfig = isFirebaseConfigReady(root.DALILNA_FIREBASE_CONFIG)
+      ? root.DALILNA_FIREBASE_CONFIG
+      : null;
+
+    function loadFirebaseScript(url) {
+      return new Promise((resolve, reject) => {
+        const script = doc.createElement("script");
+        let settled = false;
+        const timeout = root.setTimeout(() => {
+          if (settled) return;
+          settled = true;
+          script.remove();
+          reject(new Error("firebase-sdk-timeout"));
+        }, 12000);
+        const finish = error => {
+          if (settled) return;
+          settled = true;
+          root.clearTimeout(timeout);
+          if (error) {
+            script.remove();
+            reject(error);
+          } else {
+            resolve();
+          }
+        };
+        script.src = url;
+        script.async = true;
+        script.crossOrigin = "anonymous";
+        script.onload = () => finish();
+        script.onerror = () => finish(new Error("firebase-sdk-unavailable"));
+        doc.head.appendChild(script);
+      });
+    }
+
+    async function loadFirebaseSdk() {
+      if (!root.firebase?.initializeApp || !root.firebase?.auth) {
+        if (!root.firebase?.initializeApp) {
+          await loadFirebaseScript("https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js");
+        }
+        if (!root.firebase?.auth) {
+          await loadFirebaseScript("https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js");
+        }
+      }
+      if (!root.firebase?.initializeApp || !root.firebase?.auth) {
+        throw new Error("firebase-sdk-unavailable");
+      }
+      return root.firebase;
+    }
+
+    function applyProviderProfile(profile) {
+      const avatar = $("#accountAvatar");
+      const icon = $("#accountBtn svg");
+      const accountButton = $("#accountBtn");
+      if (avatar) {
+        const photo = /^https:\/\//i.test(String(profile?.photoURL || "")) ? profile.photoURL : "";
+        if (photo) {
+          avatar.src = photo;
+          avatar.hidden = false;
+          if (icon) icon.hidden = true;
+        } else {
+          avatar.removeAttribute("src");
+          avatar.hidden = true;
+          if (icon) icon.hidden = false;
+        }
+      }
+      if (accountButton && profile) {
+        accountButton.title = profile.displayName || profile.email || "حساب Google";
+        accountButton.setAttribute("aria-label", accountButton.title);
+      }
+      const profileAvatar = $("#profileAvatar");
+      if (profileAvatar) {
+        if (/^https:\/\//i.test(String(profile?.photoURL || ""))) {
+          profileAvatar.src = profile.photoURL;
+          profileAvatar.hidden = false;
+        } else {
+          profileAvatar.removeAttribute("src");
+          profileAvatar.hidden = true;
+        }
+      }
+      if (profile) {
+        const profileName = $("#profileName");
+        const profileContact = $("#profileContact");
+        if (profileName) profileName.textContent = profile.displayName || "مستخدم دليلنا";
+        if (profileContact) profileContact.textContent = profile.email || profileContact.textContent;
+        const greeting = $("#authWelcomeGreeting");
+        if (greeting) greeting.textContent = "مرحباً بك " + (profile.displayName || "");
+      }
+      root.dispatchEvent?.(new root.CustomEvent("dalilna:auth-profile", { detail: profile || null }));
+    }
+
+    function completeProviderSession(user, options) {
+      const profile = buildProviderProfile(user);
+      if (!profile) return false;
+      writeStorage(root, "dalilna-firebase-profile-v1", profile);
+      writeStorage(root, SESSION_KEY, {
+        mode: "firebase",
+        uid: profile.uid,
+        email: profile.email,
+        displayName: profile.displayName,
+        photoURL: profile.photoURL,
+        provider: profile.provider,
+        signedInAt: new Date().toISOString()
+      });
+      applyProviderProfile(profile);
+      if (profile.displayName && root.DALILNA_V3_BRIDGE?.saveProfile) {
+        root.DALILNA_V3_BRIDGE.saveProfile({ customerName: profile.displayName });
+      }
+      markWelcomeChoice("firebase");
+      if (!options?.silent) {
+        hideWelcome();
+        toast("تم تسجيل الدخول باستخدام Google.");
+      }
+      return true;
+    }
+
+    function createFirebaseAuth() {
+      const app = root.firebase.apps?.find(item => item.name === "[DEFAULT]") ||
+        root.firebase.initializeApp(firebaseConfig);
+      if (app.options?.projectId && app.options.projectId !== firebaseConfig.projectId) {
+        throw new Error("firebase-project-mismatch");
+      }
+      const auth = app.auth();
+      firebasePersistenceReady = auth.setPersistence(root.firebase.auth.Auth.Persistence.LOCAL);
+      firebasePersistenceReady.catch(() => toast("تعذر حفظ جلسة المصادقة على هذا الجهاز."));
+      auth.onAuthStateChanged(user => {
+        if (user) completeProviderSession(user, { silent: true });
+      }, () => toast("تعذر التحقق من جلسة الحساب السحابي."));
+      auth.getRedirectResult().then(result => {
+        if (result?.user) completeProviderSession(result.user);
+      }).catch(error => {
+        if (error?.code && error.code !== "auth/no-auth-event") {
+          toast(firebaseErrorMessage(error));
+        }
+      });
+      return auth;
+    }
+
+    function getFirebaseAuth() {
+      if (firebaseAuth) return Promise.resolve(firebaseAuth);
+      if (!firebaseConfig || root.navigator.onLine === false) return Promise.resolve(null);
+      if (!firebaseAuthLoading) {
+        firebaseAuthLoading = loadFirebaseSdk()
+          .then(createFirebaseAuth)
+          .then(auth => {
+            firebaseAuth = auth;
+            return auth;
+          })
+          .catch(error => {
+            firebaseAuthLoading = null;
+            toast(error?.message === "firebase-sdk-timeout" || error?.message === "firebase-sdk-unavailable"
+              ? "تعذر تحميل خدمة الحسابات. تحقق من الاتصال ثم حاول مرة أخرى."
+              : "تعذر تهيئة خدمة الحسابات السحابية. تحقق من إعداد Firebase.");
+            return null;
+          });
+      }
+      return firebaseAuthLoading;
+    }
+
+    function firebaseErrorMessage(error) {
+      const messages = {
+        "auth/email-already-in-use": "هذا البريد مرتبط بحساب موجود. سجّل الدخول بدلاً من إنشاء حساب جديد.",
+        "auth/invalid-email": "أدخل بريداً إلكترونياً صحيحاً.",
+        "auth/invalid-credential": "البريد أو كلمة المرور غير صحيحة.",
+        "auth/user-not-found": "لا يوجد حساب بهذا البريد.",
+        "auth/wrong-password": "كلمة المرور غير صحيحة.",
+        "auth/weak-password": "اختر كلمة مرور من 8 أحرف على الأقل.",
+        "auth/network-request-failed": "تعذر الاتصال بخدمة الحسابات. تحقق من الإنترنت.",
+        "auth/popup-closed-by-user": "أُغلقت نافذة Google قبل اكتمال تسجيل الدخول.",
+        "auth/popup-blocked": "حظر المتصفح نافذة Google. أعد المحاولة.",
+        "auth/unauthorized-domain": "هذا النطاق غير مضاف إلى النطاقات المسموح بها في Firebase.",
+        "auth/operation-not-allowed": "فعّل مزود تسجيل الدخول المطلوب في Firebase Authentication."
+      };
+      return messages[error?.code] || "تعذر إكمال المصادقة. حاول مرة أخرى.";
+    }
+
+    function signOutProvider() {
+      const finish = () => {
+        try { root.localStorage.removeItem("dalilna-firebase-profile-v1"); } catch (_) {}
+        const session = safeStorage(root, SESSION_KEY);
+        if (session?.mode === "firebase") {
+          try { root.localStorage.removeItem(SESSION_KEY); } catch (_) {}
+        }
+        applyProviderProfile(null);
+      };
+      if (!firebaseAuth) {
+        finish();
+        return Promise.resolve();
+      }
+      return firebaseAuth.signOut().then(finish);
+    }
 
     const openDialog = dialog => {
       if (!dialog) return;
@@ -274,8 +512,10 @@
       if (submit) submit.textContent = register ? "إنشاء الحساب المحلي" : "تسجيل الدخول";
       if (heading) heading.textContent = register ? "إنشاء حساب على هذا الجهاز" : "تسجيل الدخول";
       if (hint) hint.textContent = register
-        ? "يُحفظ الحساب على هذا الجهاز فقط. لا توجد مزامنة سحابية في هذه النسخة."
-        : "ادخل إلى حسابك المحلي أو تابع التصفح كزائر.";
+        ? (firebaseAuth
+          ? "يمكنك إنشاء حساب بالبريد وكلمة المرور ومزامنته عبر خدمة الحسابات، أو استخدام حساب محلي على هذا الجهاز."
+          : "الحساب المحلي يُحفظ على هذا الجهاز فقط. يمكن تفعيل الحساب السحابي عند ربط Firebase.")
+        : "ادخل بالبريد وكلمة المرور أو بحسابك المحلي، أو تابع التصفح كزائر.";
       doc.querySelectorAll("[data-auth-tab]").forEach(button => {
         const selected = button.dataset.authTab === authMode;
         button.classList.toggle("is-active", selected);
@@ -365,12 +605,14 @@
       toast("تم تسجيل الدخول إلى الحساب المحلي على هذا الجهاز.");
     }
 
-    $("#welcomeGuestButton")?.addEventListener("click", () => {
+    const continueAsGuest = () => {
       writeStorage(root, SESSION_KEY, { mode: "guest", signedInAt: new Date().toISOString() });
       markWelcomeChoice("guest");
       hideWelcome();
       toast("يمكنك تصفح دليلنا كزائر دون اتصال.");
-    });
+    };
+    $("#welcomeGuestButton")?.addEventListener("click", continueAsGuest);
+    $("#welcomeGuestTopButton")?.addEventListener("click", continueAsGuest);
 
     $("#openLocalAuth")?.addEventListener("click", () => {
       closeDialog($("#accountDlg"));
@@ -405,13 +647,37 @@
       }
       if (submit) submit.disabled = true;
       try {
-        if (authMode === "register") {
+        const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identity);
+        const cloudAuth = isEmail && root.navigator.onLine !== false
+          ? await getFirebaseAuth()
+          : null;
+        if (cloudAuth) {
+          await firebasePersistenceReady;
+          if (authMode === "register") {
+            const result = await cloudAuth.createUserWithEmailAndPassword(identity, password);
+            if (displayName) await result.user.updateProfile({ displayName });
+            completeProviderSession(result.user);
+          } else {
+            try {
+              const result = await cloudAuth.signInWithEmailAndPassword(identity, password);
+              completeProviderSession(result.user);
+            } catch (firebaseError) {
+              const local = safeStorage(root, AUTH_KEY);
+              if (local?.identity !== identity) throw firebaseError;
+              const credential = await verifyLocalAccount(root, identity, password);
+              if (!credential) throw firebaseError;
+              await completeLocalSession(credential);
+            }
+          }
+        } else if (authMode === "register") {
           const credential = await registerLocalAccount(root, { displayName, identity, password });
           await completeLocalSession(credential);
         } else {
           const credential = await verifyLocalAccount(root, identity, password);
           if (!credential) {
-            toast("بيانات الدخول غير مطابقة لحساب محفوظ على هذا الجهاز.");
+            toast(root.navigator.onLine === false
+              ? "لا يوجد حساب محلي محفوظ بهذا البريد أو الهاتف. اتصل بالإنترنت للدخول إلى الحساب السحابي."
+              : "بيانات الدخول غير مطابقة لحساب محفوظ على هذا الجهاز.");
             return;
           }
           await completeLocalSession(credential);
@@ -425,7 +691,7 @@
           "password-too-short": "يجب ألا تقل كلمة المرور عن 8 أحرف.",
           "storage-unavailable": "تعذر حفظ الحساب محلياً. تحقق من مساحة التخزين."
         };
-        toast(messages[error?.message] || "تعذر إكمال العملية. تحقق من الحقول وحاول مرة أخرى.");
+        toast(messages[error?.message] || firebaseErrorMessage(error));
       } finally {
         if (submit) submit.disabled = false;
       }
@@ -433,13 +699,101 @@
 
     $("#authForgotPassword")?.addEventListener("click", () => {
       if (recoveryPanel) recoveryPanel.hidden = false;
-      $("#authRecoveryContact")?.focus();
+      $("#authRecoveryEmail")?.focus();
     });
     $("#authRecoveryClose")?.addEventListener("click", () => {
       if (recoveryPanel) recoveryPanel.hidden = true;
     });
-    $("#authGoogleButton")?.addEventListener("click", () => {
-      toast("تسجيل Google غير مفعّل في هذه النسخة لعدم إعداد خادم OAuth. استخدم الحساب المحلي أو تصفح كزائر.");
+
+    $("#authRecoveryEmailSubmit")?.addEventListener("click", async () => {
+      const email = String($("#authRecoveryEmail")?.value || "").trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        toast("أدخل بريداً إلكترونياً صحيحاً.");
+        return;
+      }
+      if (root.navigator.onLine === false) {
+        toast("إرسال رابط الاستعادة يحتاج اتصالاً بالإنترنت.");
+        return;
+      }
+      const button = $("#authRecoveryEmailSubmit");
+      if (button) button.disabled = true;
+      try {
+        const cloudAuth = await getFirebaseAuth();
+        if (!cloudAuth) {
+          toast("خدمة البريد السحابي غير مهيأة حالياً. للحساب المحلي استخدم إعادة التعيين على هذا الجهاز.");
+          return;
+        }
+        await cloudAuth.sendPasswordResetEmail(email);
+        toast("إذا كان البريد مرتبطاً بحساب، فسيصلك رابط إعادة تعيين كلمة المرور.");
+      } catch (error) {
+        toast(firebaseErrorMessage(error));
+      } finally {
+        if (button) button.disabled = false;
+      }
+    });
+
+    $("#authRecoverySubmit")?.addEventListener("click", async () => {
+      const identity = String($("#authRecoveryContact")?.value || "").trim().toLowerCase();
+      const password = String($("#authRecoveryPassword")?.value || "");
+      const confirm = String($("#authRecoveryPasswordConfirm")?.value || "");
+      if (!identity) {
+        toast("أدخل البريد أو الهاتف المسجل في الحساب المحلي.");
+        return;
+      }
+      if (password !== confirm) {
+        toast("كلمتا المرور غير متطابقتين.");
+        return;
+      }
+      const button = $("#authRecoverySubmit");
+      if (button) button.disabled = true;
+      try {
+        await resetLocalAccountPassword(root, identity, password);
+        $("#authRecoveryPassword").value = "";
+        $("#authRecoveryPasswordConfirm").value = "";
+        if (recoveryPanel) recoveryPanel.hidden = true;
+        toast("تم تحديث كلمة مرور الحساب المحلي على هذا الجهاز فقط.");
+      } catch (error) {
+        const messages = {
+          "account-not-found": "لم نعثر على حساب محلي بهذه الوسيلة على هذا الجهاز.",
+          "password-too-short": "استخدم كلمة مرور من 8 أحرف على الأقل.",
+          "secure-crypto-unavailable": "يتطلب تحديث كلمة المرور متصفحاً آمناً يدعم التشفير."
+        };
+        toast(messages[error?.message] || "تعذر تحديث كلمة المرور.");
+      } finally {
+        if (button) button.disabled = false;
+      }
+    });
+
+    $("#authGoogleButton")?.addEventListener("click", async () => {
+      if (root.navigator.onLine === false) {
+        toast("تسجيل Google لأول مرة يحتاج اتصالاً بالإنترنت. يمكنك التصفح كزائر فوراً.");
+        return;
+      }
+      const button = $("#authGoogleButton");
+      if (button) button.disabled = true;
+      try {
+        const cloudAuth = await getFirebaseAuth();
+        if (!cloudAuth) {
+          toast("خدمة Google غير مهيأة حالياً. يمكنك استخدام الحساب المحلي أو التصفح كزائر.");
+          return;
+        }
+        await firebasePersistenceReady;
+        const provider = new root.firebase.auth.GoogleAuthProvider();
+        provider.addScope("email");
+        provider.addScope("profile");
+        provider.setCustomParameters({ prompt: "select_account" });
+        const isMobile = root.matchMedia?.("(max-width: 600px)")?.matches;
+        if (isMobile) {
+          await cloudAuth.signInWithRedirect(provider);
+        } else {
+          const result = await cloudAuth.signInWithPopup(provider);
+          completeProviderSession(result.user);
+        }
+      } catch (error) {
+        toast(firebaseErrorMessage(error));
+      } finally {
+        if (button) button.disabled = false;
+      }
     });
 
     doc.addEventListener("click", event => {
@@ -493,7 +847,6 @@
 
     $("#openSupportCenter")?.addEventListener("click", openSupport);
     $("#footerSupportCenter")?.addEventListener("click", openSupport);
-    $("#floatingSupportCenter")?.addEventListener("click", openSupport);
     $("#welcomeSupportButton")?.addEventListener("click", openSupport);
     $("#closeSupportCenter")?.addEventListener("click", () => closeDialog(supportDialog));
     supportDialog?.addEventListener("click", event => {
@@ -546,10 +899,25 @@
       }
     });
 
+    const cachedProviderProfile = getCachedProviderProfile(root);
+    if (cachedProviderProfile) applyProviderProfile(cachedProviderProfile);
     const session = safeStorage(root, SESSION_KEY);
     if (session?.mode === "local" && session.displayName) {
       const greeting = $("#authWelcomeGreeting");
       if (greeting) greeting.textContent = "مرحباً بك " + session.displayName;
+    }
+    if (firebaseConfig && root.navigator.onLine !== false) {
+      void getFirebaseAuth();
+    }
+    root.addEventListener?.("online", () => {
+      if (firebaseConfig && !firebaseAuth) void getFirebaseAuth();
+    }, { passive: true });
+    root.DalilnaAuthSupport.signOut = signOutProvider;
+    const googleDisclosure = $("#authGoogleDisclosure");
+    if (googleDisclosure) {
+      googleDisclosure.textContent = firebaseConfig
+        ? "تسجيل آمن عبر Google. تُحمّل خدمة المصادقة عند الحاجة وتتطلب اتصالاً بالإنترنت."
+        : "تسجيل الدخول عبر Google يحتاج ربط إعداد Firebase لهذا التطبيق أولاً.";
     }
 
     let hasWelcomeChoice = false;
@@ -611,6 +979,10 @@
     buildReferralMessage,
     registerLocalAccount,
     verifyLocalAccount,
+    resetLocalAccountPassword,
+    isFirebaseConfigReady,
+    buildProviderProfile,
+    getCachedProviderProfile,
     initialize
   };
 });

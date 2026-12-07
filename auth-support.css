@@ -18,7 +18,7 @@ body.dalilna-auth-open{overflow:hidden}
 .dalilna-auth-hero{
   position:relative;isolation:isolate;overflow:hidden;display:grid;justify-items:center;gap:8px;
   padding:22px 16px 18px;border:1px solid rgba(56,182,166,.32);border-radius:20px;
-  background:linear-gradient(130deg,#173A37,#1D2925 62%,#34251B);text-align:center;color:#F4EFE6
+  background:linear-gradient(130deg,color-mix(in srgb,var(--acc) 24%,var(--card)),var(--card) 62%,color-mix(in srgb,var(--gold) 16%,var(--card)));text-align:center;color:var(--ink)
 }
 .dalilna-auth-hero::after{
   content:"";position:absolute;inset:-70% -35%;z-index:-1;
@@ -26,12 +26,12 @@ body.dalilna-auth-open{overflow:hidden}
   transform:translateX(-65%);animation:dalilna-auth-shimmer 5s ease-in-out infinite
 }
 .dalilna-auth-logo{width:76px;height:76px;border-radius:20px;object-fit:cover;box-shadow:0 12px 30px #0005;animation:dalilna-auth-float 3.8s ease-in-out infinite}
-.dalilna-auth-hero h1{font-size:clamp(22px,5vw,29px);color:#fff}
-.dalilna-auth-hero p{max-width:360px;margin:0;color:#E4ECE7;font-size:12px;line-height:1.9}
+.dalilna-auth-hero h1{font-size:clamp(22px,5vw,29px);color:var(--ink)}
+.dalilna-auth-hero p{max-width:360px;margin:0;color:var(--mute);font-size:12px;line-height:1.9}
 .dalilna-auth-intro{display:grid;gap:4px;text-align:center}
 .dalilna-auth-intro b{font-size:15px}
 .dalilna-auth-intro span{color:var(--mute);font-size:11px}
-.dalilna-auth-tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;border:1px solid var(--line);border-radius:13px;background:var(--bg)}
+.dalilna-auth-tabs{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow:hidden;padding:4px;border:1px solid var(--line);border-radius:13px;background:var(--bg)}
 .dalilna-auth-tabs::before{
   content:"";position:absolute;inset:4px auto 4px 4px;width:calc(50% - 4px);border-radius:9px;
   background:rgba(56,182,166,.17);border:1px solid var(--acc);
@@ -40,7 +40,7 @@ body.dalilna-auth-open{overflow:hidden}
 .dalilna-auth-screen[dir="rtl"] .dalilna-auth-tabs::before{left:auto;right:4px}
 .dalilna-auth-screen[data-auth-mode="register"] .dalilna-auth-tabs::before{transform:translateX(-100%)}
 .dalilna-auth-screen[dir="rtl"][data-auth-mode="register"] .dalilna-auth-tabs::before{transform:translateX(100%)}
-.dalilna-auth-tabs button{position:relative;z-index:1;min-height:38px;padding:6px 9px;background:transparent;color:var(--mute);font:inherit;font-size:12px;font-weight:700}
+.dalilna-auth-tabs button{position:relative;z-index:1;display:block;width:100%;min-width:0;min-height:38px;box-sizing:border-box;padding:6px 5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:transparent;color:var(--mute);font:inherit;font-size:12px;font-weight:700}
 .dalilna-auth-tabs button.is-active{color:var(--acc)}
 .dalilna-auth-form{display:grid;gap:12px}
 .dalilna-auth-form[hidden]{display:none}
@@ -70,7 +70,13 @@ body.dalilna-auth-open{overflow:hidden}
 .dalilna-auth-disclaimer{margin:0;color:var(--mute);font-size:10px;line-height:1.8;text-align:center}
 .dalilna-auth-support-link{display:flex;justify-content:center;gap:6px;align-items:center;color:var(--gold);font-size:11px;text-decoration:none}
 .dalilna-auth-support-link::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);animation:dalilna-support-pulse 2s infinite}
-#authRecoveryPanel{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);display:grid;gap:8px}
+#authRecoveryPanel{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);display:grid;gap:8px;box-sizing:border-box;min-width:0}
+#authRecoveryPanel label{display:grid;gap:5px;color:var(--mute);font-size:11px;font-weight:650}
+#authRecoveryPanel input{width:100%;min-width:0;min-height:42px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:12px;box-sizing:border-box}
+#authRecoveryPanel input:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 3px rgba(56,182,166,.15)}
+.auth-recovery-divider{display:flex;align-items:center;gap:8px;color:var(--gold);font-size:10px;font-weight:750}
+.auth-recovery-divider::before,.auth-recovery-divider::after{content:"";height:1px;flex:1;background:var(--line)}
+.dalilna-auth-guest-top{width:100%;order:0;box-shadow:0 8px 22px rgba(232,160,37,.10)}
 #authRecoveryPanel[hidden]{display:none}
 #authRecoveryPanel p{margin:0;color:var(--mute);font-size:11px;line-height:1.8}
 #authRecoveryPanel .recovery-actions{display:flex;gap:8px;flex-wrap:wrap}
@@ -93,12 +99,6 @@ body.dalilna-auth-open{overflow:hidden}
 }
 .support-channel-actions a:first-child{background:var(--acc);border-color:var(--acc);color:#101815;font-weight:750}
 .support-center-note{margin:0;color:var(--mute);font-size:10px;line-height:1.8}
-.floating-support-trigger{
-  position:fixed;z-index:75;inset-inline-end:14px;bottom:calc(98px + env(safe-area-inset-bottom,0px));
-  display:grid;place-items:center;min-height:48px;padding:0 14px;border:1px solid var(--acc);border-radius:999px;
-  background:var(--card);color:var(--acc);box-shadow:0 8px 28px #0004;font-size:12px;font-weight:750
-}
-.floating-support-trigger::before{content:"";width:7px;height:7px;margin-inline-end:7px;border-radius:50%;background:var(--green);animation:dalilna-support-pulse 2s infinite}
 .support-footer-trigger{margin:6px 4px;padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--acc);font:inherit;font-size:11px}
 [data-support-channel-select]{width:100%;min-height:42px;padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:12px}
 [data-direct-referral]{border:1px solid var(--acc)!important;background:rgba(56,182,166,.11)!important;color:var(--acc)!important}
@@ -121,5 +121,56 @@ body.dalilna-auth-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   .dalilna-auth-screen,.dalilna-auth-card,.dalilna-auth-logo,.dalilna-auth-hero::after,
   .dalilna-auth-tabs::before,.dalilna-auth-form input{animation:none;transition:none}
-  .dalilna-auth-support-link::before,.floating-support-trigger::before{animation:none}
+  .dalilna-auth-support-link::before{animation:none}
+}
+
+/* Responsive account identity, recovery and compact header controls. */
+.account-avatar{width:21px;height:21px;flex:none;object-fit:cover;border-radius:50%;border:1px solid var(--line);background:var(--card)}
+.profile-avatar{display:block;width:56px;height:56px;max-width:56px;object-fit:cover;border-radius:50%;border:2px solid var(--acc);background:var(--card);box-shadow:0 5px 18px #0003}
+#accountBtn{min-width:36px;max-width:128px;overflow:hidden}
+#accountBtn .lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#authGoogleButton:disabled,#authRecoveryPanel button:disabled{opacity:.6;cursor:wait}
+#authRecoveryPanel button{flex:1 1 140px}
+#authRecoveryEmailSubmit{background:var(--acc)!important;color:#101815!important;border-color:var(--acc)!important;font-weight:750}
+#authRecoveryPanel .recovery-actions{display:grid;grid-template-columns:1fr}
+.dalilna-auth-guest-top{min-height:47px;font-weight:800}
+.page-tools{width:100%;max-width:1160px;margin:0 auto;padding:0 14px}
+.brand-logo{width:38px;height:38px}
+.brand-link{gap:7px}
+.brand h1{font-size:19px}
+.brand small{font-size:10.5px}
+.top-tools{gap:4px}
+.top-tools .tbtn{min-height:35px;padding-inline:7px}
+#langBtn{min-width:43px}
+@media(max-width:600px){
+  .brand-logo{width:35px;height:35px}
+  .brand-link{gap:6px}
+  .brand h1{font-size:17px}
+  .brand small{font-size:9.5px;max-width:100px}
+  .top-tools{gap:4px}
+  .top-tools .tbtn{min-width:34px;min-height:34px;padding-inline:6px}
+  #savedHubBtn{min-width:43px}
+  #openSupportCenter{min-width:39px}
+  #accountBtn{min-width:34px;max-width:38px;padding-inline:6px}
+  #langBtn{min-width:43px;padding-inline:5px}
+}
+@media(max-width:380px){
+  .app{padding-inline:10px}
+  .brand{gap:5px}
+  .brand-logo{width:32px;height:32px}
+  .brand-link{gap:5px}
+  .brand h1{font-size:16px}
+  .brand small{max-width:86px;font-size:9px}
+  .top-tools{gap:3px}
+  .top-tools .tbtn{min-width:31px;min-height:32px;padding-inline:5px}
+  #savedHubBtn{min-width:38px}
+  #openSupportCenter{min-width:34px}
+  #accountBtn{min-width:32px;max-width:34px;padding-inline:4px}
+  #langBtn{min-width:40px;padding-inline:4px}
+}
+@media(max-width:520px){
+  .dalilna-auth-screen{padding:10px}
+  .dalilna-auth-card{width:100%;max-width:500px;min-width:0;box-sizing:border-box}
+  .dalilna-auth-tabs{width:100%;overflow:hidden}
+  .dalilna-auth-tabs button{padding-inline:4px;font-size:11px}
 }

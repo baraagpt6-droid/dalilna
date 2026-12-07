@@ -20,7 +20,7 @@ function arrayBlock(source, name) {
 }
 
 test("service worker uses the requested isolated cache generation", () => {
-  assert.match(sw, /CACHE_NAME\s*=\s*CACHE_PREFIX\s*\+\s*["']v3\.2\.0-offline-first4-auth-support-qr1["']/);
+  assert.match(sw, /CACHE_NAME\s*=\s*CACHE_PREFIX\s*\+\s*["']v3\.2\.0-offline-first5-auth-support-qr2["']/);
 });
 
 test("GitHub Pages workflow publishes every offline shell file that exists in the repository", () => {
@@ -70,7 +70,7 @@ test("Pages smoke checks verify all offline resources and the active cache gener
   assert.match(workflow, /offline-data\.js/);
   assert.match(workflow, /readex-pro-arabic\.woff2/);
   assert.match(workflow, /reem-kufi-arabic\.woff2/);
-  assert.match(sw, /offline-first4/);
+  assert.match(sw, /offline-first5/);
 });
 
 test("PWA document and manifest keep all install paths relative to the GitHub Pages subpath", () => {

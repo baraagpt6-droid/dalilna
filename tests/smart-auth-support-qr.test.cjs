@@ -76,11 +76,10 @@ test("welcome and local account interface exposes guest, login, register, reset 
   ]) assert.ok(html.includes(token), token);
 });
 
-test("support center is available in the header, footer, floating control and welcome screen", () => {
+test("support center is available in the header, footer and welcome screen without a floating overlay", () => {
   for (const token of [
     'id="openSupportCenter"',
     'id="footerSupportCenter"',
-    'id="floatingSupportCenter"',
     'id="welcomeSupportButton"',
     'id="supportCenterDialog"',
     'data-support-channel="asia"',
@@ -91,6 +90,8 @@ test("support center is available in the header, footer, floating control and we
     'href="https://wa.me/905365648731?text=',
     "فريق دعم دليلنا — خدمة العملاء"
   ]) assert.ok(html.includes(token), token);
+  assert.doesNotMatch(html, /id="floatingSupportCenter"/);
+  assert.doesNotMatch(read("auth-support.css"), /floating-support-trigger/);
 });
 
 test("expatriate and listing reports can select either official support destination", () => {
@@ -153,4 +154,101 @@ test("the PWA keeps subpath-safe local paths and removes legacy placeholder What
   }
   assert.doesNotMatch(html, /(?:src|href)=["']\/(?:auth-support|promo-qr|offline-data|fonts|icons|app-|regions-|regional-|market-)/);
   assert.match(sw, /new URL\("\.\/index\.html",\s*self\.registration\.scope\)/);
+});
+
+
+test("local password reset changes only the matching device account and keeps the old password invalid", async () => {
+  const root = { crypto: require("node:crypto").webcrypto, localStorage: new (class {
+    constructor(){ this.items = new Map(); }
+    getItem(key){ return this.items.get(key) ?? null; }
+    setItem(key,value){ this.items.set(key,String(value)); }
+  })() };
+  await auth.registerLocalAccount(root, {
+    displayName: "Local tester",
+    identity: "local@example.test",
+    password: "Original-Pass-123"
+  });
+  await assert.rejects(
+    () => auth.resetLocalAccountPassword(root, "other@example.test", "Changed-Pass-456"),
+    { message: "account-not-found" }
+  );
+  await assert.rejects(
+    () => auth.resetLocalAccountPassword(root, "local@example.test", "123"),
+    { message: "password-too-short" }
+  );
+  const reset = await auth.resetLocalAccountPassword(root, "LOCAL@example.test", "Changed-Pass-456");
+  assert.equal(reset.identity, "local@example.test");
+  assert.equal(await auth.verifyLocalAccount(root, "local@example.test", "Original-Pass-123"), null);
+  assert.equal((await auth.verifyLocalAccount(root, "local@example.test", "Changed-Pass-456")).displayName, "Local tester");
+});
+
+test("Firebase configuration is accepted only when every required web-app field is present", () => {
+  assert.equal(auth.isFirebaseConfigReady(null), false);
+  assert.equal(auth.isFirebaseConfigReady({ apiKey: "public-key", authDomain: "dalilna.firebaseapp.com" }), false);
+  assert.equal(auth.isFirebaseConfigReady({
+    apiKey: "public-key",
+    authDomain: "dalilna.firebaseapp.com",
+    projectId: "dalilna",
+    appId: "1:123:web:abc"
+  }), true);
+});
+
+test("Google provider profile keeps the real name, email, avatar and stable Firebase UID", () => {
+  assert.deepEqual(auth.buildProviderProfile({
+    uid: "firebase-uid-1",
+    email: "person@example.test",
+    displayName: "Account Holder",
+    photoURL: "https://images.example.test/avatar.png",
+    providerData: [{ providerId: "google.com" }]
+  }), {
+    uid: "firebase-uid-1",
+    email: "person@example.test",
+    displayName: "Account Holder",
+    photoURL: "https://images.example.test/avatar.png",
+    provider: "google.com"
+  });
+});
+
+test("Firebase SDK is loaded on demand so an unconfigured or offline PWA does not depend on external scripts", () => {
+  assert.doesNotMatch(html, /<script[^>]+firebase-(?:app|auth)-compat/);
+  assert.match(read("auth-support.js"), /function loadFirebaseScript/);
+  assert.match(read("auth-support.js"), /firebase-app-compat\.js/);
+  assert.match(read("auth-support.js"), /firebase-auth-compat\.js/);
+  assert.match(read("auth-support.js"), /root\.navigator\.onLine === false/);
+  assert.match(read("scripts/build-static-site.cjs"), /DALILNA_FIREBASE_API_KEY/);
+  assert.match(read("scripts/build-static-site.cjs"), /DALILNA_FIREBASE_AUTH_DOMAIN/);
+  assert.match(read("scripts/build-static-site.cjs"), /DALILNA_FIREBASE_PROJECT_ID/);
+  assert.match(read("scripts/build-static-site.cjs"), /DALILNA_FIREBASE_APP_ID/);
+});
+
+test("welcome screen offers a top guest action and a working recovery form", () => {
+  for (const token of [
+    'id="welcomeGuestTopButton"',
+    'id="authRecoveryEmail"',
+    'id="authRecoveryPassword"',
+    'id="authRecoveryPasswordConfirm"',
+    'id="authRecoverySubmit"',
+    'id="authRecoveryEmailSubmit"',
+    'id="authGoogleDisclosure"'
+  ]) assert.ok(html.includes(token), token);
+  const bodyStart = html.indexOf("<body>");
+  const welcomeGate = html.indexOf("__DALILNA_WELCOME_PENDING", bodyStart);
+  const welcomeScreen = html.indexOf('id="dalilnaWelcomeScreen"', bodyStart);
+  assert.ok(welcomeGate > bodyStart && welcomeScreen > welcomeGate);
+  assert.doesNotMatch(html, /غير مفعّل في هذه النسخة/);
+  assert.doesNotMatch(html, /id="floatingSupportCenter"/);
+});
+
+test("only the compact app header is sticky; discovery controls remain in the scrollable page", () => {
+  assert.match(html, /\.app\s*\{[^}]*position:\s*sticky/s);
+  const appHeaderStart = html.indexOf('<header class="app">');
+  const appHeaderEnd = html.indexOf("</header>", appHeaderStart);
+  const pageToolsStart = html.indexOf('<div class="page-tools">');
+  assert.ok(appHeaderStart >= 0 && appHeaderEnd > appHeaderStart && pageToolsStart > appHeaderEnd);
+  assert.doesNotMatch(html, /\.brand\s*\{[^}]*padding-inline-end:\s*390px/s);
+  assert.match(html, /id="themeBtn"[^>]*hidden/);
+  assert.ok(html.includes('id="profileThemeBtn"'));
+  assert.ok(html.includes('appSub:"دليلك لكل اليمن"'));
+  assert.match(read("auth-support.css"), /box-sizing:\s*border-box/);
+  assert.match(read("auth-support.css"), /\.account-avatar/);
 });

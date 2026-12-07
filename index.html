@@ -19,8 +19,9 @@
 <script src="./regional-catalog-runtime.js"></script>
 <link rel="stylesheet" href="./smart-upgrades.css?v=3.2.0">
 <script src="./smart-upgrades.js?v=3.2.0"></script>
-<link rel="stylesheet" href="./auth-support.css?v=3.2.0-auth1">
-<script src="./auth-support.js?v=3.2.0-auth1"></script>
+<link rel="stylesheet" href="./auth-support.css?v=3.2.0-auth2">
+<script defer src="./firebase-config.js?v=3.2.0-auth2"></script>
+<script defer src="./auth-support.js?v=3.2.0-auth2"></script>
 <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
 <title>دليلنا | دليل الخدمات والمحلات في اليمن</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23181411'/%3E%3Cpath d='M18 54 A32 32 0 0 1 82 54 Z' fill='none' stroke='%23F4EFE6' stroke-width='4'/%3E%3Cpath d='M22 54 L36 54 A14 14 0 0 1 42 42 L29 33 A28 28 0 0 0 22 54 Z' fill='%233A7EC2'/%3E%3Cpath d='M29 33 L42 42 A14 14 0 0 1 50 40 L50 26 A28 28 0 0 0 29 33 Z' fill='%23E8A025'/%3E%3Cpath d='M50 26 L50 40 A14 14 0 0 1 58 42 L71 33 A28 28 0 0 0 50 26 Z' fill='%23D6455D'/%3E%3Cpath d='M71 33 L58 42 A14 14 0 0 1 64 54 L78 54 A28 28 0 0 0 71 33 Z' fill='%23E8A025'/%3E%3Ccircle cx='50' cy='54' r='11' fill='%23F2B949' stroke='%23F4EFE6' stroke-width='3'/%3E%3Crect x='18' y='54' width='64' height='24' rx='4' fill='%23181411' stroke='%23F4EFE6' stroke-width='4'/%3E%3Cpath d='M50 54 v24 M18 66 h64' stroke='%23F4EFE6' stroke-width='3'/%3E%3C/svg%3E">
@@ -78,17 +79,18 @@ h1,h2,h3{font-family:'Reem Kufi','Readex Pro',sans-serif;margin:0;line-height:1.
 
 /* Header & Navigation */
 .app{
-  position:sticky;top:0;z-index:20;
-  background:rgba(18,14,12,.92);
-  backdrop-filter:blur(12px);
-  padding:calc(8px + env(safe-area-inset-top, 0px)) max(4vw,14px) 10px;
+  position:sticky;top:0;z-index:120;
+  background:rgba(18,14,12,.96);
+  backdrop-filter:blur(14px);
+  padding:calc(7px + env(safe-area-inset-top, 0px)) max(4vw,14px) 8px;
   box-shadow:0 8px 24px -12px rgba(0,0,0,.5);
   border-bottom:1px solid var(--line);
 }
-body.light .app{background:rgba(255,255,255,.94);box-shadow:0 6px 20px -10px rgba(0,0,0,.1)}
+body.light .app{background:rgba(255,255,255,.96);box-shadow:0 6px 20px -10px rgba(0,0,0,.1)}
 .brand{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
-  max-width:1160px;margin:auto;
+  width:100%;max-width:1160px;margin:auto;
+  position:relative;padding-inline-end:0;
 }
 .brand-link{
   display:flex;align-items:center;gap:9px;cursor:pointer;
@@ -433,7 +435,7 @@ label{display:grid;gap:4px;font-size:13.5px;font-weight:500}
 }
 @media(min-width:900px){
   body{padding-bottom:calc(28px + env(safe-area-inset-bottom, 0px))}
-  .brand{padding-inline-end:390px;position:relative}
+  .brand{padding-inline-end:0;position:relative}
   .bottom{
     position:fixed;top:10px;bottom:auto;inset-inline-start:auto;inset-inline-end:max(4vw,14px);
     width:auto;display:flex;gap:4px;background:transparent;backdrop-filter:none;border:0;padding:0;
@@ -645,6 +647,16 @@ label{display:grid;gap:4px;font-size:13.5px;font-weight:500}
 
 </head>
 <body>
+<script>
+  (function () {
+    try {
+      window.__DALILNA_WELCOME_PENDING =
+        !window.localStorage.getItem("dalilna-welcome-choice-v1");
+    } catch (_) {
+      window.__DALILNA_WELCOME_PENDING = false;
+    }
+  })();
+</script>
 <section id="dalilnaWelcomeScreen" class="dalilna-auth-screen" dir="rtl" hidden aria-hidden="true" data-auth-mode="login" aria-label="الترحيب وتسجيل الدخول">
   <div class="dalilna-auth-card">
     <header class="dalilna-auth-hero">
@@ -656,6 +668,7 @@ label{display:grid;gap:4px;font-size:13.5px;font-weight:500}
       <b id="authWelcomeGreeting">مرحباً بك من جديد — اختر طريقة الدخول المناسبة لك</b>
       <span>استخدم حساباً محلياً أو ابدأ التصفح مباشرة دون انتظار الاتصال</span>
     </div>
+    <button type="button" id="welcomeGuestTopButton" class="dalilna-auth-guest dalilna-auth-guest-top">تصفح كزائر فوراً ←</button>
     <div class="dalilna-auth-tabs" role="tablist" aria-label="طريقة الدخول">
       <button type="button" id="authLoginTab" data-auth-tab="login" role="tab" aria-selected="true" class="is-active">تسجيل الدخول</button>
       <button type="button" id="authRegisterTab" data-auth-tab="register" role="tab" aria-selected="false">حساب جديد</button>
@@ -682,27 +695,40 @@ label{display:grid;gap:4px;font-size:13.5px;font-weight:500}
       <button id="authSubmitButton" type="submit" class="dalilna-auth-primary">تسجيل الدخول</button>
     </form>
     <section id="authRecoveryPanel" hidden aria-label="استعادة الحساب">
-      <p>الحساب المحلي محفوظ على هذا الجهاز فقط. لا يمكن استعادة كلمة المرور محلياً. تواصل مع فريق الدعم للمساعدة أو أنشئ حساباً محلياً جديداً.</p>
-      <label>وسيلة التواصل
-        <input id="authRecoveryContact" type="text" readonly value="فريق دعم دليلنا — خدمة العملاء">
+      <h3>استعادة كلمة المرور</h3>
+      <p>أرسل رابط استعادة إلى بريد حساب Firebase. الحسابات المحلية تُعاد كلمة مرورها على هذا الجهاز فقط، ولا يعني تطابق البريد أو الهاتف إثبات ملكيته.</p>
+      <label>البريد الإلكتروني للحساب السحابي
+        <input id="authRecoveryEmail" type="email" inputmode="email" dir="ltr" autocomplete="email" maxlength="160" placeholder="name@example.com">
+      </label>
+      <button type="button" id="authRecoveryEmailSubmit">إرسال رابط الاستعادة إلى البريد</button>
+      <div class="auth-recovery-divider">استعادة حساب محلي على هذا الجهاز</div>
+      <label>البريد أو الهاتف المسجل
+        <input id="authRecoveryContact" type="text" inputmode="email" dir="auto" maxlength="160" autocomplete="username" placeholder="البريد أو رقم الهاتف">
+      </label>
+      <label>كلمة المرور الجديدة
+        <input id="authRecoveryPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="8 أحرف على الأقل">
+      </label>
+      <label>تأكيد كلمة المرور الجديدة
+        <input id="authRecoveryPasswordConfirm" type="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور">
       </label>
       <div class="recovery-actions">
-        <button type="button" id="authRecoverySupport">فتح الدعم الفني</button>
+        <button type="button" id="authRecoverySubmit">تحديث كلمة مرور الحساب المحلي</button>
         <button type="button" id="authRecoveryClose">إغلاق</button>
       </div>
+      <p>إعادة التعيين المحلية لا تغيّر كلمة مرور حساب سحابي، ولا تنتقل إلى جهاز آخر.</p>
     </section>
     <div class="dalilna-auth-divider">أو</div>
     <button type="button" id="authGoogleButton" class="dalilna-auth-google" aria-describedby="authGoogleDisclosure">
       <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.7-.4-4H24v7.6h11a9.5 9.5 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.8 6.1-14.9Z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.8l-6.6-5.1c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3A20 20 0 0 0 24 44Z"/><path fill="#FBBC05" d="M12.6 27.7a12 12 0 0 1 0-7.4V15H5.8a20 20 0 0 0 0 18Z"/><path fill="#EA4335" d="M24 11.9c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 5.9 29.5 4 24 4A20 20 0 0 0 5.8 15l6.8 5.3c1.6-4.8 6.1-8.4 11.4-8.4Z"/></svg>
       المتابعة باستخدام Google
     </button>
-    <p id="authGoogleDisclosure" class="dalilna-auth-disclaimer">خيار Google ظاهر للتجهيز، وتسجيل الدخول الخارجي غير مفعّل في هذه النسخة.</p>
+    <p id="authGoogleDisclosure" class="dalilna-auth-disclaimer">تسجيل الدخول باستخدام Google يحتاج اتصالاً بالإنترنت عند أول استخدام.</p>
     <button type="button" id="welcomeGuestButton" class="dalilna-auth-guest">تصفح كزائر</button>
     <div class="dalilna-auth-links">
       <a id="authPrivacyLink" href="#legalDialog" data-auth-legal>سياسة الخصوصية وشروط الاستخدام</a>
       <button type="button" id="welcomeSupportButton" data-open-support>الدعم الفني والاستفسارات</button>
     </div>
-    <p class="dalilna-auth-disclaimer">الحساب والمفضلة ومسودات الطلبات تحفظ على جهازك. لا تتم مزامنة بيانات الحساب إلى خادم خارجي.</p>
+    <p class="dalilna-auth-disclaimer">تحفظ المفضلة ومسودات الطلب محلياً على جهازك. تُستخدم خدمة الحساب السحابي فقط للتحقق من الهوية عند تفعيل Firebase.</p>
   </div>
 </section>
 <div id="offlineStatus" class="offline-status" role="status" aria-live="polite" hidden>وضع عدم الاتصال — يتم العرض من النسخة المحفوظة</div>
@@ -731,17 +757,18 @@ label{display:grid;gap:4px;font-size:13.5px;font-weight:500}
       </svg>
       <div class="brand-title">
         <h1>دليلنا</h1>
-        <small>دليلك لكل الخدمات في اليمن</small>
+        <small>دليلك لكل اليمن</small>
       </div>
     </a>
     <div class="top-tools">
       <button type="button" class="tbtn v3-favorite-trigger" id="savedHubBtn" aria-label="المفضلة والمحفوظات" title="المفضلة والمحفوظات"><span aria-hidden="true">♥</span><span class="lbl">المحفوظات</span><span class="v3-count-badge" id="savedHubCount">0</span></button>
       <button type="button" class="tbtn" id="openSupportCenter" data-open-support="true" title="الدعم الفني والاستفسارات">الدعم</button>
       <button type="button" class="tbtn" id="accountBtn" title="تبديل الحساب">
+        <img id="accountAvatar" class="account-avatar" alt="" referrerpolicy="no-referrer" hidden>
         <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         <span class="lbl" id="accountLbl">عميل</span>
       </button>
-      <button type="button" class="tbtn" id="themeBtn" aria-label="تبديل المظهر">
+      <button type="button" class="tbtn" id="themeBtn" aria-label="تبديل المظهر" hidden aria-hidden="true">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
         <span class="lbl">المظهر</span>
       </button>
@@ -751,7 +778,9 @@ label{display:grid;gap:4px;font-size:13.5px;font-weight:500}
       </button>
     </div>
   </div>
+</header>
 
+<div class="page-tools">
   <section class="expat-entry-banner" id="expatPortalBanner" aria-labelledby="expatBannerTitle">
     <div class="expat-entry-head">
       <div class="expat-entry-copy"><b id="expatBannerTitle">اطلب لعائلتك في اليمن</b><small>رتّب طلبك مباشرة مع المستلم أو مقدم الخدمة، دون وسيط أو عمولة</small></div>
@@ -805,7 +834,7 @@ label{display:grid;gap:4px;font-size:13.5px;font-weight:500}
     <span id="voiceTxt">جارٍ الاستماع… تحدث الآن</span>
     <button type="button" class="tbtn" id="voiceStop" style="min-height:30px">إيقاف</button>
   </div>
-</header>
+</div>
 
 <section id="searchResultsTop" class="search-results-top" hidden aria-live="polite">
   <div id="searchResultList"></div>
@@ -1131,7 +1160,6 @@ label{display:grid;gap:4px;font-size:13.5px;font-weight:500}
  <button type="button" id="footerSupportCenter" class="support-footer-trigger" data-open-support>الدعم الفني والاستفسارات</button>
  <a href="./promo-qr.html" class="support-footer-trigger">ملصق QR — A5</a>
 </footer>
-<button type="button" id="floatingSupportCenter" class="floating-support-trigger" data-open-support>الدعم الفني</button>
 <dialog id="supportCenterDialog" class="support-center-dialog" aria-labelledby="supportCenterTitle">
   <div class="support-center-body">
     <div class="support-center-head">
@@ -1276,6 +1304,7 @@ label{display:grid;gap:4px;font-size:13.5px;font-weight:500}
         <span id="profileBadge" class="tag">مستفيد</span>
       </div>
       <div style="display:grid;gap:4px;margin:10px 0">
+        <img id="profileAvatar" class="profile-avatar" alt="" referrerpolicy="no-referrer" hidden>
         <b id="profileName">مستفيد</b>
         <span id="profileContact" class="where">لا يوجد رقم جوال محفوظ.</span>
         <span id="profileLocation" class="where">المحافظة / المدينة غير محددة.</span>
@@ -2802,7 +2831,7 @@ const CN_EN={
 };
 const I18N={
   ar:{
-    appName:"دليلنا",appSub:"دليلك لكل الخدمات في اليمن",
+    appName:"دليلنا",appSub:"دليلك لكل اليمن",
     client:"عميل",merchant:"تاجر",admin:"مشرف",theme:"المظهر",
     searchPh:"ابحث عن محل، صيدلية، سباك، وظيفة…",allYemen:"كل مناطق اليمن",
     catHubTitle:"الأقسام والخدمات الذكية",catSearchPh:"ابحث في الأقسام (مثلاً: دواء، سباك)…",
@@ -2849,7 +2878,7 @@ const I18N={
   }
 };
 const STATIC_UI_EN={
-"دليلنا":"Dalilna","دليلك لكل الخدمات في اليمن":"Your guide to services across Yemen","عميل":"Client","المظهر":"Appearance","عربي":"العربية",
+"دليلنا":"Dalilna","دليلك لكل اليمن":"Your guide to all Yemen","عميل":"Client","المظهر":"Appearance","عربي":"العربية",
 "كل مناطق اليمن":"All regions of Yemen","الصرف والذهب":"Exchange and gold","حاسبة التحويل":"Currency converter","أرقام الطوارئ":"Emergency numbers",
 "جارٍ الاستماع… تحدث الآن":"Listening… speak now","إيقاف":"Stop","عرض البداية: 60 يوماً للإعلان المجاني":"Welcome offer: 60 days of free advertising",
 "تبدأ المدة من أول تشغيل للتطبيق على هذا الجهاز. الإعلان يحتاج موافقة الإدارة قبل ظهوره.":"The period starts on this device's first launch. Ads require admin approval before publication.",
@@ -3670,9 +3699,16 @@ function syncRoleUI(){
 function renderProfilePanel(){
  const english=curLang==="en",session=S.session||{},profile=S.profile||{customerName:"",storeName:"",phone:"",activeRole:"customer"};
  const admin=session.role==="admin"?curAdmin():null;
+  const cloudProfile=window.DalilnaAuthSupport?.getCachedProviderProfile?.()||null;
  const merchant=profile.activeRole==="merchant";
- const displayName=admin?(admin.name||session.adminEmail||"Admin"):merchant?(profile.storeName||(english?"Store name not set":"اسم المحل غير مسجل")):(profile.customerName||(english?"Visitor":"مستفيد"));
- const contact=admin?(session.adminEmail||""):(profile.phone||"");
+ const displayName=admin?(admin.name||session.adminEmail||"Admin"):merchant?(profile.storeName||(english?"Store name not set":"اسم المحل غير مسجل")):(cloudProfile?.displayName||profile.customerName||(english?"Visitor":"مستفيد"));
+ const contact=admin?(session.adminEmail||""):(cloudProfile?.email||profile.phone||"");
+  const profileAvatar=$("#profileAvatar");
+  if(profileAvatar){
+    const photo=typeof cloudProfile?.photoURL==="string"&&/^https:\/\//i.test(cloudProfile.photoURL)?cloudProfile.photoURL:"";
+    profileAvatar.hidden=!photo;
+    if(photo)profileAvatar.src=photo;else profileAvatar.removeAttribute("src");
+  }
  const remaining=Math.max(0,Math.ceil((60*86400000-(Date.now()-Number(profile.merchantCreatedAt||S.installDate||Date.now())))/86400000));
  const ownsPhone=!!profile.phone;
  const ownRecords=S.items.filter(item=>ownsPhone&&phoneKey(item.ownerPhone||item.phone)===phoneKey(profile.phone));
@@ -3812,7 +3848,8 @@ $("#profileBlockedSellersBtn").addEventListener("click",()=>{
  window.DalilnaShared?.loadHome?.();window.DalilnaShared?.loadSouq?.();window.DalilnaShared?.loadJobs?.();
  toast("تم إلغاء حظر البائع على هذا الجهاز.");
 });
-$("#profileLogoutBtn").addEventListener("click",()=>{
+$("#profileLogoutBtn").addEventListener("click",async()=>{
+  try{await window.DalilnaAuthSupport?.signOut?.();}catch(_){}
   syncProfileSession();
   saveState();
   syncRoleUI();render();renderProfilePanel();closeDlg("#accountDlg");
