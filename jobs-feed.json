@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-07T19:55:38.661Z",
+  "fetchedAt": "2026-12-08T01:49:56.085Z",
   "refreshedBy": "GitHub Actions six-hour jobs refresh",
   "sources": [
     {
@@ -420,6 +420,23 @@
       "sourceUrl": "https://t.me/hr_yemen/5156",
       "summaryAr": "",
       "expiresAt": "2026-12-22T23:59:59.000Z"
+    },
+    {
+      "id": "yemenhr:5157",
+      "title": "Field Coordinator Aden – YEMEN",
+      "organization": "Première Urgence Internationale",
+      "location": "غير محدد, Yemen",
+      "city": "غير محدد",
+      "country": "Yemen",
+      "countryCode": "YE",
+      "publishedAt": "2026-12-07T23:59:59.000Z",
+      "deadline": "31 ديسمبر 2026",
+      "source": "YemenHR public jobs channel",
+      "url": "https://www.unjobnet.org/jobs/detail/pui-field-coordinator-aden-yemen-91308762",
+      "applicationUrl": "https://www.unjobnet.org/jobs/detail/pui-field-coordinator-aden-yemen-91308762",
+      "sourceUrl": "https://t.me/hr_yemen/5157",
+      "summaryAr": "",
+      "expiresAt": "2026-12-31T23:59:59.000Z"
     },
     {
       "id": "careers-sa:electrical-technician-acwa-power-6e2d330e",
@@ -2479,40 +2496,6 @@
       "expiresAt": "2026-12-10T23:59:59.000Z"
     },
     {
-      "id": "yemenhr:5115",
-      "title": "فرص عمل( عمال ) في إحدى شركات المقاولات في المملكة العربية السعودية",
-      "organization": "كوادر للتوظيف والاستشارات",
-      "location": "اليمن, Yemen",
-      "city": "اليمن",
-      "country": "Yemen",
-      "countryCode": "YE",
-      "publishedAt": "2026-12-02T23:59:59.000Z",
-      "deadline": "07 ديسمبر 2026",
-      "source": "YemenHR public jobs channel",
-      "url": "https://eoi-ye.com/jobs/22159/",
-      "applicationUrl": "https://eoi-ye.com/jobs/22159/",
-      "sourceUrl": "https://t.me/hr_yemen/5115",
-      "summaryAr": "",
-      "expiresAt": "2026-12-07T23:59:59.000Z"
-    },
-    {
-      "id": "yemenhr:5116",
-      "title": "فرص عمل في إحدى شركات المقاولات في المملكة العربية السعودية",
-      "organization": "كوادر للتوظيف والاستشارات",
-      "location": "اليمن, Yemen",
-      "city": "اليمن",
-      "country": "Yemen",
-      "countryCode": "YE",
-      "publishedAt": "2026-12-02T23:59:59.000Z",
-      "deadline": "07 ديسمبر 2026",
-      "source": "YemenHR public jobs channel",
-      "url": "https://eoi-ye.com/jobs/22158/",
-      "applicationUrl": "https://eoi-ye.com/jobs/22158/",
-      "sourceUrl": "https://t.me/hr_yemen/5116",
-      "summaryAr": "",
-      "expiresAt": "2026-12-07T23:59:59.000Z"
-    },
-    {
       "id": "yemenhr:5118",
       "title": "مزارع شجرة البن - السعوديه",
       "organization": "كوادر للتوظيف والاستشارات",
@@ -2938,40 +2921,6 @@
       "expiresAt": "2026-12-16T14:47:36.441Z"
     },
     {
-      "id": "yemenhr:5094",
-      "title": "Humanitarian Access and Security Senior Officer",
-      "organization": "Action Contre la Faim",
-      "location": "Hajjah, Yemen",
-      "city": "Hajjah",
-      "country": "Yemen",
-      "countryCode": "YE",
-      "publishedAt": "2026-12-01T23:59:59.000Z",
-      "deadline": "07 ديسمبر 2026",
-      "source": "YemenHR public jobs channel",
-      "url": "https://yemenhr.com/jobs/humanitarian-access-and-security-senior-officer-action-contre-la-faim-hajjah-f81296ab",
-      "applicationUrl": "https://yemenhr.com/jobs/humanitarian-access-and-security-senior-officer-action-contre-la-faim-hajjah-f81296ab",
-      "sourceUrl": "https://t.me/hr_yemen/5094",
-      "summaryAr": "",
-      "expiresAt": "2026-12-07T23:59:59.000Z"
-    },
-    {
-      "id": "yemenhr:5095",
-      "title": "Information Management Manager",
-      "organization": "Action Contre la Faim",
-      "location": "Aden, Yemen",
-      "city": "Aden",
-      "country": "Yemen",
-      "countryCode": "YE",
-      "publishedAt": "2026-12-01T23:59:59.000Z",
-      "deadline": "07 ديسمبر 2026",
-      "source": "YemenHR public jobs channel",
-      "url": "https://yemenhr.com/jobs/information-management-manager-action-contre-la-faim-aden-3c6ead83",
-      "applicationUrl": "https://yemenhr.com/jobs/information-management-manager-action-contre-la-faim-aden-3c6ead83",
-      "sourceUrl": "https://t.me/hr_yemen/5095",
-      "summaryAr": "",
-      "expiresAt": "2026-12-07T23:59:59.000Z"
-    },
-    {
       "id": "yemenhr:5096",
       "title": "Construction Manager",
       "organization": "MSF",
@@ -2987,23 +2936,6 @@
       "sourceUrl": "https://t.me/hr_yemen/5096",
       "summaryAr": "",
       "expiresAt": "2026-12-09T23:59:59.000Z"
-    },
-    {
-      "id": "yemenhr:5097",
-      "title": "فرص عمل في إحدى شركات المقاولات في السعودية",
-      "organization": "كوادر للتوظيف والاستشارات",
-      "location": "اليمن, Yemen",
-      "city": "اليمن",
-      "country": "Yemen",
-      "countryCode": "YE",
-      "publishedAt": "2026-12-01T23:59:59.000Z",
-      "deadline": "07 ديسمبر 2026",
-      "source": "YemenHR public jobs channel",
-      "url": "https://eoi-ye.com/jobs/22147/",
-      "applicationUrl": "https://eoi-ye.com/jobs/22147/",
-      "sourceUrl": "https://t.me/hr_yemen/5097",
-      "summaryAr": "",
-      "expiresAt": "2026-12-07T23:59:59.000Z"
     },
     {
       "id": "yemenhr:5106",
