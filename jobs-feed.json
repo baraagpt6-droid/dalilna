@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-08T13:46:31.940Z",
+  "fetchedAt": "2026-12-08T19:30:01.324Z",
   "refreshedBy": "GitHub Actions six-hour jobs refresh",
   "sources": [
     {
@@ -225,14 +225,14 @@
       "city": "KSA",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-08T13:46:31.940Z",
+      "publishedAt": "2026-12-08T19:30:01.324Z",
       "source": "Careers.sa employer listing",
       "url": "https://careers.powerholding-intl.com/Estithmar-Careers/job/KSA-Senior-Cost-Control-Engineer/1377043957/",
       "applicationUrl": "https://careers.powerholding-intl.com/Estithmar-Careers/job/KSA-Senior-Cost-Control-Engineer/1377043957/",
       "sourceUrl": "https://www.careers.sa/en/jobs/senior-cost-control-engineer-elegancia-arabia-trading-3631dee5",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-22T13:46:31.940Z"
+      "expiresAt": "2026-12-22T19:30:01.324Z"
     },
     {
       "id": "careers-sa:senior-draftsman-elegancia-mechanical-engineering-company-s-p-c-6cb2770c",
@@ -242,14 +242,14 @@
       "city": "KSA",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-08T13:46:31.940Z",
+      "publishedAt": "2026-12-08T19:30:01.324Z",
       "source": "Careers.sa employer listing",
       "url": "https://careers.powerholding-intl.com/Estithmar-Careers/job/KSA-Senior-Draftsman/1377048857/",
       "applicationUrl": "https://careers.powerholding-intl.com/Estithmar-Careers/job/KSA-Senior-Draftsman/1377048857/",
       "sourceUrl": "https://www.careers.sa/en/jobs/senior-draftsman-elegancia-mechanical-engineering-company-s-p-c-6cb2770c",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-22T13:46:31.940Z"
+      "expiresAt": "2026-12-22T19:30:01.324Z"
     },
     {
       "id": "careers-sa:senior-draftsman-elegancia-mechanical-engineering-company-s-p-c-29d7fb71",
@@ -259,14 +259,14 @@
       "city": "KSA",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-08T13:46:31.940Z",
+      "publishedAt": "2026-12-08T19:30:01.324Z",
       "source": "Careers.sa employer listing",
       "url": "https://careers.powerholding-intl.com/Estithmar-Careers/job/KSA-Senior-Draftsman/1377048957/",
       "applicationUrl": "https://careers.powerholding-intl.com/Estithmar-Careers/job/KSA-Senior-Draftsman/1377048957/",
       "sourceUrl": "https://www.careers.sa/en/jobs/senior-draftsman-elegancia-mechanical-engineering-company-s-p-c-29d7fb71",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-22T13:46:31.940Z"
+      "expiresAt": "2026-12-22T19:30:01.324Z"
     },
     {
       "id": "careers-sa:senior-draftsman-elegancia-mechanical-engineering-company-s-p-c-bd37ba9a",
@@ -276,14 +276,14 @@
       "city": "KSA",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-08T13:46:31.940Z",
+      "publishedAt": "2026-12-08T19:30:01.324Z",
       "source": "Careers.sa employer listing",
       "url": "https://careers.powerholding-intl.com/Estithmar-Careers/job/KSA-Senior-Draftsman/1377049157/",
       "applicationUrl": "https://careers.powerholding-intl.com/Estithmar-Careers/job/KSA-Senior-Draftsman/1377049157/",
       "sourceUrl": "https://www.careers.sa/en/jobs/senior-draftsman-elegancia-mechanical-engineering-company-s-p-c-bd37ba9a",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-22T13:46:31.940Z"
+      "expiresAt": "2026-12-22T19:30:01.324Z"
     },
     {
       "id": "careers-sa:specialist-commercial-red-sea-global-3f9271ee",
@@ -293,14 +293,14 @@
       "city": "Specialist - Commercial at Red Sea Global",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-08T13:46:31.940Z",
+      "publishedAt": "2026-12-08T19:30:01.324Z",
       "source": "Careers.sa employer listing",
       "url": "https://careers.theredsea.sa/job/Specialist-Commercial/1368475223/",
       "applicationUrl": "https://careers.theredsea.sa/job/Specialist-Commercial/1368475223/",
       "sourceUrl": "https://www.careers.sa/en/jobs/specialist-commercial-red-sea-global-3f9271ee",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-22T13:46:31.940Z"
+      "expiresAt": "2026-12-22T19:30:01.324Z"
     },
     {
       "id": "careers-sa:p1-7884959-0-marriott-ksa-2668f2ed",
