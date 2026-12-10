@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-10T02:17:38.139Z",
+  "fetchedAt": "2026-12-10T08:40:53.072Z",
   "refreshedBy": "GitHub Actions six-hour jobs refresh",
   "sources": [
     {
@@ -38,14 +38,14 @@
       "city": "Riyadh",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-10T02:17:38.139Z",
+      "publishedAt": "2026-12-10T08:40:53.072Z",
       "source": "Careers.sa employer listing",
-      "url": "https://apply.workable.com/alwatania-information-systems/j/F0229E69C0/",
-      "applicationUrl": "https://apply.workable.com/alwatania-information-systems/j/F0229E69C0/",
+      "url": "https://www.careers.sa/en/jobs/senior-presales-engineer-solution-architect-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9-%D9%84%D8%A3%D9%86%D8%B8%D9%85%D8%A9-%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA-8fb78dc2",
+      "applicationUrl": "https://www.careers.sa/en/jobs/senior-presales-engineer-solution-architect-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9-%D9%84%D8%A3%D9%86%D8%B8%D9%85%D8%A9-%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA-8fb78dc2",
       "sourceUrl": "https://www.careers.sa/en/jobs/senior-presales-engineer-solution-architect-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9-%D9%84%D8%A3%D9%86%D8%B8%D9%85%D8%A9-%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA-8fb78dc2",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-24T02:17:38.139Z"
+      "expiresAt": "2026-12-24T08:40:53.072Z"
     },
     {
       "id": "careers-sa:surveyor-%D8%A3%D8%A8-%D8%A8%D9%84%D8%B3-7fca4fa9",
@@ -55,14 +55,14 @@
       "city": "Jeddah",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-10T02:17:38.139Z",
+      "publishedAt": "2026-12-10T08:40:53.072Z",
       "source": "Careers.sa employer listing",
-      "url": "https://apply.workable.com/applus/j/73E5A7D33B/",
-      "applicationUrl": "https://apply.workable.com/applus/j/73E5A7D33B/",
+      "url": "https://www.careers.sa/en/jobs/surveyor-%D8%A3%D8%A8-%D8%A8%D9%84%D8%B3-7fca4fa9",
+      "applicationUrl": "https://www.careers.sa/en/jobs/surveyor-%D8%A3%D8%A8-%D8%A8%D9%84%D8%B3-7fca4fa9",
       "sourceUrl": "https://www.careers.sa/en/jobs/surveyor-%D8%A3%D8%A8-%D8%A8%D9%84%D8%B3-7fca4fa9",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-24T02:17:38.139Z"
+      "expiresAt": "2026-12-24T08:40:53.072Z"
     },
     {
       "id": "careers-sa:marketing-specialist-jeddah-bayut-dubizzle-a9cea70d",
@@ -72,14 +72,14 @@
       "city": "Jeddah",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-10T02:17:38.139Z",
+      "publishedAt": "2026-12-10T08:40:53.072Z",
       "source": "Careers.sa employer listing",
-      "url": "https://apply.workable.com/bayutdubizzle/j/3A53F28D83/",
-      "applicationUrl": "https://apply.workable.com/bayutdubizzle/j/3A53F28D83/",
+      "url": "https://www.careers.sa/en/jobs/marketing-specialist-jeddah-bayut-dubizzle-a9cea70d",
+      "applicationUrl": "https://www.careers.sa/en/jobs/marketing-specialist-jeddah-bayut-dubizzle-a9cea70d",
       "sourceUrl": "https://www.careers.sa/en/jobs/marketing-specialist-jeddah-bayut-dubizzle-a9cea70d",
       "eligibility": "Saudi nationals",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-24T02:17:38.139Z"
+      "expiresAt": "2026-12-24T08:40:53.072Z"
     },
     {
       "id": "careers-sa:procurement-officer-saudi-only-bayut-dubizzle-389cb728",
@@ -89,14 +89,14 @@
       "city": "Riyadh",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-10T02:17:38.139Z",
+      "publishedAt": "2026-12-10T08:40:53.072Z",
       "source": "Careers.sa employer listing",
-      "url": "https://apply.workable.com/bayutdubizzle/j/85A4CF8362/",
-      "applicationUrl": "https://apply.workable.com/bayutdubizzle/j/85A4CF8362/",
+      "url": "https://www.careers.sa/en/jobs/procurement-officer-saudi-only-bayut-dubizzle-389cb728",
+      "applicationUrl": "https://www.careers.sa/en/jobs/procurement-officer-saudi-only-bayut-dubizzle-389cb728",
       "sourceUrl": "https://www.careers.sa/en/jobs/procurement-officer-saudi-only-bayut-dubizzle-389cb728",
       "eligibility": "Saudi nationals",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-24T02:17:38.139Z"
+      "expiresAt": "2026-12-24T08:40:53.072Z"
     },
     {
       "id": "careers-sa:transport-engineer-hanmiglobal-saudi-e5581f85",
@@ -106,14 +106,14 @@
       "city": "Riyadh",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-10T02:17:38.139Z",
+      "publishedAt": "2026-12-10T08:40:53.072Z",
       "source": "Careers.sa employer listing",
-      "url": "https://apply.workable.com/hanmiglobal-saudi/j/FD4BAC61A4/",
-      "applicationUrl": "https://apply.workable.com/hanmiglobal-saudi/j/FD4BAC61A4/",
+      "url": "https://www.careers.sa/en/jobs/transport-engineer-hanmiglobal-saudi-e5581f85",
+      "applicationUrl": "https://www.careers.sa/en/jobs/transport-engineer-hanmiglobal-saudi-e5581f85",
       "sourceUrl": "https://www.careers.sa/en/jobs/transport-engineer-hanmiglobal-saudi-e5581f85",
       "eligibility": "Saudi nationals",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-24T02:17:38.139Z"
+      "expiresAt": "2026-12-24T08:40:53.072Z"
     },
     {
       "id": "careers-sa:marketing-specialist-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B7%D8%B1-%D8%A7%D9%84%D8%A8%D9%82%D9%85%D9%8A-%D8%A7%D9%84%D9%82%D8%A7%D8%A8%D8%B6%D8%A9-8f5f181e",
@@ -123,14 +123,14 @@
       "city": "Dammam",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-10T02:17:38.139Z",
+      "publishedAt": "2026-12-10T08:40:53.072Z",
       "source": "Careers.sa employer listing",
-      "url": "https://apply.workable.com/matar-al-baqmi/j/DBF4813736/",
-      "applicationUrl": "https://apply.workable.com/matar-al-baqmi/j/DBF4813736/",
+      "url": "https://www.careers.sa/en/jobs/marketing-specialist-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B7%D8%B1-%D8%A7%D9%84%D8%A8%D9%82%D9%85%D9%8A-%D8%A7%D9%84%D9%82%D8%A7%D8%A8%D8%B6%D8%A9-8f5f181e",
+      "applicationUrl": "https://www.careers.sa/en/jobs/marketing-specialist-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B7%D8%B1-%D8%A7%D9%84%D8%A8%D9%82%D9%85%D9%8A-%D8%A7%D9%84%D9%82%D8%A7%D8%A8%D8%B6%D8%A9-8f5f181e",
       "sourceUrl": "https://www.careers.sa/en/jobs/marketing-specialist-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B7%D8%B1-%D8%A7%D9%84%D8%A8%D9%82%D9%85%D9%8A-%D8%A7%D9%84%D9%82%D8%A7%D8%A8%D8%B6%D8%A9-8f5f181e",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-24T02:17:38.139Z"
+      "expiresAt": "2026-12-24T08:40:53.072Z"
     },
     {
       "id": "careers-sa:expert-health-and-safety-qiddiya-dda69cca",
@@ -140,14 +140,14 @@
       "city": "Riyadh",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-10T02:17:38.139Z",
+      "publishedAt": "2026-12-10T08:40:53.072Z",
       "source": "Careers.sa employer listing",
-      "url": "https://apply.workable.com/qiddiya-investment-company-1/j/4639840700/",
-      "applicationUrl": "https://apply.workable.com/qiddiya-investment-company-1/j/4639840700/",
+      "url": "https://www.careers.sa/en/jobs/expert-health-and-safety-qiddiya-dda69cca",
+      "applicationUrl": "https://www.careers.sa/en/jobs/expert-health-and-safety-qiddiya-dda69cca",
       "sourceUrl": "https://www.careers.sa/en/jobs/expert-health-and-safety-qiddiya-dda69cca",
       "eligibility": "Saudi nationals",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-24T02:17:38.139Z"
+      "expiresAt": "2026-12-24T08:40:53.072Z"
     },
     {
       "id": "careers-sa:data-protection-officer-dpo-paylink-salla-11340d57",
@@ -157,14 +157,14 @@
       "city": "Al Khobar",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-10T02:17:38.139Z",
+      "publishedAt": "2026-12-10T08:40:53.072Z",
       "source": "Careers.sa employer listing",
-      "url": "https://apply.workable.com/salla/j/8AD90B7294/",
-      "applicationUrl": "https://apply.workable.com/salla/j/8AD90B7294/",
+      "url": "https://www.careers.sa/en/jobs/data-protection-officer-dpo-paylink-salla-11340d57",
+      "applicationUrl": "https://www.careers.sa/en/jobs/data-protection-officer-dpo-paylink-salla-11340d57",
       "sourceUrl": "https://www.careers.sa/en/jobs/data-protection-officer-dpo-paylink-salla-11340d57",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-24T02:17:38.139Z"
+      "expiresAt": "2026-12-24T08:40:53.072Z"
     },
     {
       "id": "yemenhr:5177",
