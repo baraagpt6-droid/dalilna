@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-10T19:57:15.745Z",
+  "fetchedAt": "2026-12-11T02:11:54.169Z",
   "refreshedBy": "GitHub Actions six-hour jobs refresh",
   "sources": [
     {
@@ -2853,23 +2853,6 @@
       "expiresAt": "2026-12-12T23:59:59.000Z"
     },
     {
-      "id": "yemenhr:5131",
-      "title": "Media Assistant",
-      "organization": "Muslim Hands",
-      "location": "Ma'rib, Yemen",
-      "city": "Ma'rib",
-      "country": "Yemen",
-      "countryCode": "YE",
-      "publishedAt": "2026-12-06T23:59:59.000Z",
-      "deadline": "10 ديسمبر 2026",
-      "source": "YemenHR public jobs channel",
-      "url": "https://yemenhr.com/jobs/media-assistant-muslim-hands-marib-5fedb815",
-      "applicationUrl": "https://yemenhr.com/jobs/media-assistant-muslim-hands-marib-5fedb815",
-      "sourceUrl": "https://t.me/hr_yemen/5131",
-      "summaryAr": "",
-      "expiresAt": "2026-12-10T23:59:59.000Z"
-    },
-    {
       "id": "yemenhr:5132",
       "title": "Program quality Manager",
       "organization": "Action Contre la Faim",
@@ -4230,23 +4213,6 @@
       "expiresAt": "2026-12-16T23:59:59.000Z"
     },
     {
-      "id": "yemenhr:5122",
-      "title": "Supply Chain Supervisor",
-      "organization": "MSF",
-      "location": "Aden, Yemen",
-      "city": "Aden",
-      "country": "Yemen",
-      "countryCode": "YE",
-      "publishedAt": "2026-12-03T23:59:59.000Z",
-      "deadline": "10 ديسمبر 2026",
-      "source": "YemenHR public jobs channel",
-      "url": "https://yemenhr.com/jobs/supply-chain-supervisor-msf-aden-a4772bcc",
-      "applicationUrl": "https://yemenhr.com/jobs/supply-chain-supervisor-msf-aden-a4772bcc",
-      "sourceUrl": "https://t.me/hr_yemen/5122",
-      "summaryAr": "",
-      "expiresAt": "2026-12-10T23:59:59.000Z"
-    },
-    {
       "id": "yemenhr:5123",
       "title": "Logistics and Supply Manager – Aden",
       "organization": "INTERSOS",
@@ -4296,23 +4262,6 @@
       "sourceUrl": "https://t.me/hr_yemen/5126",
       "summaryAr": "",
       "expiresAt": "2026-12-12T23:59:59.000Z"
-    },
-    {
-      "id": "yemenhr:5127",
-      "title": "Supply Chain Supervisor",
-      "organization": "Medecine Sans Frontiers",
-      "location": "عدن, Yemen",
-      "city": "عدن",
-      "country": "Yemen",
-      "countryCode": "YE",
-      "publishedAt": "2026-12-03T23:59:59.000Z",
-      "deadline": "10 ديسمبر 2026",
-      "source": "YemenHR public jobs channel",
-      "url": "https://eoi-ye.com/jobs/22164/",
-      "applicationUrl": "https://eoi-ye.com/jobs/22164/",
-      "sourceUrl": "https://t.me/hr_yemen/5127",
-      "summaryAr": "",
-      "expiresAt": "2026-12-10T23:59:59.000Z"
     },
     {
       "id": "careers-sa:operation-controller-specialist-%D8%AC%D8%A7%D9%87%D8%B2-c6016d8d",
@@ -4466,23 +4415,6 @@
       "sourceUrl": "https://t.me/hr_yemen/5111",
       "summaryAr": "",
       "expiresAt": "2026-12-16T23:59:59.000Z"
-    },
-    {
-      "id": "yemenhr:5114",
-      "title": "مشرف قسم تخصصي — الصحة والإغاثة",
-      "organization": "Direct Aid",
-      "location": "Sana'a, Yemen",
-      "city": "Sana'a",
-      "country": "Yemen",
-      "countryCode": "YE",
-      "publishedAt": "2026-12-02T23:59:59.000Z",
-      "deadline": "10 ديسمبر 2026",
-      "source": "YemenHR public jobs channel",
-      "url": "https://yemenhr.com/jobs/mshrf-ksm-tkhssy-alsh-oalaghath-direct-aid-sanaa-51e48a7c",
-      "applicationUrl": "https://yemenhr.com/jobs/mshrf-ksm-tkhssy-alsh-oalaghath-direct-aid-sanaa-51e48a7c",
-      "sourceUrl": "https://t.me/hr_yemen/5114",
-      "summaryAr": "",
-      "expiresAt": "2026-12-10T23:59:59.000Z"
     },
     {
       "id": "yemenhr:5119",
@@ -4891,40 +4823,6 @@
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
       "expiresAt": "2026-12-16T14:47:36.441Z"
-    },
-    {
-      "id": "yemenhr:5106",
-      "title": "مساعد محاسب",
-      "organization": "Direct Aid",
-      "location": "Aden, Yemen",
-      "city": "Aden",
-      "country": "Yemen",
-      "countryCode": "YE",
-      "publishedAt": "2026-12-01T23:59:59.000Z",
-      "deadline": "10 ديسمبر 2026",
-      "source": "YemenHR public jobs channel",
-      "url": "https://yemenhr.com/jobs/msaaad-mhasb-direct-aid-aden-cac6b8fb",
-      "applicationUrl": "https://yemenhr.com/jobs/msaaad-mhasb-direct-aid-aden-cac6b8fb",
-      "sourceUrl": "https://t.me/hr_yemen/5106",
-      "summaryAr": "",
-      "expiresAt": "2026-12-10T23:59:59.000Z"
-    },
-    {
-      "id": "yemenhr:5107",
-      "title": "مشرف قسم تخصصي — رعاية الأيتام",
-      "organization": "Direct Aid",
-      "location": "Sana'a, Yemen",
-      "city": "Sana'a",
-      "country": "Yemen",
-      "countryCode": "YE",
-      "publishedAt": "2026-12-01T23:59:59.000Z",
-      "deadline": "10 ديسمبر 2026",
-      "source": "YemenHR public jobs channel",
-      "url": "https://yemenhr.com/jobs/mshrf-ksm-tkhssy-raaay-alaytam-direct-aid-sanaa-833e9445",
-      "applicationUrl": "https://yemenhr.com/jobs/mshrf-ksm-tkhssy-raaay-alaytam-direct-aid-sanaa-833e9445",
-      "sourceUrl": "https://t.me/hr_yemen/5107",
-      "summaryAr": "",
-      "expiresAt": "2026-12-10T23:59:59.000Z"
     },
     {
       "id": "yemenhr:5110",
