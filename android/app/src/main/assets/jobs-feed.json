@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-12T08:09:35.704Z",
+  "fetchedAt": "2026-12-12T13:51:22.662Z",
   "refreshedBy": "GitHub Actions six-hour jobs refresh",
   "sources": [
     {
@@ -18,8 +18,9 @@
     {
       "name": "Careers.sa public listings",
       "url": "https://www.careers.sa/en",
-      "status": "ok",
-      "count": 20
+      "status": "unavailable",
+      "message": "HTTP 402",
+      "count": 0
     },
     {
       "name": "ReliefWeb Jobs API",
