@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-12T02:09:45.904Z",
+  "fetchedAt": "2026-12-12T08:09:35.704Z",
   "refreshedBy": "GitHub Actions six-hour jobs refresh",
   "sources": [
     {
@@ -38,14 +38,14 @@
       "city": "Jeddah ",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-12T02:09:45.904Z",
+      "publishedAt": "2026-12-12T08:09:35.704Z",
       "source": "Careers.sa employer listing",
       "url": "https://www.careers.sa/en/jobs/senior-registrar-psychiatry-bupa-arabia-0432c1a8",
       "applicationUrl": "https://www.careers.sa/en/jobs/senior-registrar-psychiatry-bupa-arabia-0432c1a8",
       "sourceUrl": "https://www.careers.sa/en/jobs/senior-registrar-psychiatry-bupa-arabia-0432c1a8",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-26T02:09:45.904Z"
+      "expiresAt": "2026-12-26T08:09:35.704Z"
     },
     {
       "id": "careers-sa:construction-manager-urbacon-saudi-company-c950ea3b",
@@ -55,14 +55,14 @@
       "city": "KSA",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-12T02:09:45.904Z",
+      "publishedAt": "2026-12-12T08:09:35.704Z",
       "source": "Careers.sa employer listing",
       "url": "https://www.careers.sa/en/jobs/construction-manager-urbacon-saudi-company-c950ea3b",
       "applicationUrl": "https://www.careers.sa/en/jobs/construction-manager-urbacon-saudi-company-c950ea3b",
       "sourceUrl": "https://www.careers.sa/en/jobs/construction-manager-urbacon-saudi-company-c950ea3b",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-26T02:09:45.904Z"
+      "expiresAt": "2026-12-26T08:09:35.704Z"
     },
     {
       "id": "careers-sa:cost-control-manager-urbacon-saudi-company-c3a992fb",
@@ -72,14 +72,14 @@
       "city": "KSA",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-12T02:09:45.904Z",
+      "publishedAt": "2026-12-12T08:09:35.704Z",
       "source": "Careers.sa employer listing",
       "url": "https://www.careers.sa/en/jobs/cost-control-manager-urbacon-saudi-company-c3a992fb",
       "applicationUrl": "https://www.careers.sa/en/jobs/cost-control-manager-urbacon-saudi-company-c3a992fb",
       "sourceUrl": "https://www.careers.sa/en/jobs/cost-control-manager-urbacon-saudi-company-c3a992fb",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-26T02:09:45.904Z"
+      "expiresAt": "2026-12-26T08:09:35.704Z"
     },
     {
       "id": "careers-sa:senior-project-engineer-urbacon-saudi-company-be5eb4f0",
@@ -89,14 +89,14 @@
       "city": "KSA",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-12T02:09:45.904Z",
+      "publishedAt": "2026-12-12T08:09:35.704Z",
       "source": "Careers.sa employer listing",
       "url": "https://www.careers.sa/en/jobs/senior-project-engineer-urbacon-saudi-company-be5eb4f0",
       "applicationUrl": "https://www.careers.sa/en/jobs/senior-project-engineer-urbacon-saudi-company-be5eb4f0",
       "sourceUrl": "https://www.careers.sa/en/jobs/senior-project-engineer-urbacon-saudi-company-be5eb4f0",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-26T02:09:45.904Z"
+      "expiresAt": "2026-12-26T08:09:35.704Z"
     },
     {
       "id": "careers-sa:senior-quantity-surveyor-urbacon-saudi-company-03c18743",
@@ -106,14 +106,14 @@
       "city": "KSA",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-12T02:09:45.904Z",
+      "publishedAt": "2026-12-12T08:09:35.704Z",
       "source": "Careers.sa employer listing",
       "url": "https://www.careers.sa/en/jobs/senior-quantity-surveyor-urbacon-saudi-company-03c18743",
       "applicationUrl": "https://www.careers.sa/en/jobs/senior-quantity-surveyor-urbacon-saudi-company-03c18743",
       "sourceUrl": "https://www.careers.sa/en/jobs/senior-quantity-surveyor-urbacon-saudi-company-03c18743",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-26T02:09:45.904Z"
+      "expiresAt": "2026-12-26T08:09:35.704Z"
     },
     {
       "id": "careers-sa:treasury-officer-urbacon-saudi-company-c51cbacf",
@@ -123,14 +123,14 @@
       "city": "KSA",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-12T02:09:45.904Z",
+      "publishedAt": "2026-12-12T08:09:35.704Z",
       "source": "Careers.sa employer listing",
       "url": "https://www.careers.sa/en/jobs/treasury-officer-urbacon-saudi-company-c51cbacf",
       "applicationUrl": "https://www.careers.sa/en/jobs/treasury-officer-urbacon-saudi-company-c51cbacf",
       "sourceUrl": "https://www.careers.sa/en/jobs/treasury-officer-urbacon-saudi-company-c51cbacf",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-26T02:09:45.904Z"
+      "expiresAt": "2026-12-26T08:09:35.704Z"
     },
     {
       "id": "careers-sa:coordinator-reception-and-retail-red-sea-global-6898501c",
@@ -140,14 +140,14 @@
       "city": "nator - Reception and Retail at Red Sea Global",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-12T02:09:45.904Z",
+      "publishedAt": "2026-12-12T08:09:35.704Z",
       "source": "Careers.sa employer listing",
       "url": "https://www.careers.sa/en/jobs/coordinator-reception-and-retail-red-sea-global-6898501c",
       "applicationUrl": "https://www.careers.sa/en/jobs/coordinator-reception-and-retail-red-sea-global-6898501c",
       "sourceUrl": "https://www.careers.sa/en/jobs/coordinator-reception-and-retail-red-sea-global-6898501c",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-26T02:09:45.904Z"
+      "expiresAt": "2026-12-26T08:09:35.704Z"
     },
     {
       "id": "careers-sa:assistant-manager-devco-standards-and-enablement-red-sea-global-a2d1b17e",
@@ -157,14 +157,14 @@
       "city": "Riyadh",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-12T02:09:45.904Z",
+      "publishedAt": "2026-12-12T08:09:35.704Z",
       "source": "Careers.sa employer listing",
       "url": "https://www.careers.sa/en/jobs/assistant-manager-devco-standards-and-enablement-red-sea-global-a2d1b17e",
       "applicationUrl": "https://www.careers.sa/en/jobs/assistant-manager-devco-standards-and-enablement-red-sea-global-a2d1b17e",
       "sourceUrl": "https://www.careers.sa/en/jobs/assistant-manager-devco-standards-and-enablement-red-sea-global-a2d1b17e",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-26T02:09:45.904Z"
+      "expiresAt": "2026-12-26T08:09:35.704Z"
     },
     {
       "id": "careers-sa:day-tool-pusher-ades-holding-company-b8068bff",
@@ -174,14 +174,14 @@
       "city": "Day Tool Pusher at ADES Holding Company",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-12T02:09:45.904Z",
+      "publishedAt": "2026-12-12T08:09:35.704Z",
       "source": "Careers.sa employer listing",
       "url": "https://www.careers.sa/en/jobs/day-tool-pusher-ades-holding-company-b8068bff",
       "applicationUrl": "https://www.careers.sa/en/jobs/day-tool-pusher-ades-holding-company-b8068bff",
       "sourceUrl": "https://www.careers.sa/en/jobs/day-tool-pusher-ades-holding-company-b8068bff",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-26T02:09:45.904Z"
+      "expiresAt": "2026-12-26T08:09:35.704Z"
     },
     {
       "id": "careers-sa:barge-engineer-ades-holding-company-39a27411",
@@ -191,14 +191,14 @@
       "city": "Barge Engineer at ADES Holding Company",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-12T02:09:45.904Z",
+      "publishedAt": "2026-12-12T08:09:35.704Z",
       "source": "Careers.sa employer listing",
       "url": "https://www.careers.sa/en/jobs/barge-engineer-ades-holding-company-39a27411",
       "applicationUrl": "https://www.careers.sa/en/jobs/barge-engineer-ades-holding-company-39a27411",
       "sourceUrl": "https://www.careers.sa/en/jobs/barge-engineer-ades-holding-company-39a27411",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-26T02:09:45.904Z"
+      "expiresAt": "2026-12-26T08:09:35.704Z"
     },
     {
       "id": "careers-sa:day-tool-pusher-ades-holding-company-a1a55660",
@@ -208,14 +208,14 @@
       "city": "Day Tool Pusher at ADES Holding Company",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-12T02:09:45.904Z",
+      "publishedAt": "2026-12-12T08:09:35.704Z",
       "source": "Careers.sa employer listing",
       "url": "https://www.careers.sa/en/jobs/day-tool-pusher-ades-holding-company-a1a55660",
       "applicationUrl": "https://www.careers.sa/en/jobs/day-tool-pusher-ades-holding-company-a1a55660",
       "sourceUrl": "https://www.careers.sa/en/jobs/day-tool-pusher-ades-holding-company-a1a55660",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-26T02:09:45.904Z"
+      "expiresAt": "2026-12-26T08:09:35.704Z"
     },
     {
       "id": "careers-sa:field-marketing-activation-manager-radisson-hotel-group-ksa-059d2eed",
@@ -225,14 +225,14 @@
       "city": "Saudi Arabia",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-12T02:09:45.904Z",
+      "publishedAt": "2026-12-12T08:09:35.704Z",
       "source": "Careers.sa employer listing",
       "url": "https://www.careers.sa/en/jobs/field-marketing-activation-manager-radisson-hotel-group-ksa-059d2eed",
       "applicationUrl": "https://www.careers.sa/en/jobs/field-marketing-activation-manager-radisson-hotel-group-ksa-059d2eed",
       "sourceUrl": "https://www.careers.sa/en/jobs/field-marketing-activation-manager-radisson-hotel-group-ksa-059d2eed",
       "eligibility": "Saudi nationals",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-26T02:09:45.904Z"
+      "expiresAt": "2026-12-26T08:09:35.704Z"
     },
     {
       "id": "careers-sa:sr-mechanical-inspectors-sgs-cc1516ce",
@@ -242,14 +242,14 @@
       "city": "Sr. Mechanical Inspectors at SGS",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-12T02:09:45.904Z",
+      "publishedAt": "2026-12-12T08:09:35.704Z",
       "source": "Careers.sa employer listing",
       "url": "https://www.careers.sa/en/jobs/sr-mechanical-inspectors-sgs-cc1516ce",
       "applicationUrl": "https://www.careers.sa/en/jobs/sr-mechanical-inspectors-sgs-cc1516ce",
       "sourceUrl": "https://www.careers.sa/en/jobs/sr-mechanical-inspectors-sgs-cc1516ce",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-26T02:09:45.904Z"
+      "expiresAt": "2026-12-26T08:09:35.704Z"
     },
     {
       "id": "careers-sa:pos-automation-engineer-alstom-8cba22e2",
@@ -259,14 +259,14 @@
       "city": "Riyadh",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-12T02:09:45.904Z",
+      "publishedAt": "2026-12-12T08:09:35.704Z",
       "source": "Careers.sa employer listing",
       "url": "https://www.careers.sa/en/jobs/pos-automation-engineer-alstom-8cba22e2",
       "applicationUrl": "https://www.careers.sa/en/jobs/pos-automation-engineer-alstom-8cba22e2",
       "sourceUrl": "https://www.careers.sa/en/jobs/pos-automation-engineer-alstom-8cba22e2",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-26T02:09:45.904Z"
+      "expiresAt": "2026-12-26T08:09:35.704Z"
     },
     {
       "id": "careers-sa:pos-automation-engineer-alstom-646d8f71",
@@ -276,14 +276,14 @@
       "city": "Riyadh",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-12T02:09:45.904Z",
+      "publishedAt": "2026-12-12T08:09:35.704Z",
       "source": "Careers.sa employer listing",
       "url": "https://www.careers.sa/en/jobs/pos-automation-engineer-alstom-646d8f71",
       "applicationUrl": "https://www.careers.sa/en/jobs/pos-automation-engineer-alstom-646d8f71",
       "sourceUrl": "https://www.careers.sa/en/jobs/pos-automation-engineer-alstom-646d8f71",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-26T02:09:45.904Z"
+      "expiresAt": "2026-12-26T08:09:35.704Z"
     },
     {
       "id": "careers-sa:riyadh-manager-project-alfanar-13561e06",
