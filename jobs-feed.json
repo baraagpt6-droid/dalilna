@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-13T08:31:03.163Z",
+  "fetchedAt": "2026-12-13T13:53:48.642Z",
   "refreshedBy": "GitHub Actions six-hour jobs refresh",
   "sources": [
     {
@@ -31,6 +31,91 @@
   ],
   "items": [
     {
+      "id": "yemenhr:5207",
+      "title": "Field Coordinator",
+      "organization": "SOUL for Development",
+      "location": "Aden, Yemen",
+      "city": "Aden",
+      "country": "Yemen",
+      "countryCode": "YE",
+      "publishedAt": "2026-12-13T23:59:59.000Z",
+      "deadline": "18 ديسمبر 2026",
+      "source": "YemenHR public jobs channel",
+      "url": "https://yemenhr.com/jobs/field-coordinator-soul-for-development-aden-043175ac",
+      "applicationUrl": "https://yemenhr.com/jobs/field-coordinator-soul-for-development-aden-043175ac",
+      "sourceUrl": "https://t.me/hr_yemen/5207",
+      "summaryAr": "",
+      "expiresAt": "2026-12-18T23:59:59.000Z"
+    },
+    {
+      "id": "yemenhr:5208",
+      "title": "PSS (MHPSS) Assistant",
+      "organization": "SOUL for Development",
+      "location": "Aden, Yemen",
+      "city": "Aden",
+      "country": "Yemen",
+      "countryCode": "YE",
+      "publishedAt": "2026-12-13T23:59:59.000Z",
+      "deadline": "18 ديسمبر 2026",
+      "source": "YemenHR public jobs channel",
+      "url": "https://yemenhr.com/jobs/pss-mhpss-assistant-soul-for-development-aden-d00cbadc",
+      "applicationUrl": "https://yemenhr.com/jobs/pss-mhpss-assistant-soul-for-development-aden-d00cbadc",
+      "sourceUrl": "https://t.me/hr_yemen/5208",
+      "summaryAr": "",
+      "expiresAt": "2026-12-18T23:59:59.000Z"
+    },
+    {
+      "id": "yemenhr:5209",
+      "title": "Wash Assistant",
+      "organization": "SOUL for Development",
+      "location": "Aden, Yemen",
+      "city": "Aden",
+      "country": "Yemen",
+      "countryCode": "YE",
+      "publishedAt": "2026-12-13T23:59:59.000Z",
+      "deadline": "18 ديسمبر 2026",
+      "source": "YemenHR public jobs channel",
+      "url": "https://yemenhr.com/jobs/wash-assistant-soul-for-development-aden-82d37348",
+      "applicationUrl": "https://yemenhr.com/jobs/wash-assistant-soul-for-development-aden-82d37348",
+      "sourceUrl": "https://t.me/hr_yemen/5209",
+      "summaryAr": "",
+      "expiresAt": "2026-12-18T23:59:59.000Z"
+    },
+    {
+      "id": "yemenhr:5210",
+      "title": "Deputy Health and Nutrition Project Manager",
+      "organization": "PUAMI",
+      "location": "Taiz, Yemen",
+      "city": "Taiz",
+      "country": "Yemen",
+      "countryCode": "YE",
+      "publishedAt": "2026-12-13T23:59:59.000Z",
+      "deadline": "24 ديسمبر 2026",
+      "source": "YemenHR public jobs channel",
+      "url": "https://yemenhr.com/jobs/deputy-health-and-nutrition-project-manager-puami-taiz-0fe35d31",
+      "applicationUrl": "https://yemenhr.com/jobs/deputy-health-and-nutrition-project-manager-puami-taiz-0fe35d31",
+      "sourceUrl": "https://t.me/hr_yemen/5210",
+      "summaryAr": "",
+      "expiresAt": "2026-12-24T23:59:59.000Z"
+    },
+    {
+      "id": "yemenhr:5211",
+      "title": "MEAL Assistant",
+      "organization": "PUAMI",
+      "location": "Taiz, Yemen",
+      "city": "Taiz",
+      "country": "Yemen",
+      "countryCode": "YE",
+      "publishedAt": "2026-12-13T23:59:59.000Z",
+      "deadline": "24 ديسمبر 2026",
+      "source": "YemenHR public jobs channel",
+      "url": "https://yemenhr.com/jobs/meal-assistant-puami-taiz-20670a0b",
+      "applicationUrl": "https://yemenhr.com/jobs/meal-assistant-puami-taiz-20670a0b",
+      "sourceUrl": "https://t.me/hr_yemen/5211",
+      "summaryAr": "",
+      "expiresAt": "2026-12-24T23:59:59.000Z"
+    },
+    {
       "id": "careers-sa:lead-bim-engineer-elegancia-mechanical-engineering-company-s-p-c-b3d85772",
       "title": "Lead BIM Engineer",
       "organization": "Elegancia Mechanical Engineering Company S.P.C    Elegancia Mechanical Engineering Company S.P.C",
@@ -38,14 +123,14 @@
       "city": "KSA",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-13T08:31:03.163Z",
+      "publishedAt": "2026-12-13T13:53:48.642Z",
       "source": "Careers.sa employer listing",
       "url": "https://www.careers.sa/en/jobs/lead-bim-engineer-elegancia-mechanical-engineering-company-s-p-c-b3d85772",
       "applicationUrl": "https://www.careers.sa/en/jobs/lead-bim-engineer-elegancia-mechanical-engineering-company-s-p-c-b3d85772",
       "sourceUrl": "https://www.careers.sa/en/jobs/lead-bim-engineer-elegancia-mechanical-engineering-company-s-p-c-b3d85772",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-27T08:31:03.163Z"
+      "expiresAt": "2026-12-27T13:53:48.642Z"
     },
     {
       "id": "careers-sa:senior-bim-draftsman-elegancia-mechanical-engineering-company-s-p-c-9b312f85",
@@ -55,14 +140,14 @@
       "city": "KSA",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-13T08:31:03.163Z",
+      "publishedAt": "2026-12-13T13:53:48.642Z",
       "source": "Careers.sa employer listing",
       "url": "https://www.careers.sa/en/jobs/senior-bim-draftsman-elegancia-mechanical-engineering-company-s-p-c-9b312f85",
       "applicationUrl": "https://www.careers.sa/en/jobs/senior-bim-draftsman-elegancia-mechanical-engineering-company-s-p-c-9b312f85",
       "sourceUrl": "https://www.careers.sa/en/jobs/senior-bim-draftsman-elegancia-mechanical-engineering-company-s-p-c-9b312f85",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-27T08:31:03.163Z"
+      "expiresAt": "2026-12-27T13:53:48.642Z"
     },
     {
       "id": "careers-sa:senior-bim-draftsman-elegancia-mechanical-engineering-company-s-p-c-20790b02",
@@ -72,14 +157,14 @@
       "city": "KSA",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-13T08:31:03.163Z",
+      "publishedAt": "2026-12-13T13:53:48.642Z",
       "source": "Careers.sa employer listing",
       "url": "https://www.careers.sa/en/jobs/senior-bim-draftsman-elegancia-mechanical-engineering-company-s-p-c-20790b02",
       "applicationUrl": "https://www.careers.sa/en/jobs/senior-bim-draftsman-elegancia-mechanical-engineering-company-s-p-c-20790b02",
       "sourceUrl": "https://www.careers.sa/en/jobs/senior-bim-draftsman-elegancia-mechanical-engineering-company-s-p-c-20790b02",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-27T08:31:03.163Z"
+      "expiresAt": "2026-12-27T13:53:48.642Z"
     },
     {
       "id": "careers-sa:senior-bim-engineer-elegancia-mechanical-engineering-company-s-p-c-ee30c307",
@@ -89,14 +174,14 @@
       "city": "KSA",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-13T08:31:03.163Z",
+      "publishedAt": "2026-12-13T13:53:48.642Z",
       "source": "Careers.sa employer listing",
       "url": "https://www.careers.sa/en/jobs/senior-bim-engineer-elegancia-mechanical-engineering-company-s-p-c-ee30c307",
       "applicationUrl": "https://www.careers.sa/en/jobs/senior-bim-engineer-elegancia-mechanical-engineering-company-s-p-c-ee30c307",
       "sourceUrl": "https://www.careers.sa/en/jobs/senior-bim-engineer-elegancia-mechanical-engineering-company-s-p-c-ee30c307",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-27T08:31:03.163Z"
+      "expiresAt": "2026-12-27T13:53:48.642Z"
     },
     {
       "id": "careers-sa:senior-bim-engineer-elegancia-mechanical-engineering-company-s-p-c-fa9c969d",
@@ -106,14 +191,14 @@
       "city": "KSA",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-13T08:31:03.163Z",
+      "publishedAt": "2026-12-13T13:53:48.642Z",
       "source": "Careers.sa employer listing",
       "url": "https://www.careers.sa/en/jobs/senior-bim-engineer-elegancia-mechanical-engineering-company-s-p-c-fa9c969d",
       "applicationUrl": "https://www.careers.sa/en/jobs/senior-bim-engineer-elegancia-mechanical-engineering-company-s-p-c-fa9c969d",
       "sourceUrl": "https://www.careers.sa/en/jobs/senior-bim-engineer-elegancia-mechanical-engineering-company-s-p-c-fa9c969d",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-27T08:31:03.163Z"
+      "expiresAt": "2026-12-27T13:53:48.642Z"
     },
     {
       "id": "careers-sa:senior-bim-engineer-elegancia-mechanical-engineering-company-s-p-c-7053a276",
@@ -123,14 +208,14 @@
       "city": "KSA",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-13T08:31:03.163Z",
+      "publishedAt": "2026-12-13T13:53:48.642Z",
       "source": "Careers.sa employer listing",
       "url": "https://www.careers.sa/en/jobs/senior-bim-engineer-elegancia-mechanical-engineering-company-s-p-c-7053a276",
       "applicationUrl": "https://www.careers.sa/en/jobs/senior-bim-engineer-elegancia-mechanical-engineering-company-s-p-c-7053a276",
       "sourceUrl": "https://www.careers.sa/en/jobs/senior-bim-engineer-elegancia-mechanical-engineering-company-s-p-c-7053a276",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-27T08:31:03.163Z"
+      "expiresAt": "2026-12-27T13:53:48.642Z"
     },
     {
       "id": "careers-sa:senior-draftsman-elegancia-mechanical-engineering-company-s-p-c-932eaec8",
@@ -140,14 +225,14 @@
       "city": "KSA",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-13T08:31:03.163Z",
+      "publishedAt": "2026-12-13T13:53:48.642Z",
       "source": "Careers.sa employer listing",
       "url": "https://www.careers.sa/en/jobs/senior-draftsman-elegancia-mechanical-engineering-company-s-p-c-932eaec8",
       "applicationUrl": "https://www.careers.sa/en/jobs/senior-draftsman-elegancia-mechanical-engineering-company-s-p-c-932eaec8",
       "sourceUrl": "https://www.careers.sa/en/jobs/senior-draftsman-elegancia-mechanical-engineering-company-s-p-c-932eaec8",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-27T08:31:03.163Z"
+      "expiresAt": "2026-12-27T13:53:48.642Z"
     },
     {
       "id": "careers-sa:senior-draftsman-elegancia-mechanical-engineering-company-s-p-c-d1f5f33e",
@@ -157,14 +242,14 @@
       "city": "KSA",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-13T08:31:03.163Z",
+      "publishedAt": "2026-12-13T13:53:48.642Z",
       "source": "Careers.sa employer listing",
       "url": "https://www.careers.sa/en/jobs/senior-draftsman-elegancia-mechanical-engineering-company-s-p-c-d1f5f33e",
       "applicationUrl": "https://www.careers.sa/en/jobs/senior-draftsman-elegancia-mechanical-engineering-company-s-p-c-d1f5f33e",
       "sourceUrl": "https://www.careers.sa/en/jobs/senior-draftsman-elegancia-mechanical-engineering-company-s-p-c-d1f5f33e",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-27T08:31:03.163Z"
+      "expiresAt": "2026-12-27T13:53:48.642Z"
     },
     {
       "id": "careers-sa:senior-draftsman-elegancia-mechanical-engineering-company-s-p-c-c8ecd850",
@@ -174,14 +259,14 @@
       "city": "KSA",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-13T08:31:03.163Z",
+      "publishedAt": "2026-12-13T13:53:48.642Z",
       "source": "Careers.sa employer listing",
       "url": "https://www.careers.sa/en/jobs/senior-draftsman-elegancia-mechanical-engineering-company-s-p-c-c8ecd850",
       "applicationUrl": "https://www.careers.sa/en/jobs/senior-draftsman-elegancia-mechanical-engineering-company-s-p-c-c8ecd850",
       "sourceUrl": "https://www.careers.sa/en/jobs/senior-draftsman-elegancia-mechanical-engineering-company-s-p-c-c8ecd850",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-27T08:31:03.163Z"
+      "expiresAt": "2026-12-27T13:53:48.642Z"
     },
     {
       "id": "careers-sa:senior-mep-engineer-elegancia-mechanical-engineering-company-s-p-c-203433cc",
@@ -191,14 +276,14 @@
       "city": "KSA",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-13T08:31:03.163Z",
+      "publishedAt": "2026-12-13T13:53:48.642Z",
       "source": "Careers.sa employer listing",
       "url": "https://www.careers.sa/en/jobs/senior-mep-engineer-elegancia-mechanical-engineering-company-s-p-c-203433cc",
       "applicationUrl": "https://www.careers.sa/en/jobs/senior-mep-engineer-elegancia-mechanical-engineering-company-s-p-c-203433cc",
       "sourceUrl": "https://www.careers.sa/en/jobs/senior-mep-engineer-elegancia-mechanical-engineering-company-s-p-c-203433cc",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-27T08:31:03.163Z"
+      "expiresAt": "2026-12-27T13:53:48.642Z"
     },
     {
       "id": "careers-sa:construction-manager-urbacon-saudi-company-24709896",
@@ -208,14 +293,14 @@
       "city": "KSA",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-13T08:31:03.163Z",
+      "publishedAt": "2026-12-13T13:53:48.642Z",
       "source": "Careers.sa employer listing",
       "url": "https://www.careers.sa/en/jobs/construction-manager-urbacon-saudi-company-24709896",
       "applicationUrl": "https://www.careers.sa/en/jobs/construction-manager-urbacon-saudi-company-24709896",
       "sourceUrl": "https://www.careers.sa/en/jobs/construction-manager-urbacon-saudi-company-24709896",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-27T08:31:03.163Z"
+      "expiresAt": "2026-12-27T13:53:48.642Z"
     },
     {
       "id": "careers-sa:senior-manager-logistics-systems-red-sea-global-225ed596",
@@ -225,14 +310,14 @@
       "city": "Riyadh",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-13T08:31:03.163Z",
+      "publishedAt": "2026-12-13T13:53:48.642Z",
       "source": "Careers.sa employer listing",
       "url": "https://www.careers.sa/en/jobs/senior-manager-logistics-systems-red-sea-global-225ed596",
       "applicationUrl": "https://www.careers.sa/en/jobs/senior-manager-logistics-systems-red-sea-global-225ed596",
       "sourceUrl": "https://www.careers.sa/en/jobs/senior-manager-logistics-systems-red-sea-global-225ed596",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-27T08:31:03.163Z"
+      "expiresAt": "2026-12-27T13:53:48.642Z"
     },
     {
       "id": "careers-sa:loss-prevention-engineer-smp-opportunity-with-saudi-aramco-srg-com-sa-ef6445f0",
@@ -242,14 +327,14 @@
       "city": "Based in Dammam",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-13T08:31:03.163Z",
+      "publishedAt": "2026-12-13T13:53:48.642Z",
       "source": "Careers.sa employer listing",
       "url": "https://www.careers.sa/en/jobs/loss-prevention-engineer-smp-opportunity-with-saudi-aramco-srg-com-sa-ef6445f0",
       "applicationUrl": "https://www.careers.sa/en/jobs/loss-prevention-engineer-smp-opportunity-with-saudi-aramco-srg-com-sa-ef6445f0",
       "sourceUrl": "https://www.careers.sa/en/jobs/loss-prevention-engineer-smp-opportunity-with-saudi-aramco-srg-com-sa-ef6445f0",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-27T08:31:03.163Z"
+      "expiresAt": "2026-12-27T13:53:48.642Z"
     },
     {
       "id": "careers-sa:associate-engineer-electrical-smp-opportunity-with-saudi-aramco-srg-co-16246925",
@@ -259,14 +344,14 @@
       "city": "Based in Dammam",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-13T08:31:03.163Z",
+      "publishedAt": "2026-12-13T13:53:48.642Z",
       "source": "Careers.sa employer listing",
       "url": "https://www.careers.sa/en/jobs/associate-engineer-electrical-smp-opportunity-with-saudi-aramco-srg-co-16246925",
       "applicationUrl": "https://www.careers.sa/en/jobs/associate-engineer-electrical-smp-opportunity-with-saudi-aramco-srg-co-16246925",
       "sourceUrl": "https://www.careers.sa/en/jobs/associate-engineer-electrical-smp-opportunity-with-saudi-aramco-srg-co-16246925",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-27T08:31:03.163Z"
+      "expiresAt": "2026-12-27T13:53:48.642Z"
     },
     {
       "id": "careers-sa:contracts-advisor-smp-opportunity-with-saudi-aramco-srg-com-sa-dc30e3f2",
@@ -276,14 +361,14 @@
       "city": "Based in Dammam",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-13T08:31:03.163Z",
+      "publishedAt": "2026-12-13T13:53:48.642Z",
       "source": "Careers.sa employer listing",
       "url": "https://www.careers.sa/en/jobs/contracts-advisor-smp-opportunity-with-saudi-aramco-srg-com-sa-dc30e3f2",
       "applicationUrl": "https://www.careers.sa/en/jobs/contracts-advisor-smp-opportunity-with-saudi-aramco-srg-com-sa-dc30e3f2",
       "sourceUrl": "https://www.careers.sa/en/jobs/contracts-advisor-smp-opportunity-with-saudi-aramco-srg-com-sa-dc30e3f2",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-27T08:31:03.163Z"
+      "expiresAt": "2026-12-27T13:53:48.642Z"
     },
     {
       "id": "careers-sa:chemical-engineer-smp-opportunity-with-saudi-aramco-srg-com-sa-db30e25f",
@@ -293,14 +378,14 @@
       "city": "Based in Dammam",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-13T08:31:03.163Z",
+      "publishedAt": "2026-12-13T13:53:48.642Z",
       "source": "Careers.sa employer listing",
       "url": "https://www.careers.sa/en/jobs/chemical-engineer-smp-opportunity-with-saudi-aramco-srg-com-sa-db30e25f",
       "applicationUrl": "https://www.careers.sa/en/jobs/chemical-engineer-smp-opportunity-with-saudi-aramco-srg-com-sa-db30e25f",
       "sourceUrl": "https://www.careers.sa/en/jobs/chemical-engineer-smp-opportunity-with-saudi-aramco-srg-com-sa-db30e25f",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-27T08:31:03.163Z"
+      "expiresAt": "2026-12-27T13:53:48.642Z"
     },
     {
       "id": "careers-sa:business-system-analyst-smp-opportunity-with-saudi-aramco-srg-com-sa-e530f21d",
@@ -310,14 +395,14 @@
       "city": "Based in Dammam",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-13T08:31:03.163Z",
+      "publishedAt": "2026-12-13T13:53:48.642Z",
       "source": "Careers.sa employer listing",
       "url": "https://www.careers.sa/en/jobs/business-system-analyst-smp-opportunity-with-saudi-aramco-srg-com-sa-e530f21d",
       "applicationUrl": "https://www.careers.sa/en/jobs/business-system-analyst-smp-opportunity-with-saudi-aramco-srg-com-sa-e530f21d",
       "sourceUrl": "https://www.careers.sa/en/jobs/business-system-analyst-smp-opportunity-with-saudi-aramco-srg-com-sa-e530f21d",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-27T08:31:03.163Z"
+      "expiresAt": "2026-12-27T13:53:48.642Z"
     },
     {
       "id": "careers-sa:manager-contract-management-%D9%85%D8%B9%D8%A7%D8%AF%D9%86-c9f2823e",
@@ -327,14 +412,14 @@
       "city": "Riyadh",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-13T08:31:03.163Z",
+      "publishedAt": "2026-12-13T13:53:48.642Z",
       "source": "Careers.sa employer listing",
       "url": "https://www.careers.sa/en/jobs/manager-contract-management-%D9%85%D8%B9%D8%A7%D8%AF%D9%86-c9f2823e",
       "applicationUrl": "https://www.careers.sa/en/jobs/manager-contract-management-%D9%85%D8%B9%D8%A7%D8%AF%D9%86-c9f2823e",
       "sourceUrl": "https://www.careers.sa/en/jobs/manager-contract-management-%D9%85%D8%B9%D8%A7%D8%AF%D9%86-c9f2823e",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-27T08:31:03.163Z"
+      "expiresAt": "2026-12-27T13:53:48.642Z"
     },
     {
       "id": "careers-sa:manager-contract-management-%D9%85%D8%B9%D8%A7%D8%AF%D9%86-375e7f80",
@@ -344,14 +429,14 @@
       "city": "Riyadh",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-13T08:31:03.163Z",
+      "publishedAt": "2026-12-13T13:53:48.642Z",
       "source": "Careers.sa employer listing",
       "url": "https://www.careers.sa/en/jobs/manager-contract-management-%D9%85%D8%B9%D8%A7%D8%AF%D9%86-375e7f80",
       "applicationUrl": "https://www.careers.sa/en/jobs/manager-contract-management-%D9%85%D8%B9%D8%A7%D8%AF%D9%86-375e7f80",
       "sourceUrl": "https://www.careers.sa/en/jobs/manager-contract-management-%D9%85%D8%B9%D8%A7%D8%AF%D9%86-375e7f80",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-27T08:31:03.163Z"
+      "expiresAt": "2026-12-27T13:53:48.642Z"
     },
     {
       "id": "careers-sa:en-reservation-agent-saudi-only-accor-ksa-f0db399c",
@@ -361,14 +446,14 @@
       "city": "Saudi Arabia",
       "country": "Saudi Arabia",
       "countryCode": "SA",
-      "publishedAt": "2026-12-13T08:31:03.163Z",
+      "publishedAt": "2026-12-13T13:53:48.642Z",
       "source": "Careers.sa employer listing",
       "url": "https://www.careers.sa/en/jobs/en-reservation-agent-saudi-only-accor-ksa-f0db399c",
       "applicationUrl": "https://www.careers.sa/en/jobs/en-reservation-agent-saudi-only-accor-ksa-f0db399c",
       "sourceUrl": "https://www.careers.sa/en/jobs/en-reservation-agent-saudi-only-accor-ksa-f0db399c",
       "eligibility": "Saudi nationals",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-27T08:31:03.163Z"
+      "expiresAt": "2026-12-27T13:53:48.642Z"
     },
     {
       "id": "yemenhr:5206",
@@ -5042,91 +5127,6 @@
       "applicationUrl": "https://bmc.zohorecruit.com/jobs/Careers/621371000031717278/First-Aid-Specialist",
       "sourceUrl": "https://www.careers.sa/en/jobs/first-aid-specialist-batterjee-medical-college-e4c63d73",
       "eligibility": "",
-      "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-16T14:47:36.441Z"
-    },
-    {
-      "id": "careers-sa:administrative-assistant-academic-officer-batterjee-medical-college-ccd87d06",
-      "title": "Administrative Assistant - Academic Officer",
-      "organization": "Batterjee Medical College    Batterjee Medical College",
-      "location": "Jeddah, Saudi Arabia",
-      "city": "Jeddah",
-      "country": "Saudi Arabia",
-      "countryCode": "SA",
-      "publishedAt": "2026-12-02T00:00:00.000Z",
-      "source": "Careers.sa employer listing",
-      "url": "https://bmc.zohorecruit.com/jobs/Careers/621371000038814112/Administrative-Assistant-Academic-Officer",
-      "applicationUrl": "https://bmc.zohorecruit.com/jobs/Careers/621371000038814112/Administrative-Assistant-Academic-Officer",
-      "sourceUrl": "https://www.careers.sa/en/jobs/administrative-assistant-academic-officer-batterjee-medical-college-ccd87d06",
-      "eligibility": "",
-      "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-16T14:47:36.441Z"
-    },
-    {
-      "id": "careers-sa:dhahran-welding-engineer-intern-east-34516-technipfmc-410f4e7f",
-      "title": "Dhahran Welding Engineer Intern East",
-      "organization": "TechnipFMC    TechnipFMC",
-      "location": "Dhahran, Saudi Arabia",
-      "city": "Dhahran",
-      "country": "Saudi Arabia",
-      "countryCode": "SA",
-      "publishedAt": "2026-12-02T00:00:00.000Z",
-      "source": "Careers.sa employer listing",
-      "url": "https://careers.technipfmc.com/job/Dhahran-Welding-Engineer-Intern-East-34516/1455075200/",
-      "applicationUrl": "https://careers.technipfmc.com/job/Dhahran-Welding-Engineer-Intern-East-34516/1455075200/",
-      "sourceUrl": "https://www.careers.sa/en/jobs/dhahran-welding-engineer-intern-east-34516-technipfmc-410f4e7f",
-      "eligibility": "",
-      "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-16T14:47:36.441Z"
-    },
-    {
-      "id": "careers-sa:riyadh-principal-%D8%B9%D9%84%D9%85-0856b035",
-      "title": "Riyadh Principal",
-      "organization": "علم    علم",
-      "location": "Riyadh, Saudi Arabia",
-      "city": "Riyadh",
-      "country": "Saudi Arabia",
-      "countryCode": "SA",
-      "publishedAt": "2026-12-02T00:00:00.000Z",
-      "source": "Careers.sa employer listing",
-      "url": "https://career.elm.sa/elm/job/Riyadh-Principal/1379017357/",
-      "applicationUrl": "https://career.elm.sa/elm/job/Riyadh-Principal/1379017357/",
-      "sourceUrl": "https://www.careers.sa/en/jobs/riyadh-principal-%D8%B9%D9%84%D9%85-0856b035",
-      "eligibility": "",
-      "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-16T14:47:36.441Z"
-    },
-    {
-      "id": "careers-sa:riyadh-engineer-project-southern-region-alfanar-486dd15a",
-      "title": "Riyadh ENGINEER, PROJECT (Southern Region)",
-      "organization": "Alfanar    Alfanar",
-      "location": "Riyadh, Saudi Arabia",
-      "city": "Riyadh",
-      "country": "Saudi Arabia",
-      "countryCode": "SA",
-      "publishedAt": "2026-12-02T00:00:00.000Z",
-      "source": "Careers.sa employer listing",
-      "url": "https://jobs.alfanar.com/alfanar/job/Riyadh-ENGINEER%2C-PROJECT-%28Southern-Region%29/1462426233/",
-      "applicationUrl": "https://jobs.alfanar.com/alfanar/job/Riyadh-ENGINEER%2C-PROJECT-%28Southern-Region%29/1462426233/",
-      "sourceUrl": "https://www.careers.sa/en/jobs/riyadh-engineer-project-southern-region-alfanar-486dd15a",
-      "eligibility": "",
-      "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-16T14:47:36.441Z"
-    },
-    {
-      "id": "careers-sa:assistant-catering-manager-kempinski-31a27e72",
-      "title": "Assistant Catering Manager",
-      "organization": "Kempinski    Kempinski",
-      "location": "Assistant Catering Manager at Kempinski, Saudi Arabia",
-      "city": "Assistant Catering Manager at Kempinski",
-      "country": "Saudi Arabia",
-      "countryCode": "SA",
-      "publishedAt": "2026-12-02T00:00:00.000Z",
-      "source": "Careers.sa employer listing",
-      "url": "https://kempinski.pinpointhq.com/en/postings/e1d5eac5-7dc0-40c7-89b7-6ddb0a524db2",
-      "applicationUrl": "https://kempinski.pinpointhq.com/en/postings/e1d5eac5-7dc0-40c7-89b7-6ddb0a524db2",
-      "sourceUrl": "https://www.careers.sa/en/jobs/assistant-catering-manager-kempinski-31a27e72",
-      "eligibility": "Saudi nationals",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
       "expiresAt": "2026-12-16T14:47:36.441Z"
     }
