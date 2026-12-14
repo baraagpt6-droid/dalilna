@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-13T19:43:07.604Z",
+  "fetchedAt": "2026-12-14T09:02:07.860Z",
   "refreshedBy": "GitHub Actions six-hour jobs refresh",
   "sources": [
     {
@@ -30,6 +30,23 @@
     }
   ],
   "items": [
+    {
+      "id": "yemenhr:5215",
+      "title": "Security Systems & Network Engineer",
+      "organization": "ATG Group",
+      "location": "Aden, Yemen",
+      "city": "Aden",
+      "country": "Yemen",
+      "countryCode": "YE",
+      "publishedAt": "2026-12-14T23:59:59.000Z",
+      "deadline": "30 ديسمبر 2026",
+      "source": "YemenHR public jobs channel",
+      "url": "https://yemenhr.com/jobs/security-systems-network-engineer-atg-group-aden-8c29b3f7",
+      "applicationUrl": "https://yemenhr.com/jobs/security-systems-network-engineer-atg-group-aden-8c29b3f7",
+      "sourceUrl": "https://t.me/hr_yemen/5215",
+      "summaryAr": "",
+      "expiresAt": "2026-12-30T23:59:59.000Z"
+    },
     {
       "id": "yemenhr:5207",
       "title": "Field Coordinator",
@@ -2683,6 +2700,23 @@
       "expiresAt": "2026-12-14T23:59:59.000Z"
     },
     {
+      "id": "yemenhr:5216",
+      "title": "Head of Sub-Base",
+      "organization": "PERMIERE URGENCE",
+      "location": "حضرموت, Yemen",
+      "city": "حضرموت",
+      "country": "Yemen",
+      "countryCode": "YE",
+      "publishedAt": "2026-12-08T23:59:59.000Z",
+      "deadline": "21 ديسمبر 2026",
+      "source": "YemenHR public jobs channel",
+      "url": "https://eoi-ye.com/jobs/22210/",
+      "applicationUrl": "https://eoi-ye.com/jobs/22210/",
+      "sourceUrl": "https://t.me/hr_yemen/5216",
+      "summaryAr": "",
+      "expiresAt": "2026-12-21T23:59:59.000Z"
+    },
+    {
       "id": "careers-sa:p1-7884959-0-marriott-ksa-2668f2ed",
       "title": "Director of Sales Distribution",
       "organization": "Marriott (KSA)    Marriott (KSA)",
@@ -5092,40 +5126,6 @@
       "url": "https://careers.midisgroup.com/job/Riyadh-Sales-Manager/733457922/",
       "applicationUrl": "https://careers.midisgroup.com/job/Riyadh-Sales-Manager/733457922/",
       "sourceUrl": "https://www.careers.sa/en/jobs/riyadh-sales-manager-midis-group-1493c08c",
-      "eligibility": "",
-      "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-18T19:38:24.113Z"
-    },
-    {
-      "id": "careers-sa:riyadh-senior-specialist-compliance-midis-group-c2730bdd",
-      "title": "Riyadh Senior Specialist Compliance",
-      "organization": "Midis Group    Midis Group",
-      "location": "Saudi Arabia",
-      "city": "Saudi Arabia",
-      "country": "Saudi Arabia",
-      "countryCode": "SA",
-      "publishedAt": "2026-12-04T00:00:00.000Z",
-      "source": "Careers.sa employer listing",
-      "url": "https://careers.midisgroup.com/job/Riyadh-Senior-Specialist-Compliance/733683322/",
-      "applicationUrl": "https://careers.midisgroup.com/job/Riyadh-Senior-Specialist-Compliance/733683322/",
-      "sourceUrl": "https://www.careers.sa/en/jobs/riyadh-senior-specialist-compliance-midis-group-c2730bdd",
-      "eligibility": "",
-      "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
-      "expiresAt": "2026-12-18T19:38:24.113Z"
-    },
-    {
-      "id": "careers-sa:riyadh-senior-specialist-internal-audit-midis-group-2f28b575",
-      "title": "Riyadh Senior Specialist Internal Audit",
-      "organization": "Midis Group    Midis Group",
-      "location": "Saudi Arabia",
-      "city": "Saudi Arabia",
-      "country": "Saudi Arabia",
-      "countryCode": "SA",
-      "publishedAt": "2026-12-04T00:00:00.000Z",
-      "source": "Careers.sa employer listing",
-      "url": "https://careers.midisgroup.com/job/Riyadh-Senior-Specialist-Internal-Audit/733418122/",
-      "applicationUrl": "https://careers.midisgroup.com/job/Riyadh-Senior-Specialist-Internal-Audit/733418122/",
-      "sourceUrl": "https://www.careers.sa/en/jobs/riyadh-senior-specialist-internal-audit-midis-group-2f28b575",
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
       "expiresAt": "2026-12-18T19:38:24.113Z"
