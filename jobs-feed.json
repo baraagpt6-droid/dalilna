@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-17T01:29:01.906Z",
+  "fetchedAt": "2026-12-17T13:28:16.181Z",
   "refreshedBy": "GitHub Actions six-hour jobs refresh",
   "sources": [
     {
@@ -18,8 +18,9 @@
     {
       "name": "Careers.sa public listings",
       "url": "https://www.careers.sa/en",
-      "status": "ok",
-      "count": 20
+      "status": "unavailable",
+      "message": "HTTP 429",
+      "count": 0
     },
     {
       "name": "ReliefWeb Jobs API",
@@ -30,6 +31,40 @@
     }
   ],
   "items": [
+    {
+      "id": "yemenhr:5250",
+      "title": "مدير مبيعات",
+      "organization": "Confidential",
+      "location": "Multiple Cities, Yemen",
+      "city": "Multiple Cities",
+      "country": "Yemen",
+      "countryCode": "YE",
+      "publishedAt": "2026-12-17T23:59:59.000Z",
+      "deadline": "17 يناير 2027",
+      "source": "YemenHR public jobs channel",
+      "url": "https://yemenhr.com/jobs/mdyr-mbyaaat-confidential-multiple-cities-db06c908",
+      "applicationUrl": "https://yemenhr.com/jobs/mdyr-mbyaaat-confidential-multiple-cities-db06c908",
+      "sourceUrl": "https://t.me/hr_yemen/5250",
+      "summaryAr": "1. إعداد الخطط والموازنات التقديرية الخاصة بنشاط المبيعات وعلى مستوى كافة المراكز البيعية وذلك في ضوء توجيهات الإدارة العل... ━━━━━━━━━━━━━━━━━━━━ #YemenHR | #أخرى ━━━━━━━ قناة وظائف اليمن https://t.me/hr_yemen ━━━━━━━ تابعونا على لينكد إن 💼 ━━━━━━━ نتمنى لكم التوفيق! ❤️",
+      "expiresAt": "2027-01-17T23:59:59.000Z"
+    },
+    {
+      "id": "yemenhr:5251",
+      "title": "CBI Project Officer (CMWG Co-Chair, RRM Co-Lead and Cash Technical Advisor), category A",
+      "organization": "International Organization for Migration",
+      "location": "غير محدد, Yemen",
+      "city": "غير محدد",
+      "country": "Yemen",
+      "countryCode": "YE",
+      "publishedAt": "2026-12-17T23:59:59.000Z",
+      "deadline": "27 ديسمبر 2026",
+      "source": "YemenHR public jobs channel",
+      "url": "https://www.unjobnet.org/jobs/detail/iom-cbi-project-officer-cmwg-cochair-rrm-colead-and-cash-technical-advisor-categ-91578666",
+      "applicationUrl": "https://www.unjobnet.org/jobs/detail/iom-cbi-project-officer-cmwg-cochair-rrm-colead-and-cash-technical-advisor-categ-91578666",
+      "sourceUrl": "https://t.me/hr_yemen/5251",
+      "summaryAr": "",
+      "expiresAt": "2026-12-27T23:59:59.000Z"
+    },
     {
       "id": "careers-sa:asset-protection-associate-abdul-latif-jameel-bffdd5e6",
       "title": "Asset Protection Associate",
@@ -5093,40 +5128,6 @@
       "url": "https://yemenhr.com/jobs/data-entry-vision-hope-hajjah-44ebeb9e",
       "applicationUrl": "https://yemenhr.com/jobs/data-entry-vision-hope-hajjah-44ebeb9e",
       "sourceUrl": "https://t.me/hr_yemen/5150",
-      "summaryAr": "",
-      "expiresAt": "2026-12-22T23:59:59.000Z"
-    },
-    {
-      "id": "yemenhr:5151",
-      "title": "Hygiene Promoter",
-      "organization": "Vision Hope",
-      "location": "Hajjah, Yemen",
-      "city": "Hajjah",
-      "country": "Yemen",
-      "countryCode": "YE",
-      "publishedAt": "2026-12-07T23:59:59.000Z",
-      "deadline": "22 ديسمبر 2026",
-      "source": "YemenHR public jobs channel",
-      "url": "https://yemenhr.com/jobs/hygiene-promoter-vision-hope-hajjah-67a1a7d0",
-      "applicationUrl": "https://yemenhr.com/jobs/hygiene-promoter-vision-hope-hajjah-67a1a7d0",
-      "sourceUrl": "https://t.me/hr_yemen/5151",
-      "summaryAr": "",
-      "expiresAt": "2026-12-22T23:59:59.000Z"
-    },
-    {
-      "id": "yemenhr:5152",
-      "title": "Project Officer",
-      "organization": "Vision Hope",
-      "location": "Hajjah, Yemen",
-      "city": "Hajjah",
-      "country": "Yemen",
-      "countryCode": "YE",
-      "publishedAt": "2026-12-07T23:59:59.000Z",
-      "deadline": "22 ديسمبر 2026",
-      "source": "YemenHR public jobs channel",
-      "url": "https://yemenhr.com/jobs/project-officer-vision-hope-hajjah-f51c14b7",
-      "applicationUrl": "https://yemenhr.com/jobs/project-officer-vision-hope-hajjah-f51c14b7",
-      "sourceUrl": "https://t.me/hr_yemen/5152",
       "summaryAr": "",
       "expiresAt": "2026-12-22T23:59:59.000Z"
     }
