@@ -13,14 +13,14 @@
     "Foursquare Open Places (optional portal export)"
   ],
   "generatedAt": "2026-11-23T00:00:00Z",
-  "catalogGeneratedAt": "2026-12-17T06:45:37.447178+00:00",
+  "catalogGeneratedAt": "2026-12-17T12:41:43.083366+00:00",
   "sourceCounts": {
     "OpenStreetMap": 17064,
     "Overture Maps": 15998,
     "Foursquare Open Places (via Overture)": 24
   },
-  "osmDatasetSource": "BBBike Yemen OSM mirror (fallback)",
-  "updatedAt": "2026-12-17T06:45:38.819637+00:00",
+  "osmDatasetSource": "Geofabrik latest Yemen extract",
+  "updatedAt": "2026-12-17T12:41:44.739473+00:00",
   "marketPriceGuideVersion": 1,
   "marketPriceGuideUpdatedAt": "2026-11-23",
   "androidSigningMode": "persistent",
