@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-17T13:28:16.181Z",
+  "fetchedAt": "2026-12-18T01:30:01.177Z",
   "refreshedBy": "GitHub Actions six-hour jobs refresh",
   "sources": [
     {
@@ -4382,40 +4382,6 @@
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
       "expiresAt": "2026-12-23T19:33:11.314Z"
-    },
-    {
-      "id": "yemenhr:5159",
-      "title": "Site Coordinator – (FSAC & WASH Project)",
-      "organization": "LMMPO",
-      "location": "Dhamar, Yemen",
-      "city": "Dhamar",
-      "country": "Yemen",
-      "countryCode": "YE",
-      "publishedAt": "2026-12-08T23:59:59.000Z",
-      "deadline": "17 ديسمبر 2026",
-      "source": "YemenHR public jobs channel",
-      "url": "https://yemenhr.com/jobs/site-coordinator-fsac-wash-project-lmmpo-dhamar-54ee492f",
-      "applicationUrl": "https://yemenhr.com/jobs/site-coordinator-fsac-wash-project-lmmpo-dhamar-54ee492f",
-      "sourceUrl": "https://t.me/hr_yemen/5159",
-      "summaryAr": "",
-      "expiresAt": "2026-12-17T23:59:59.000Z"
-    },
-    {
-      "id": "yemenhr:5160",
-      "title": "Administrative Assistant – (FSAC & WASH Project)",
-      "organization": "LMMPO",
-      "location": "Dhamar, Yemen",
-      "city": "Dhamar",
-      "country": "Yemen",
-      "countryCode": "YE",
-      "publishedAt": "2026-12-08T23:59:59.000Z",
-      "deadline": "17 ديسمبر 2026",
-      "source": "YemenHR public jobs channel",
-      "url": "https://yemenhr.com/jobs/administrative-assistant-fsac-wash-project-lmmpo-dhamar-627e9ca3",
-      "applicationUrl": "https://yemenhr.com/jobs/administrative-assistant-fsac-wash-project-lmmpo-dhamar-627e9ca3",
-      "sourceUrl": "https://t.me/hr_yemen/5160",
-      "summaryAr": "",
-      "expiresAt": "2026-12-17T23:59:59.000Z"
     },
     {
       "id": "yemenhr:5161",
