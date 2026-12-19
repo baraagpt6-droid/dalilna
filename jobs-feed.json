@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-19T01:28:56.562Z",
+  "fetchedAt": "2026-12-19T19:05:42.699Z",
   "refreshedBy": "GitHub Actions six-hour jobs refresh",
   "sources": [
     {
@@ -31,6 +31,23 @@
     }
   ],
   "items": [
+    {
+      "id": "yemenhr:5252",
+      "title": "مشرف عمليات الشحن والخدمات اللوجستية",
+      "organization": "WEPS",
+      "location": "Sana'a, Yemen",
+      "city": "Sana'a",
+      "country": "Yemen",
+      "countryCode": "YE",
+      "publishedAt": "2026-12-19T23:59:59.000Z",
+      "deadline": "16 يناير 2027",
+      "source": "YemenHR public jobs channel",
+      "url": "https://yemenhr.com/jobs/mshrf-aamlyat-alshhn-oalkhdmat-allogsty-weps-sanaa-a9e1d02f",
+      "applicationUrl": "https://yemenhr.com/jobs/mshrf-aamlyat-alshhn-oalkhdmat-allogsty-weps-sanaa-a9e1d02f",
+      "sourceUrl": "https://t.me/hr_yemen/5252",
+      "summaryAr": "",
+      "expiresAt": "2027-01-16T23:59:59.000Z"
+    },
     {
       "id": "yemenhr:5250",
       "title": "مدير مبيعات",
