@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-19T19:05:42.699Z",
+  "fetchedAt": "2026-12-20T01:24:17.866Z",
   "refreshedBy": "GitHub Actions six-hour jobs refresh",
   "sources": [
     {
@@ -4163,23 +4163,6 @@
       "expiresAt": "2026-12-24T23:59:59.000Z"
     },
     {
-      "id": "yemenhr:5162",
-      "title": "M&E Officer – (FSAC & WASH Project)",
-      "organization": "LMMPO",
-      "location": "Dhamar, Yemen",
-      "city": "Dhamar",
-      "country": "Yemen",
-      "countryCode": "YE",
-      "publishedAt": "2026-12-08T23:59:59.000Z",
-      "deadline": "19 ديسمبر 2026",
-      "source": "YemenHR public jobs channel",
-      "url": "https://yemenhr.com/jobs/me-officer-fsac-wash-project-lmmpo-dhamar-c611acd1",
-      "applicationUrl": "https://yemenhr.com/jobs/me-officer-fsac-wash-project-lmmpo-dhamar-c611acd1",
-      "sourceUrl": "https://t.me/hr_yemen/5162",
-      "summaryAr": "",
-      "expiresAt": "2026-12-19T23:59:59.000Z"
-    },
-    {
       "id": "yemenhr:5169",
       "title": "Information Management Technical Assistant",
       "organization": "NRC",
@@ -4195,23 +4178,6 @@
       "sourceUrl": "https://t.me/hr_yemen/5169",
       "summaryAr": "",
       "expiresAt": "2026-12-21T23:59:59.000Z"
-    },
-    {
-      "id": "yemenhr:5170",
-      "title": "Complaints and Feedback Focal Point – (FSAC & WASH Project)",
-      "organization": "LMMPO",
-      "location": "Dhamar, Yemen",
-      "city": "Dhamar",
-      "country": "Yemen",
-      "countryCode": "YE",
-      "publishedAt": "2026-12-08T23:59:59.000Z",
-      "deadline": "19 ديسمبر 2026",
-      "source": "YemenHR public jobs channel",
-      "url": "https://yemenhr.com/jobs/complaints-and-feedback-focal-point-fsac-wash-project-lmmpo-dhamar-fef06877",
-      "applicationUrl": "https://yemenhr.com/jobs/complaints-and-feedback-focal-point-fsac-wash-project-lmmpo-dhamar-fef06877",
-      "sourceUrl": "https://t.me/hr_yemen/5170",
-      "summaryAr": "",
-      "expiresAt": "2026-12-19T23:59:59.000Z"
     },
     {
       "id": "yemenhr:5171",
@@ -4620,23 +4586,6 @@
       "eligibility": "",
       "summary": "(self.__next_s=self.__next_s||[]).push([0,{\"type\":\"application/ld+json\",\"children\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"كاريرز\\\",\\\"alternateName\\\":[\\\"Careers\\\",\\\"careers.sa\\\"],\\\"url\\\":\\\"https://www.careers.sa\\\",\\\"logo\\\":\\\"https://www.careers.sa/icon-512.png\\\",\\\"description\\\":\\\"وكيلك المهني يفحص وظائف الشركات التي توظّف في السعودية من مصادرها الرسمية كل يوم، ويقارنها بخبرتك، ويرتّب أقرب الفرص لك، ويخبرك عند ظهور وظيفة تستحق وقتك.\\\",\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"url\\\":\\\"https://www.careers.sa/contact\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"areaServed\\\":\\\"SA\\\",\\\"availableLanguage\\\":[\\\"Arabic\\\",\\\"English\\\"]}}\",\"id\":\"organization-jsonld\"}])",
       "expiresAt": "2026-12-23T08:26:51.809Z"
-    },
-    {
-      "id": "yemenhr:5136",
-      "title": "Risk and Compliance Officer",
-      "organization": "CRS",
-      "location": "Yemen, Yemen",
-      "city": "Yemen",
-      "country": "Yemen",
-      "countryCode": "YE",
-      "publishedAt": "2026-12-07T23:59:59.000Z",
-      "deadline": "19 ديسمبر 2026",
-      "source": "YemenHR public jobs channel",
-      "url": "https://yemenhr.com/jobs/risk-and-compliance-officer-crs-yemen-c751b5cd",
-      "applicationUrl": "https://yemenhr.com/jobs/risk-and-compliance-officer-crs-yemen-c751b5cd",
-      "sourceUrl": "https://t.me/hr_yemen/5136",
-      "summaryAr": "",
-      "expiresAt": "2026-12-19T23:59:59.000Z"
     },
     {
       "id": "yemenhr:5137",
