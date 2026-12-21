@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-21T05:59:30.600Z",
+  "fetchedAt": "2026-12-21T15:54:53.221Z",
   "refreshedBy": "GitHub Actions six-hour jobs refresh",
   "sources": [
     {
@@ -31,6 +31,40 @@
     }
   ],
   "items": [
+    {
+      "id": "yemenhr:5273",
+      "title": "Physiotherapy Specialist",
+      "organization": "IRVD",
+      "location": "Sayoun, Yemen",
+      "city": "Sayoun",
+      "country": "Yemen",
+      "countryCode": "YE",
+      "publishedAt": "2026-12-21T23:59:59.000Z",
+      "deadline": "27 ديسمبر 2026",
+      "source": "YemenHR public jobs channel",
+      "url": "https://yemenhr.com/jobs/physiotherapy-specialist-irvd-sayoun-87d89703",
+      "applicationUrl": "https://yemenhr.com/jobs/physiotherapy-specialist-irvd-sayoun-87d89703",
+      "sourceUrl": "https://t.me/hr_yemen/5273",
+      "summaryAr": "",
+      "expiresAt": "2026-12-27T23:59:59.000Z"
+    },
+    {
+      "id": "yemenhr:5274",
+      "title": "Project Assistant",
+      "organization": "Amideast",
+      "location": "Aden, Yemen",
+      "city": "Aden",
+      "country": "Yemen",
+      "countryCode": "YE",
+      "publishedAt": "2026-12-21T23:59:59.000Z",
+      "deadline": "30 ديسمبر 2026",
+      "source": "YemenHR public jobs channel",
+      "url": "https://yemenhr.com/jobs/project-assistant-amideast-aden-7b23b609",
+      "applicationUrl": "https://yemenhr.com/jobs/project-assistant-amideast-aden-7b23b609",
+      "sourceUrl": "https://t.me/hr_yemen/5274",
+      "summaryAr": "",
+      "expiresAt": "2026-12-30T23:59:59.000Z"
+    },
     {
       "id": "yemenhr:5254",
       "title": "مشرف مبيعات",
