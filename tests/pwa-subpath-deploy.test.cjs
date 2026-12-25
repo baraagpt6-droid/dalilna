@@ -46,6 +46,18 @@ test("GitHub Pages injects and validates a configured Firebase Web app before pu
   assert.ok(workflow.includes("test -s _site/firebase-config.js"));
 });
 
+test("GitHub Pages post-deploy smoke test validates the signed 3.2.4 / 4129902 release", () => {
+  assert.ok(workflow.includes('version.webVersion !== "3.2.4"'));
+  assert.ok(workflow.includes('version.version !== "3.2.4"'));
+  assert.ok(workflow.includes('version.androidVersion !== "3.2.4"'));
+  assert.ok(workflow.includes("Number(version.versionCode) !== 4129902"));
+  assert.ok(workflow.includes("Number(version.androidVersionCode) !== 4129902"));
+  assert.ok(workflow.includes('pwaManifest.version !== "3.2.4"'));
+  assert.ok(workflow.includes('content="3.2.4"'));
+  assert.ok(workflow.includes("v3.2.4-account-deletion-data-safety"));
+  assert.doesNotMatch(workflow, /version\.webVersion !== "3\.1\.0"|content="3\.1\.0"|v3\.1\.0-offline-first3/);
+});
+
 test("local static build keeps offline data, category mapping and WOFF2 font files", () => {
   assert.match(staticBuild, /"offline-data\.js"/);
   assert.match(staticBuild, /"category-mapping\.json"/);
