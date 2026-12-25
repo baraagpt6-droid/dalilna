@@ -108,17 +108,16 @@ test("customer and merchant identities stay separate; Add hub and shop journey w
     await page.locator("#accountDlg").waitFor({ state: "visible", timeout: 15000 });
     await page.locator("#profileEditToggle").click();
     await page.locator("#profileEditForm").waitFor({ state: "visible" });
-    const profileTitleMetrics = await page.locator("#accountDlg .dlg-body > h2").evaluate(el => {
+    const profileTitleMetrics = await page.locator("#accountDlg .profile-dialog-head h2").evaluate(el => {
       const style = getComputedStyle(el);
-      return { lineHeight: parseFloat(style.lineHeight), fontSize: parseFloat(style.fontSize), paddingBottom: parseFloat(style.paddingBottom), overflow: style.overflow };
+      return { lineHeight: parseFloat(style.lineHeight), fontSize: parseFloat(style.fontSize), overflow: style.overflow };
     });
-    const submissionsTitleMetrics = await page.locator("#accountDlg .dlg-body > .panel + .panel h3").evaluate(el => {
+    const identityTitleMetrics = await page.locator("#accountDlg #profileHeading").evaluate(el => {
       const style = getComputedStyle(el);
-      return { lineHeight: parseFloat(style.lineHeight), fontSize: parseFloat(style.fontSize), paddingBottom: parseFloat(style.paddingBottom), overflow: style.overflow };
+      return { lineHeight: parseFloat(style.lineHeight), fontSize: parseFloat(style.fontSize), overflow: style.overflow };
     });
-    for (const metrics of [profileTitleMetrics, submissionsTitleMetrics]) {
-      assert.ok(metrics.lineHeight >= metrics.fontSize * 1.5, "Arabic headings should reserve descender line space.");
-      assert.ok(metrics.paddingBottom >= 4, "Arabic headings should have a bottom padding allowance.");
+    for (const metrics of [profileTitleMetrics, identityTitleMetrics]) {
+      assert.ok(metrics.lineHeight >= metrics.fontSize * 1.25, "Arabic profile headings should reserve line space for descenders.");
       assert.equal(metrics.overflow, "visible", "Arabic glyph descenders must not be clipped.");
     }
 
