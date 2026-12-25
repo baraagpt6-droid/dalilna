@@ -48,6 +48,7 @@ jobs:
           gradle-version: "8.11.1"
 
       - name: Configure required persistent Android signing key
+        if: ${{ github.event_name != 'pull_request' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -107,6 +108,38 @@ jobs:
           console.log("Firebase Web runtime config generated; values suppressed.");
           NODE
 
+      - name: Configure the Firebase Android client for signed Release
+        if: ${{ github.event_name != 'pull_request' }}
+        env:
+          DALILNA_GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.DALILNA_GOOGLE_SERVICES_JSON_BASE64 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "${DALILNA_GOOGLE_SERVICES_JSON_BASE64:-}" ]]; then
+            echo "::error::Missing required GitHub Actions secret: DALILNA_GOOGLE_SERVICES_JSON_BASE64"
+            exit 1
+          fi
+          CONFIG_FILE=android/app/google-services.json
+          printf '%s' "$DALILNA_GOOGLE_SERVICES_JSON_BASE64" | base64 --decode > "$CONFIG_FILE"
+          test -s "$CONFIG_FILE"
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          const config = JSON.parse(fs.readFileSync("android/app/google-services.json", "utf8"));
+          if (config.project_info?.project_id !== "dalilna-yemen-app") {
+            throw new Error("Android Firebase configuration does not belong to Dalilna Yemen.");
+          }
+          const androidClient = config.client?.find(client =>
+            client.client_info?.android_client_info?.package_name === "ye.dalilna.app"
+          );
+          if (!androidClient) {
+            throw new Error("Android Firebase configuration does not contain ye.dalilna.app.");
+          }
+          if (!androidClient.oauth_client?.some(client => Number(client.client_type) === 3)) {
+            throw new Error("Android Firebase configuration is missing the Web OAuth client.");
+          }
+          console.log("Firebase Android client validated for signed Release; values suppressed.");
+          NODE
+
       - name: Build compressed national Yemen search index
         run: python3 scripts/build_search_index_light.py --catalog-dir regional-catalog --output regional-catalog/search_index_light.json
 
@@ -162,6 +195,7 @@ jobs:
         run: npm test
 
       - name: Validate production AdMob identifiers
+        if: ${{ github.event_name != 'pull_request' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -170,9 +204,11 @@ jobs:
           echo "Production AdMob identifiers validated."
 
       - name: Build signed Release APK and AAB
+        if: ${{ github.event_name != 'pull_request' }}
         run: gradle --no-daemon :android:app:assembleRelease :android:app:bundleRelease
 
       - name: Verify signed AAB and APK
+        if: ${{ github.event_name != 'pull_request' }}
         env:
           EXPECTED_VERSION_NAME: ${{ steps.release-version.outputs.version }}
           EXPECTED_VERSION_CODE: ${{ steps.release-version.outputs.version_code }}
@@ -227,6 +263,7 @@ jobs:
           echo "Signed AAB and APK verified; certificate fingerprints saved for Play Console comparison. No publishing actions were run."
 
       - name: Upload signed build artifacts only
+        if: ${{ github.event_name != 'pull_request' }}
         uses: actions/upload-artifact@v4
         with:
           name: dalilna-${{ steps.release-version.outputs.version }}-${{ steps.release-version.outputs.version_code }}-build-only-${{ github.run_number }}

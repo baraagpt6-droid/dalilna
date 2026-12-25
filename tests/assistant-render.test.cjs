@@ -32,7 +32,7 @@ test("PWA and Android route cloud assistant requests to Render with a Vercel fal
   const root = path.resolve(__dirname, "..");
   const web = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const android = fs.readFileSync(path.join(root, "android/app/src/main/assets/index.html"), "utf8");
-  const normalizedWeb = web.replace("auth-support.js?v=3.2.4-webview-google-guard1", "auth-support.js?v=3.2.4-account-deletion");
+  const normalizedWeb = web.replace("auth-support.js?v=3.2.5-native-google-credential-manager1", "auth-support.js?v=3.2.4-account-deletion");
   assert.ok(web === android || normalizedWeb === android, "Android CI may contain either the untouched local shell or its temporary PWA-synced copy.");
   assert.match(web, /https:\/\/dalilna-live\.onrender\.com\/api\/assistant/);
   assert.match(web, /https:\/\/dalilna-oavk\.vercel\.app\/api\/assistant/);

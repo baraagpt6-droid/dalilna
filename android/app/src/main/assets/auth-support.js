@@ -204,6 +204,46 @@
         typeof config[key] === "string" && config[key].trim().length > 0
       ));
   }
+  const GOOGLE_NATIVE_UPDATE_REQUIRED_MESSAGE =
+    "تسجيل الدخول عبر Google داخل التطبيق يتطلب تحديث التطبيق القادم. يمكنك حالياً الدخول أو إنشاء حساب بالبريد الإلكتروني وكلمة المرور.";
+
+  async function signInWithNativeGoogleIdToken(cloudAuth, firebaseAuthNamespace, idToken) {
+    const token = typeof idToken === "string" ? idToken : "";
+    if (!token.trim()) throw new Error("auth/no-user-credential");
+
+    const googleProvider = firebaseAuthNamespace?.GoogleAuthProvider;
+    if (!googleProvider || typeof googleProvider.credential !== "function") {
+      throw new Error("firebase-google-provider-unavailable");
+    }
+    if (!cloudAuth || typeof cloudAuth.signInWithCredential !== "function") {
+      throw new Error("firebase-auth-unavailable");
+    }
+
+    const credential = googleProvider.credential(token);
+    const result = await cloudAuth.signInWithCredential(credential);
+    if (!result?.user) throw new Error("auth/no-user-credential");
+    return result.user;
+  }
+
+  async function startGoogleAuthentication(root, cloudAuth, provider, onUnsupportedNative) {
+    const nativeBridge = root?.DalilnaNative;
+    if (nativeBridge) {
+      if (typeof nativeBridge.startGoogleSignIn !== "function") {
+        if (typeof onUnsupportedNative === "function") {
+          onUnsupportedNative(GOOGLE_NATIVE_UPDATE_REQUIRED_MESSAGE);
+        }
+        return { mode: "native-unavailable" };
+      }
+      await nativeBridge.startGoogleSignIn();
+      return { mode: "native" };
+    }
+
+    const result = await cloudAuth.signInWithPopup(provider);
+    if (!result?.user) {
+      throw new Error("auth/no-user-credential");
+    }
+    return { mode: "web", user: result.user };
+  }
 
   function shouldShowWelcome(options) {
     const state = options || {};
@@ -337,6 +377,7 @@
     let authMode = "login";
     let welcomeTimer = 0;
     let accountDraftTimer = 0;
+    let nativeGooglePending = false;
 
     const toast = message => {
       let node = $("#smartUpgradeToast");
@@ -352,6 +393,21 @@
       node.classList.add("is-visible");
       root.clearTimeout(node._authTimer);
       node._authTimer = root.setTimeout(() => node.classList.remove("is-visible"), 3000);
+    };
+
+    const googleStatus = $("#authGoogleStatus");
+    const showGoogleStatus = (message, state = "info") => {
+      const text = String(message || "").trim();
+      if (!googleStatus) {
+        if (text) toast(text);
+        return;
+      }
+      googleStatus.textContent = text;
+      googleStatus.dataset.state = state;
+      googleStatus.hidden = !text;
+      if (text && typeof googleStatus.scrollIntoView === "function") {
+        googleStatus.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
     };
 
     let firebaseAuth = null;
@@ -613,16 +669,63 @@
         "auth/weak-password": "اختر كلمة مرور من 8 أحرف على الأقل.",
         "auth/network-request-failed": "تعذر الاتصال بخدمة الحسابات. تحقق من الإنترنت.",
         "auth/popup-closed-by-user": "أُغلقت نافذة Google قبل اكتمال تسجيل الدخول.",
-        "auth/popup-blocked": "منع المتصفح نافذة Google المنبثقة. اسمح بالنوافذ المنبثقة لهذا الموقع ثم أعد المحاولة.",
+        "auth/popup-blocked": "حظر المتصفح نافذة Google. اسمح بالنوافذ المنبثقة لهذا الموقع، أو عطّل Shields ومانع التتبع وقيود الخصوصية له، ثم أعد المحاولة. يمكنك أيضاً الدخول بالبريد وكلمة المرور.",
         "auth/cancelled-popup-request": "أُلغيت نافذة تسجيل Google السابقة. أعد المحاولة.",
-        "auth/operation-not-supported-in-this-environment": "هذا المتصفح لا يدعم نافذة تسجيل Google. افتح دليلنا في متصفح Brave أو Chrome مباشرة ثم أعد المحاولة.",
-        "auth/web-storage-unsupported": "تعذر الوصول إلى تخزين المتصفح اللازم لتسجيل Google. افتح التطبيق في متصفح كامل ثم أعد المحاولة.",
+        "auth/operation-not-supported-in-this-environment": "هذا المتصفح أو وضع التصفح الحالي لا يدعم نافذة Google. افتح الموقع في متصفح عادي مع السماح بالنوافذ المنبثقة، أو استخدم البريد وكلمة المرور.",
+        "auth/web-storage-unsupported": "منع المتصفح تخزين بيانات الموقع اللازمة لتسجيل Google. اسمح بملفات الارتباط وبيانات الموقع لهذا النطاق وخفف قيود الخصوصية له، أو استخدم البريد وكلمة المرور.",
         "auth/no-user-credential": "لم يرجع Google بيانات الحساب. أغلق نافذة التسجيل ثم أعد المحاولة.",
         "auth/unauthorized-domain": "هذا النطاق غير مضاف إلى النطاقات المسموح بها في Firebase.",
         "auth/operation-not-allowed": "فعّل مزود تسجيل الدخول المطلوب في Firebase Authentication."
       };
       return messages[error?.code] || "تعذر إكمال المصادقة. حاول مرة أخرى.";
     }
+
+    function clearNativeGoogleCredentialState() {
+      try {
+        const nativeBridge = root.DalilnaNative;
+        if (nativeBridge && typeof nativeBridge.clearGoogleCredentialState === "function") {
+          nativeBridge.clearGoogleCredentialState();
+        }
+      } catch (_) { }
+    }
+
+    function reportNativeGoogleError(message) {
+      nativeGooglePending = false;
+      const button = $("#authGoogleButton");
+      if (button) button.disabled = false;
+      showGoogleStatus(
+        String(message || "تعذر تسجيل الدخول عبر Google. أعد المحاولة أو استخدم البريد وكلمة المرور."),
+        "error"
+      );
+    }
+
+    async function acceptNativeGoogleIdToken(idToken) {
+      const token = typeof idToken === "string" ? idToken : "";
+      if (!token.trim()) {
+        reportNativeGoogleError("لم يُرجع Google رمز التحقق المطلوب. أعد اختيار الحساب.");
+        return false;
+      }
+
+      try {
+        const auth = await getFirebaseAuth();
+        if (!auth) throw new Error("firebase-auth-unavailable");
+        await firebasePersistenceReady;
+        const user = await signInWithNativeGoogleIdToken(auth, root.firebase?.auth, token);
+        completeProviderSession(user);
+        showGoogleStatus("");
+        return true;
+      } catch (error) {
+        reportNativeGoogleError(firebaseErrorMessage(error));
+        return false;
+      } finally {
+        nativeGooglePending = false;
+        const button = $("#authGoogleButton");
+        if (button) button.disabled = false;
+      }
+    }
+
+    root.DalilnaAuthSupport.acceptNativeGoogleIdToken = acceptNativeGoogleIdToken;
+    root.DalilnaAuthSupport.reportNativeGoogleError = reportNativeGoogleError;
 
     function signOutProvider() {
       signingOut = true;
@@ -631,6 +734,7 @@
       markWelcomeChoice("guest");
       const finish = () => {
         clearProviderSessionStorage(root);
+        clearNativeGoogleCredentialState();
         applyProviderProfile(null);
         signingOut = false;
         toast("تم تسجيل الخروج. أنت الآن تتصفح كزائر.");
@@ -709,6 +813,7 @@
         }
         await deleteFirebaseAccount(user, reauthenticateFirebaseUser);
         clearProviderSessionStorage(root);
+        clearNativeGoogleCredentialState();
         markWelcomeChoice("guest");
         applyProviderProfile(null);
         closeDialog($("#accountDlg"));
@@ -1050,15 +1155,16 @@
 
     $("#authGoogleButton")?.addEventListener("click", async () => {
       if (root.navigator.onLine === false) {
-        toast("تسجيل Google لأول مرة يحتاج اتصالاً بالإنترنت. يمكنك التصفح كزائر فوراً.");
+        showGoogleStatus("تسجيل Google يحتاج اتصالاً بالإنترنت. يمكنك استخدام البريد وكلمة المرور أو التصفح كزائر.", "error");
         return;
       }
       const button = $("#authGoogleButton");
       if (button) button.disabled = true;
+      showGoogleStatus("جارٍ تجهيز تسجيل الدخول عبر Google…", "loading");
       try {
         const cloudAuth = await getFirebaseAuth();
         if (!cloudAuth) {
-          toast("خدمة Google غير مهيأة حالياً. يمكنك استخدام الحساب المحلي أو التصفح كزائر.");
+          showGoogleStatus("خدمة Google غير مهيأة حالياً. تحقق من الاتصال وإعداد Firebase، أو استخدم البريد وكلمة المرور.", "error");
           return;
         }
         await firebasePersistenceReady;
@@ -1066,15 +1172,27 @@
         provider.addScope("email");
         provider.addScope("profile");
         provider.setCustomParameters({ prompt: "select_account" });
-        const result = await cloudAuth.signInWithPopup(provider);
-        if (!result?.user) {
-          throw new Error("auth/no-user-credential");
+        nativeGooglePending = Boolean(
+          root.DalilnaNative && typeof root.DalilnaNative.startGoogleSignIn === "function"
+        );
+        const authentication = await startGoogleAuthentication(
+          root,
+          cloudAuth,
+          provider,
+          message => showGoogleStatus(message, "error")
+        );
+        if (authentication.mode === "web") {
+          completeProviderSession(authentication.user);
+          showGoogleStatus("");
+        } else if (authentication.mode === "native") {
+          showGoogleStatus("جارٍ فتح اختيار حساب Google على الجهاز…", "loading");
+        } else {
+          nativeGooglePending = false;
         }
-        completeProviderSession(result.user);
       } catch (error) {
-        toast(firebaseErrorMessage(error));
+        reportNativeGoogleError(firebaseErrorMessage(error));
       } finally {
-        if (button) button.disabled = false;
+        if (button && !nativeGooglePending) button.disabled = false;
       }
     });
 
@@ -1197,9 +1315,14 @@
     root.DalilnaAuthSupport.signOut = signOutProvider;
     const googleDisclosure = $("#authGoogleDisclosure");
     if (googleDisclosure) {
-      googleDisclosure.textContent = firebaseConfig
-        ? "تسجيل آمن عبر Google. تُحمّل خدمة المصادقة عند الحاجة وتتطلب اتصالاً بالإنترنت."
-        : "تسجيل الدخول عبر Google يحتاج ربط إعداد Firebase لهذا التطبيق أولاً.";
+      const nativeGoogleUpdateRequired = Boolean(
+        root.DalilnaNative && typeof root.DalilnaNative.startGoogleSignIn !== "function"
+      );
+      googleDisclosure.textContent = nativeGoogleUpdateRequired
+        ? "إصدار التطبيق الحالي لا يدعم تسجيل Google داخل WebView. حدّث التطبيق عند توفر الإصدار الجديد، أو استخدم البريد الإلكتروني وكلمة المرور الآن."
+        : firebaseConfig
+          ? "تسجيل آمن عبر Google. تُحمّل خدمة المصادقة عند الحاجة وتتطلب اتصالاً بالإنترنت."
+          : "تسجيل الدخول عبر Google يحتاج ربط إعداد Firebase لهذا التطبيق أولاً.";
     }
 
     let hasWelcomeChoice = false;
@@ -1283,6 +1406,8 @@
     verifyLocalAccount,
     resetLocalAccountPassword,
     isFirebaseConfigReady,
+    startGoogleAuthentication,
+    signInWithNativeGoogleIdToken,
     shouldShowWelcome,
     deleteFirebaseAccount,
     deleteLocalAccount,

@@ -4,6 +4,11 @@ plugins {
     id("com.android.application")
 }
 
+val firebaseAndroidConfigFile = file("google-services.json")
+if (firebaseAndroidConfigFile.isFile) {
+    apply(plugin = "com.google.gms.google-services")
+}
+
 val adsConfig = Properties().apply {
     val configFile = rootProject.file("android/ads.properties")
     if (configFile.exists()) configFile.inputStream().use { load(it) }
@@ -62,9 +67,11 @@ android {
             .find(versionMetadataText)?.groupValues?.get(1)
             ?: error("version.json must declare string $key")
     }
-    check(versionMetadataString("version") == "3.2.4" &&
-        versionMetadataString("androidVersion") == "3.2.4") {
-        "version.json must keep web and Android versionName at 3.2.4."
+    val webVersionName = versionMetadataString("version")
+    val androidVersionName = versionMetadataString("androidVersion")
+    val declaredWebVersionName = versionMetadataString("webVersion")
+    check(webVersionName == androidVersionName && androidVersionName == declaredWebVersionName) {
+        "version.json version, webVersion and androidVersion values must match."
     }
     val versionCodeForBuild = versionMetadataInt("androidVersionCode")
     check(versionMetadataInt("versionCode") == versionCodeForBuild) {
@@ -85,7 +92,7 @@ android {
         minSdk = 24
         targetSdk = 36
         versionCode = versionCodeForBuild
-        versionName = "3.2.4"
+        versionName = androidVersionName
         manifestPlaceholders["adMobAppId"] = testAdMobAppId
     }
 
@@ -137,6 +144,30 @@ tasks.configureEach {
             check(persistentSigningConfigured) {
                 "The persistent Android release keystore is required for a signed release."
             }
+            check(firebaseAndroidConfigFile.isFile) {
+                "google-services.json is required for a signed Release build."
+            }
+            val firebaseRoot = groovy.json.JsonSlurper()
+                .parseText(firebaseAndroidConfigFile.readText(Charsets.UTF_8)) as? Map<*, *>
+            val firebaseProject = firebaseRoot?.get("project_info") as? Map<*, *>
+            check(firebaseProject?.get("project_id") == "dalilna-yemen-app") {
+                "google-services.json must belong to the Dalilna Yemen Firebase project."
+            }
+            val firebaseClients = firebaseRoot?.get("client") as? List<*>
+            val androidClient = firebaseClients?.firstOrNull { client ->
+                val clientInfo = (client as? Map<*, *>)?.get("client_info") as? Map<*, *>
+                val androidInfo = clientInfo?.get("android_client_info") as? Map<*, *>
+                androidInfo?.get("package_name") == "ye.dalilna.app"
+            } as? Map<*, *>
+            check(androidClient != null) {
+                "google-services.json must contain the ye.dalilna.app Android client."
+            }
+            val webOAuthClients = androidClient["oauth_client"] as? List<*>
+            check(webOAuthClients?.any { oauthClient ->
+                (oauthClient as? Map<*, *>)?.get("client_type")?.toString() == "3"
+            } == true) {
+                "google-services.json must contain a Web OAuth client for default_web_client_id."
+            }
         }
     }
 }
@@ -144,6 +175,9 @@ tasks.configureEach {
 dependencies {
     implementation("androidx.webkit:webkit:1.12.1")
     implementation("androidx.core:core:1.15.0")
+    implementation("androidx.credentials:credentials:1.6.0")
+    implementation("androidx.credentials:credentials-play-services-auth:1.6.0")
+    implementation("com.google.android.libraries.identity.googleid:googleid:1.2.1")
     implementation("com.google.android.gms:play-services-ads:25.5.0")
     implementation("com.google.android.ump:user-messaging-platform:4.0.0")
 }

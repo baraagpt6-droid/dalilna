@@ -40,14 +40,22 @@ function validateAndroidBuildMetadata({ version, gradleSource }) {
   }
 
   const gradleVersionNameMatch = gradleSource.match(
-    /^\s*versionName\s*=\s*"([^"]+)"\s*$/m
+    /^\s*versionName\s*=\s*(.*?)\s*$/m
   );
 
   if (!gradleVersionNameMatch) {
-    throw new Error("Android Gradle defaultConfig must declare a literal versionName.");
+    throw new Error("Android Gradle defaultConfig must declare versionName.");
   }
 
-  if (gradleVersionNameMatch[1].trim() !== androidVersionName) {
+  const gradleVersionNameExpression = gradleVersionNameMatch[1].trim();
+  const gradleVersionName = /^"([^"]+)"$/.test(gradleVersionNameExpression)
+    ? gradleVersionNameExpression.slice(1, -1)
+    : gradleVersionNameExpression === "androidVersionName" &&
+        /val\s+androidVersionName\s*=\s*versionMetadataString\("androidVersion"\)/.test(gradleSource)
+      ? androidVersionName
+      : null;
+
+  if (gradleVersionName !== androidVersionName) {
     throw new Error("Android Gradle versionName must match version.json androidVersion.");
   }
 

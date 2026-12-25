@@ -432,3 +432,33 @@ This is the workflow inventory from the inspected remote main tree. The current 
 - Make Android `versionName` derive from the release metadata or otherwise update its fixed 3.2.4 assertions for 3.2.5; the current `android/app/build.gradle.kts` contains fixed 3.2.4 checks and a fixed `versionName`.
 - Before release, test native sign-in, cancellation, repeated launch, persistence, sign-out, no-network behavior, email/password sign-in, and ordinary Chrome/Brave/Safari web popup behavior. Verify with a Play-installed build signed by the existing App Signing key before submitting 3.2.5.
 - Phase 1 did not modify Android code/assets, Gradle, version.json, Firebase, Play Console, Cloudflare, or either Android workflow. No Android build was run.
+
+## 13. Native Google Credential Manager and 3.2.5 preparation — 25 December 2026
+
+### Scope and verified accounts
+
+- Work is isolated on `feat/v3.2.5-native-google-auth`, created from `origin/main` at `2218f54`.
+- Repository visibility is `Public`.
+- Play Console work is scoped to Developer ID `5265530742505620015` and app ID `4973244168813276652` (`ye.dalilna.app`). Firebase work is scoped to `dalilna-yemen-app` and its existing Web app `dalilna-web`.
+- The Firebase Android app `Dalilna Yemen Android` was registered for package `ye.dalilna.app`. App Signing and Upload key SHA-1/SHA-256 fingerprints were submitted in Firebase without recording their values in this document.
+- The `DALILNA_GOOGLE_SERVICES_JSON_BASE64` GitHub Actions secret is configured. The downloaded `android/app/google-services.json` is ignored by Git and is validated during Release CI for project, package, and Web OAuth client type; its content is not written to logs or committed.
+- App Bundle Explorer was opened for app `4973244168813276652`, but the bundle table remained on its loading indicator and did not expose its highest uploaded version code. `4129903` is the proposed next code following the verified public `3.2.4 (4129902)` baseline and remains subject to final Play Console confirmation before upload.
+
+### Implemented 3.2.5 changes
+
+- `version.json`, `VERSION`, PWA manifest, package metadata, web app version labels, and Android assets now target `3.2.5` / `4129903`; `android/app/build.gradle.kts` derives `versionName` and `versionCode` from matching fields in `version.json`.
+- The Google button has an accessible live status directly underneath it. Older Android WebViews receive an update-required message and can use email/password. Ordinary browsers keep `signInWithPopup` and show actionable popup/privacy guidance.
+- `MainActivity.java` now exposes a trusted-origin-gated Credential Manager entry point, validates network and Google Play Services, loads the Web OAuth client ID resource, passes the Google ID token once to the trusted WebView using JSON quoting, and clears credential state on sign-out/account deletion. The token is not written to local/session storage or application logs.
+- `auth-support.js` exchanges the in-memory ID token through Firebase Web `GoogleAuthProvider.credential` and `signInWithCredential`, then completes the existing Firebase Web profile/session path. Firebase Web remains the single account-session source.
+- AndroidX Credential Manager and Play Services adapter `1.6.0`, Google ID `1.2.1`, and Google Services plugin `4.6.0` are added without changing the existing AGP 8.9.1 / Gradle 8.11.1 toolchain, minSdk 24, or targetSdk 36. The Android resource shrinker keep rule preserves the dynamically loaded `default_web_client_id` resource in Release builds.
+- `android-build-only.yml` provisions the private Firebase Android JSON only for non-PR Release builds and fails Release prebuild if the project/package/Web OAuth configuration is absent or mismatched. PR test runs do not require the Firebase secret. The workflow only builds and uploads artifacts; it contains no Play publishing step.
+- PWA service-worker cache generation and auth CSS/JS cache-busters were advanced. The PWA shell, Android WebView auth files, and version metadata were synchronized.
+
+### Validation and remaining release gates
+
+- Full `npm test`: 392 passed, 0 failed. Focused Google/Gradle/metadata/workflow validation: 40 passed, 0 failed. Targeted Google/cache/profile/offline regression validation: 57 passed, 0 failed.
+- `node --check` for updated JavaScript files, YAML parse for `android-build-only.yml` and `deploy-pages.yml`, `git diff --check`, and root-to-Android asset hash checks passed.
+- No Gradle/APK/AAB build has been run locally. Signed Release APK/AAB must be built through `android-build-only.yml` CI after the branch is reviewed and merged; CI must verify Java compilation, generated `default_web_client_id`, and signatures.
+- App Bundle Explorer did not load its version table during this session, so confirm `4129903` is still unused before upload. No PR has been created yet, no Release build has been triggered, GitHub Pages has not been redeployed, and no Production rollout has been started.
+- The backup tag `backup-pre-prod-v3.2.4-4129902` was created at the original `origin/main` state. Existing `backup-pre-prod-v3.1.0-4129901` remains untouched.
+- No changes were made to `android-apk.yml`, Closed testing, unrelated applications, Cloudflare, signing-key management, or the protected handoff files.

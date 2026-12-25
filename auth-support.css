@@ -65,6 +65,10 @@ body.dalilna-auth-open{overflow:hidden}
   border:1px solid var(--line);border-radius:11px;background:var(--chip);color:var(--ink);font-size:12px;font-weight:650
 }
 .dalilna-auth-google svg{width:17px;height:17px;flex:none}
+.dalilna-auth-google-status{margin:0;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:11px;line-height:1.75;text-align:center;overflow-wrap:anywhere}
+.dalilna-auth-google-status[hidden]{display:none}
+.dalilna-auth-google-status[data-state="error"]{border-color:rgba(205,77,77,.55);background:rgba(205,77,77,.08)}
+.dalilna-auth-google-status[data-state="loading"]{border-color:var(--acc);background:rgba(56,182,166,.08)}
 .dalilna-auth-divider{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:10px}
 .dalilna-auth-divider::before,.dalilna-auth-divider::after{content:"";height:1px;flex:1;background:var(--line)}
 .dalilna-auth-disclaimer{margin:0;color:var(--mute);font-size:10px;line-height:1.8;text-align:center}
