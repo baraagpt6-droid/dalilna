@@ -20,7 +20,7 @@ function arrayBlock(source, name) {
 }
 
 test("service worker uses the requested isolated cache generation", () => {
-  assert.match(sw, /CACHE_NAME\s*=\s*CACHE_PREFIX\s*\+\s*["']v3\.2\.4-account-deletion-data-safety["']/);
+  assert.match(sw, /CACHE_NAME\s*=\s*CACHE_PREFIX\s*\+\s*["']v3\.2\.4-account-deletion-data-safety-google-webview-guard1["']/);
 });
 
 test("GitHub Pages workflow publishes every offline shell file that exists in the repository", () => {
@@ -54,7 +54,7 @@ test("GitHub Pages post-deploy smoke test validates the signed 3.2.4 / 4129902 r
   assert.ok(workflow.includes("Number(version.androidVersionCode) !== 4129902"));
   assert.ok(workflow.includes('pwaManifest.version !== "3.2.4"'));
   assert.ok(workflow.includes('content="3.2.4"'));
-  assert.ok(workflow.includes("v3.2.4-account-deletion-data-safety"));
+  assert.ok(workflow.includes("v3.2.4-account-deletion-data-safety-google-webview-guard1"));
   assert.doesNotMatch(workflow, /version\.webVersion !== "3\.1\.0"|content="3\.1\.0"|v3\.1\.0-offline-first3/);
 });
 

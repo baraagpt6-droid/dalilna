@@ -105,6 +105,6 @@ test("Google Play remains the only update destination and Service Worker cache i
   assert.equal(Object.hasOwn(version, "androidReleaseUrl"), false);
   assert.ok(updater.includes("window.location.assign(PLAY_STORE_URL)"));
   assert.doesNotMatch(updater, /github\.com|app-release\.apk|androidReleaseUrl/i);
-  assert.ok(sw.includes('CACHE_PREFIX + "v3.2.4-account-deletion-data-safety"'));
+  assert.ok(sw.includes('CACHE_PREFIX + "v3.2.4-account-deletion-data-safety-google-webview-guard1"'));
   assert.ok(sw.includes("./profile-manager.js?v=3.2.2-auth-state-listener"));
 });

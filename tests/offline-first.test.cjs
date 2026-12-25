@@ -92,7 +92,7 @@ test("service worker precaches every application script and stylesheet including
     "./features-2.1.js",
     "./profile-manager.js",
     "./auth-support.css?v=3.2.4-account-deletion",
-    "./auth-support.js?v=3.2.4-account-deletion",
+    "./auth-support.js?v=3.2.4-webview-google-guard1",
     "./firebase-config.js?v=3.2.0-auth2",
     "./data-deletion.html",
     "./v3.0.0.js",
@@ -103,7 +103,7 @@ test("service worker precaches every application script and stylesheet including
     "./regional-catalog/manifest.json",
     "./regional-catalog/search_index_light.json"
   ]) assert.ok(sw.includes(asset), "missing from offline shell: " + asset);
-  assert.match(sw, /CACHE_NAME\s*=\s*CACHE_PREFIX\s*\+\s*["']v3\.2\.4-account-deletion-data-safety["']/);
+  assert.match(sw, /CACHE_NAME\s*=\s*CACHE_PREFIX\s*\+\s*["']v3\.2\.4-account-deletion-data-safety-google-webview-guard1["']/);
   assert.ok(sw.includes("./data-deletion.html"));
 });
 

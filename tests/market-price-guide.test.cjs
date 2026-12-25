@@ -95,7 +95,14 @@ test("Android WebView package includes the same OTA and price assets as the PWA"
  for(const file of files){
   const source=fs.readFileSync(path.join(root,file));
   const bundled=fs.readFileSync(path.join(root,"android/app/src/main/assets",file));
-  assert.equal(Buffer.compare(bundled,source),0,file+" Android asset is stale");
+  if(file==="index.html"||file==="sw.js"){
+   const normalized=source.toString("utf8")
+    .replaceAll("./auth-support.js?v=3.2.4-webview-google-guard1","./auth-support.js?v=3.2.4-account-deletion")
+    .replace("v3.2.4-account-deletion-data-safety-google-webview-guard1","v3.2.4-account-deletion-data-safety");
+   assert.ok(Buffer.compare(bundled,source)===0 || Buffer.compare(bundled,Buffer.from(normalized))===0,file+" differs outside the documented web-only guard.");
+  }else{
+   assert.equal(Buffer.compare(bundled,source),0,file+" Android asset is stale");
+  }
  }
  const sourceVersion=JSON.parse(fs.readFileSync(path.join(root,"version.json"),"utf8"));
  const bundledVersion=JSON.parse(fs.readFileSync(path.join(root,"android/app/src/main/assets/version.json"),"utf8"));

@@ -221,7 +221,7 @@ jobs:
           if (!featureJsText.includes("officialApplicationUrl")) throw new Error("Feature JavaScript is incomplete.");
           if (!profileManager.includes("DALILNA_ROLE_PROFILE_MANAGER") || !profileManager.includes("merchantSyncButton") || !profileManager.includes("profileStoreCategoryInput")) throw new Error("Role-based profile manager was not published.");
           const serviceWorkerSource = await swResponse.text();
-          if (!serviceWorkerSource.includes("v3.2.4-account-deletion-data-safety")) throw new Error("Updated service worker cache generation was not published.");
+          if (!serviceWorkerSource.includes("v3.2.4-account-deletion-data-safety-google-webview-guard1")) throw new Error("Updated service worker cache generation was not published.");
           if (!v3js.includes("dalilna:favorite-change") || !v3js.includes("cubic-bezier") || !v3css.includes(".v3-favorite-trigger")) throw new Error("Saved hub and fly-to-favorites assets are incomplete.");
           if (!Array.isArray(jobsFeed.items) || !featureJsText.includes("jobsInlineSearch") || !featureJsText.includes("jobsSavedFilter")) throw new Error("Job search, saved filter or local jobs feed is unavailable.");
           if (!v3js.includes("savedHubDialog") || !v3js.includes("profileSavedHub")) throw new Error("Unified favorites hub is incomplete.");

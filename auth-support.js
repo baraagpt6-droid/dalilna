@@ -204,6 +204,28 @@
         typeof config[key] === "string" && config[key].trim().length > 0
       ));
   }
+  const GOOGLE_NATIVE_UPDATE_REQUIRED_MESSAGE =
+    "تسجيل الدخول عبر Google داخل التطبيق يتطلب تحديث التطبيق القادم. يمكنك حالياً الدخول أو إنشاء حساب بالبريد الإلكتروني وكلمة المرور.";
+
+  async function startGoogleAuthentication(root, cloudAuth, provider, onUnsupportedNative) {
+    const nativeBridge = root?.DalilnaNative;
+    if (nativeBridge) {
+      if (typeof nativeBridge.startGoogleSignIn !== "function") {
+        if (typeof onUnsupportedNative === "function") {
+          onUnsupportedNative(GOOGLE_NATIVE_UPDATE_REQUIRED_MESSAGE);
+        }
+        return { mode: "native-unavailable" };
+      }
+      await nativeBridge.startGoogleSignIn();
+      return { mode: "native" };
+    }
+
+    const result = await cloudAuth.signInWithPopup(provider);
+    if (!result?.user) {
+      throw new Error("auth/no-user-credential");
+    }
+    return { mode: "web", user: result.user };
+  }
 
   function shouldShowWelcome(options) {
     const state = options || {};
@@ -1066,11 +1088,10 @@
         provider.addScope("email");
         provider.addScope("profile");
         provider.setCustomParameters({ prompt: "select_account" });
-        const result = await cloudAuth.signInWithPopup(provider);
-        if (!result?.user) {
-          throw new Error("auth/no-user-credential");
+        const authentication = await startGoogleAuthentication(root, cloudAuth, provider, toast);
+        if (authentication.mode === "web") {
+          completeProviderSession(authentication.user);
         }
-        completeProviderSession(result.user);
       } catch (error) {
         toast(firebaseErrorMessage(error));
       } finally {
@@ -1283,6 +1304,7 @@
     verifyLocalAccount,
     resetLocalAccountPassword,
     isFirebaseConfigReady,
+    startGoogleAuthentication,
     shouldShowWelcome,
     deleteFirebaseAccount,
     deleteLocalAccount,
