@@ -43,7 +43,6 @@ import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption;
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
-import com.google.android.libraries.identity.googleid.GoogleIdTokenParsingException;
 
 import org.json.JSONObject;
 
@@ -449,7 +448,7 @@ public class MainActivity extends Activity {
                                         + "}"
                                         + "})(" + JSONObject.quote(idToken) + ");";
                                 webView.evaluateJavascript(script, null);
-                            } catch (GoogleIdTokenParsingException | RuntimeException error) {
+                            } catch (RuntimeException error) {
                                 reportNativeGoogleError("تعذر قراءة بيانات حساب Google. حدّث خدمات Google Play ثم أعد المحاولة.");
                             }
                         }
