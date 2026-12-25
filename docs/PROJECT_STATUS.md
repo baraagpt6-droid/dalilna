@@ -529,7 +529,7 @@ This is the workflow inventory from the inspected remote main tree. The current 
 - Focused Google auth, Android version/manifest and build-workflow tests: 22 passed, 0 failed.
 - Targeted offline, auth, PWA/Android asset synchronization and profile regressions: 94 passed, 0 failed.
 - `git diff --check`: passed. JavaScript syntax checks for `auth-support.js`, `sw.js`, and updated test files: passed. YAML parsing for `android-build-only.yml` and `deploy-pages.yml`: passed.
-- No Android Build, GitHub Actions workflow, deploy, Firebase setting mutation, or Play Console release operation has been run for 3.2.6. The new Credential Manager exception handling has not yet been compiled in Android Debug CI; all PR checks remain required before merge.
+- No signed Release build (`android-build-only.yml`), GitHub Pages deployment, Firebase setting mutation, or Play Console release operation has been run for 3.2.6. PR #80 is open; its `quality` run `51803476871` (including Chromium E2E and Android Debug APK) and `verify` run `51803476910` both completed successfully. The new Credential Manager exception handling compiled successfully in Android Debug CI.
 
 ### Release gate status and safeguards
 
