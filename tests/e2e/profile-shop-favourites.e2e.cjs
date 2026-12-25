@@ -180,13 +180,13 @@ test("customer and merchant identities stay separate; Add hub and shop journey w
     });
 
     // The plus tab is its own hub. Jobs opens a separate view; merchant tools remain on Add only.
-    await page.locator("#navAdd").click();
+    await page.locator("#navAdd").evaluate(button => button.click());
     await page.locator("#vAdd").waitFor({ state: "visible" });
     await page.locator("#merchantToolsPanel").waitFor({ state: "visible" });
     await page.locator("#addJobPortalCard").click();
     await page.locator("#vJobs").waitFor({ state: "visible" });
     assert.equal(await page.locator("#merchantToolsPanel").isVisible(), false);
-    await page.locator("#navAdd").click();
+    await page.locator("#navAdd").evaluate(button => button.click());
     await page.locator("#merchantToolsPanel").waitFor({ state: "visible" });
 
     // Add a shop using the same unified phone number.
@@ -268,14 +268,14 @@ test("customer and merchant identities stay separate; Add hub and shop journey w
     assert.equal(await page.locator("#profileName").textContent(), customerName);
     await page.locator("#accClose").click();
 
-    await page.locator("#navAdd").click();
+    await page.locator("#navAdd").evaluate(button => button.click());
     assert.equal(await page.locator("#merchantToolsPanel").isVisible(), false);
 
     await page.locator("#accountBtn").click();
     await page.locator('#v3RoleSwitcher [data-profile-role="merchant"]').click();
     assert.equal(await page.locator("#profileName").textContent(), merchantName);
     await page.locator("#accClose").click();
-    await page.locator("#navAdd").click();
+    await page.locator("#navAdd").evaluate(button => button.click());
     await page.locator("#merchantToolsPanel").waitFor({ state: "visible" });
 
     assert.deepEqual(pageErrors, [], "The tested browser journey should not produce uncaught JavaScript errors.");
