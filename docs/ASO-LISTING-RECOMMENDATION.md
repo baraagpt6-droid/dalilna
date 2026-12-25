@@ -41,7 +41,7 @@ Length: 65 / 80 characters.
 
 الموقع: https://baraagpt6-droid.github.io/dalilna/
 سياسة الخصوصية: https://baraagpt6-droid.github.io/dalilna/privacy.html
-الدعم: dalilnasupport@gmail.com
+الدعم: +60 18-376 2776، +90 536 564 87 31
 
 ### Search phrases to cover naturally
 دليل اليمن، دليل المحلات في اليمن، محلات اليمن، خدمات اليمن، مطاعم اليمن، صيدليات اليمن، مدارس اليمن، أماكن قريبة، وظائف اليمن، سوق اليمن، بيع وشراء، أسعار السوق.
@@ -83,7 +83,7 @@ You can browse the directory without creating a central account. Some features r
 
 Website: https://baraagpt6-droid.github.io/dalilna/
 Privacy policy: https://baraagpt6-droid.github.io/dalilna/privacy.html
-Support: dalilnasupport@gmail.com
+Support: +60 18-376 2776 or +90 536 564 87 31
 
 ### Search phrases to cover naturally
 Yemen directory, Yemen shops, local services in Yemen, nearby places, Yemen restaurants, Yemen pharmacies, Yemen schools, Yemen jobs, Yemen marketplace, buy and sell Yemen, indicative prices.
