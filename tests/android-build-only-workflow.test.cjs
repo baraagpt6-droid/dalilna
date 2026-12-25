@@ -41,6 +41,12 @@ test("manual Android build workflow verifies signed APK and AAB", () => {
   assert.ok(workflow.includes("android/app/build/outputs/apk/release/output-metadata.json"));
   assert.ok(workflow.includes("upload-keystore-fingerprints.txt"));
   assert.ok(workflow.includes("aab-signing-fingerprints.txt"));
+  assert.ok(workflow.includes("release-artifact-metadata/r8/mapping.txt"));
+  assert.ok(workflow.includes("release-artifact-metadata/r8/usage.txt"));
+  assert.ok(workflow.includes("release-artifact-metadata/r8/configuration.txt"));
+  assert.ok(workflow.includes("release-artifact-metadata/r8/seeds.txt"));
+  assert.ok(workflow.includes("Collect R8 mapping and shrinker reports"));
+  assert.ok(workflow.includes("outputs/mapping/release"));
   assert.ok(workflow.includes("cmp -s release-artifact-metadata/upload-keystore-fingerprints.txt release-artifact-metadata/aab-signing-fingerprints.txt"));
   assert.ok(workflow.includes("validateAndroidBuildMetadata"));
   assert.ok(workflow.includes("steps.release-version.outputs.version"));

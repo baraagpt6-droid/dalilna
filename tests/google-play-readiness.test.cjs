@@ -156,7 +156,7 @@ test("Android update notices and settings route only to the official Google Play
   assert.ok(buildToolsAssignment >= 0 && packageCheck > buildToolsAssignment, "package verification must run after Android build-tools are initialized");
   assert.ok(workflow.includes('version.androidStoreUrl = "https://play.google.com/store/apps/details?id=ye.dalilna.app"'));
   assert.ok(workflow.includes('v.androidStoreUrl = "https://play.google.com/store/apps/details?id=ye.dalilna.app"'));
-  assert.equal(version.androidVersion, "3.2.5");
+  assert.equal(version.androidVersion, "3.2.6");
   assert.equal(version.androidStoreUrl, "https://play.google.com/store/apps/details?id=ye.dalilna.app");
   assert.equal(Object.hasOwn(version, "androidReleaseUrl"), false);
   assert.ok(update.includes("getVersionName"));

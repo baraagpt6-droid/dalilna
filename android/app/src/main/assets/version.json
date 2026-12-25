@@ -1,9 +1,9 @@
 {
-  "version": "3.2.5",
-  "versionCode": 4129903,
-  "webVersion": "3.2.5",
-  "androidVersion": "3.2.5",
-  "androidVersionCode": 4129903,
+  "version": "3.2.6",
+  "versionCode": 4129904,
+  "webVersion": "3.2.6",
+  "androidVersion": "3.2.6",
+  "androidVersionCode": 4129904,
   "catalogSchemaVersion": 2,
   "catalogSnapshotDate": "2026-12-25",
   "catalogTotalCount": 24925,
@@ -13,14 +13,14 @@
     "Foursquare Open Places (optional portal export)"
   ],
   "generatedAt": "2026-11-23T00:00:00Z",
-  "catalogGeneratedAt": "2026-12-25T04:27:19.902863+00:00",
+  "catalogGeneratedAt": "2026-12-25T13:02:45.933578+00:00",
   "sourceCounts": {
     "OpenStreetMap": 17069,
     "Overture Maps": 15998,
     "Foursquare Open Places (via Overture)": 24
   },
   "osmDatasetSource": "Geofabrik latest Yemen extract",
-  "updatedAt": "2026-12-25T04:27:21.596501+00:00",
+  "updatedAt": "2026-12-25T13:02:47.280790+00:00",
   "marketPriceGuideVersion": 1,
   "marketPriceGuideUpdatedAt": "2026-11-23",
   "androidSigningMode": "persistent",

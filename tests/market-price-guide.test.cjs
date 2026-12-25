@@ -75,11 +75,11 @@ test("v3.0 app, PWA manifest, Android Gradle and metadata versions match",()=>{
  const manifest=JSON.parse(fs.readFileSync(path.join(root,"manifest.json"),"utf8"));
  const pkg=JSON.parse(fs.readFileSync(path.join(root,"package.json"),"utf8"));
  const gradle=fs.readFileSync(path.join(root,"android/app/build.gradle.kts"),"utf8");
- assert.match(app,/meta name="app-version" content="3.2.5"/);
- assert.match(app,/const APP_VERSION="3.2.5"/);
- assert.equal(version.version,"3.2.5");
- assert.equal(manifest.version,"3.2.5");
- assert.equal(pkg.version,"3.2.5");
+ assert.match(app,/meta name="app-version" content="3.2.6"/);
+ assert.match(app,/const APP_VERSION="3.2.6"/);
+ assert.equal(version.version,"3.2.6");
+ assert.equal(manifest.version,"3.2.6");
+ assert.equal(pkg.version,"3.2.6");
  assert.match(gradle,/versionName = androidVersionName/);
 });
 test("OTA worker activates immediately and removes only older Dalilna caches",()=>{
@@ -97,8 +97,8 @@ test("Android WebView package includes the same OTA and price assets as the PWA"
   const bundled=fs.readFileSync(path.join(root,"android/app/src/main/assets",file));
   if(file==="index.html"||file==="sw.js"){
    const normalized=source.toString("utf8")
-    .replaceAll("./auth-support.js?v=3.2.5-native-google-credential-manager1","./auth-support.js?v=3.2.4-account-deletion")
-    .replace("v3.2.5-native-google-credential-manager1","v3.2.4-account-deletion-data-safety");
+    .replaceAll("./auth-support.js?v=3.2.6-oauth-insets-diagnostics1","./auth-support.js?v=3.2.4-account-deletion")
+    .replace("v3.2.6-oauth-insets-diagnostics1","v3.2.4-account-deletion-data-safety");
    assert.ok(Buffer.compare(bundled,source)===0 || Buffer.compare(bundled,Buffer.from(normalized))===0,file+" differs outside the documented web-only guard.");
   }else{
    assert.equal(Buffer.compare(bundled,source),0,file+" Android asset is stale");

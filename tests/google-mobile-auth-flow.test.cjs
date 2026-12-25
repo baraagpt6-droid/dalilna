@@ -103,9 +103,9 @@ test("Google popup is still the ordinary-browser path and the existing redirect-
 });
 
 test("Google native-auth cache generation is bumped with the Android WebView entry point", () => {
-  assert.match(sw, /const CACHE_NAME = CACHE_PREFIX \+ "v3\.2\.5-native-google-credential-manager1"/);
-  assert.match(sw, /auth-support\.js\?v=3\.2\.5-native-google-credential-manager1/);
-  assert.match(html, /auth-support\.js\?v=3\.2\.5-native-google-credential-manager1/);
+  assert.match(sw, /const CACHE_NAME = CACHE_PREFIX \+ "v3\.2\.6-oauth-insets-diagnostics1"/);
+  assert.match(sw, /auth-support\.js\?v=3\.2\.6-oauth-insets-diagnostics1/);
+  assert.match(html, /auth-support\.js\?v=3\.2\.6-oauth-insets-diagnostics1/);
 });
 
 test("Google feedback is rendered immediately below the button with an accessible live status", () => {
@@ -230,19 +230,64 @@ test("native Google ID token exchange rejects empty tokens and invalid Firebase 
   );
 });
 
-test("native Google cancellation, missing account, network and Play Services errors release the UI", () => {
+test("native Google Credential Manager exceptions expose only safe CRED codes and release the UI", () => {
   const nativeSource = fs.readFileSync(
     path.join(root, "android/app/src/main/java/ye/dalilna/app/MainActivity.java"),
     "utf8"
   );
 
-  assert.match(nativeSource, /type\.contains\("Cancellation"\)/);
-  assert.match(nativeSource, /type\.contains\("NoCredential"\)/);
-  assert.match(nativeSource, /type\.contains\("Network"\)/);
-  assert.match(nativeSource, /type\.contains\("PlayServices"\)/);
+  for (const exceptionName of [
+    "NoCredentialException",
+    "GetCredentialProviderConfigurationException",
+    "GetCredentialUnsupportedException",
+    "GetCredentialInterruptedException",
+    "GetCredentialCancellationException",
+    "GetCredentialCustomException",
+    "GetCredentialUnknownException"
+  ]) {
+    assert.match(nativeSource, new RegExp("instanceof\\s+" + exceptionName));
+  }
+  for (const code of [
+    "CRED_NO_ACCOUNT",
+    "CRED_PROVIDER_MISSING",
+    "CRED_UNSUPPORTED",
+    "CRED_INTERRUPTED",
+    "CRED_CANCELLED",
+    "CRED_CUSTOM",
+    "CRED_NETWORK",
+    "CRED_INIT_FAILED",
+    "CRED_UNKNOWN"
+  ]) {
+    assert.ok(nativeSource.includes(code), "Missing safe diagnostic code " + code);
+  }
   assert.match(nativeSource, /googleSignInInProgress = false/);
+  assert.match(nativeSource, /mainExecutor/);
   assert.match(authSource, /nativeGooglePending = false/);
   assert.match(authSource, /if \(button\) button\.disabled = false/);
+  assert.doesNotMatch(nativeSource, /error\.getMessage\(\)|Log\.[diwe]\([^\n]*idToken/);
+  assert.doesNotMatch(nativeSource, /Throwable\.printStackTrace|printStackTrace\(/);
+  assert.match(nativeSource, /setFilterByAuthorizedAccounts\(false\)/);
+  assert.match(nativeSource, /setAutoSelectEnabled\(false\)/);
+  assert.match(nativeSource, /CredentialManager\.create\(this\)/);
+  assert.match(nativeSource, /getCredentialAsync\(\s*this,/);
+});
+
+test("Android WindowInsets protect status bar, cutout and keyboard without browser-specific CSS changes", () => {
+  const nativeSource = fs.readFileSync(
+    path.join(root, "android/app/src/main/java/ye/dalilna/app/MainActivity.java"),
+    "utf8"
+  );
+  const cssSource = fs.readFileSync(path.join(root, "android/app/src/main/assets/auth-support.css"), "utf8");
+
+  assert.match(nativeSource, /WindowCompat\.setDecorFitsSystemWindows\(getWindow\(\), false\)/);
+  assert.match(nativeSource, /setAppearanceLightStatusBars\(false\)/);
+  assert.match(nativeSource, /setAppearanceLightNavigationBars\(false\)/);
+  assert.match(nativeSource, /WindowInsetsCompat\.Type\.systemBars\(\)/);
+  assert.match(nativeSource, /WindowInsetsCompat\.Type\.displayCutout\(\)/);
+  assert.match(nativeSource, /WindowInsetsCompat\.Type\.ime\(\)/);
+  assert.match(nativeSource, /Math\.max\(safeBars\.bottom, imeInsets\.bottom\)/);
+  assert.match(nativeSource, /WindowInsetsCompat\.CONSUMED/);
+  assert.doesNotMatch(cssSource, /env\(safe-area-inset-top/);
 });
 
 test("native Google credential state is cleared on sign-out and successful cloud-account deletion", () => {
@@ -272,6 +317,14 @@ test("Google Services configuration and Credential Manager dependencies are rele
   assert.match(gradle, /credentials-play-services-auth:1\.6\.0/);
   assert.match(gradle, /googleid:1\.2\.1/);
   assert.match(gradle, /default_web_client_id/);
+  assert.match(gradle, /validAndroidOAuthClients/);
+  assert.match(gradle, /client_type.*1/);
+  assert.match(gradle, /certificateHash\.isNotBlank\(\)/);
+  assert.match(gradle, /client_type.*3/);
+  assert.match(gradle, /preReleaseBuild/);
   assert.match(workflow, /DALILNA_GOOGLE_SERVICES_JSON_BASE64/);
+  assert.match(workflow, /Number\(client\.client_type\) === 1/);
+  assert.match(workflow, /Number\(client\.client_type\) === 3/);
+  assert.match(workflow, /certificate_hash/);
   assert.match(workflow, /github\.event_name != 'pull_request'/);
 });
