@@ -538,3 +538,65 @@ This is the workflow inventory from the inspected remote main tree. The current 
 - The backup tag `backup-pre-prod-v3.2.5-4129903` is the only new tag in this phase. The older backup tags remain unchanged.
 - Closed testing, `.github/workflows/android-apk.yml`, `GOOGLE_PLAY_HANDOFF_STATUS.md`, App Signing key controls, and the untracked protected `docs/GOOGLE_PLAY_PRODUCTION_ANSWERS.md` were not changed. The protected answers file was not opened or read.
 - No other application, `hubaish-*`, `basma-store`, or Cloudflare project was accessed or changed.
+
+## 16. Dalilna 3.2.6 Production submission — 25 December 2026
+
+### Merge and repository state
+
+- PR #80 (`fix/v3.2.6-oauth-insets-diagnostics`) passed the required `quality` and `verify` checks, including Chromium E2E and Android Debug APK. It was squash-merged into `main` at `261f94a04803a5d23b7bae4b3fb905297af94978` on 25 December 2026 at 11:27 PM MYT.
+- The local project root was fast-forward synchronized to this main commit. The existing untracked protected `docs/GOOGLE_PLAY_PRODUCTION_ANSWERS.md` was neither opened nor read; it remains untracked.
+- The backup tag `backup-pre-prod-v3.2.5-4129903` remains unchanged. Existing backup tags `backup-pre-prod-v3.1.0-4129901` and `backup-pre-prod-v3.2.4-4129902` also remain unchanged.
+
+### Firebase secret provisioning
+
+- The refreshed `google-services.json` was validated before provisioning: project `dalilna-yemen-app`, package `ye.dalilna.app`, Android OAuth type `1` count 2, and Web OAuth type `3` count 1.
+- GitHub Actions secret `DALILNA_GOOGLE_SERVICES_JSON_BASE64` in `baraagpt6-droid/dalilna` was successfully updated by passing a pure Base64 value through stdin to `gh secret set`. GitHub API metadata reported `updated_at=2026-12-25T15:26:42Z`, later than the previous `2026-12-25T12:59:12Z` timestamp. Secret values were not printed.
+- Signed Release CI subsequently decoded the configuration and passed the strict Release validation for Android OAuth type `1` and Web OAuth type `3`. No Firebase secret value or OAuth identifier is stored in this report.
+
+### GitHub Pages
+
+- `deploy-pages.yml` succeeded after merge; run ID `51807000109`, commit `261f94a04803a5d23b7bae4b3fb905297af94978`.
+- The six required live resources all returned HTTP 200: the homepage, `privacy.html`, `data-deletion.html`, `firebase-config.js`, `auth-support.js`, and `sw.js`.
+- `firebase-config.js` was non-empty. The live service worker contained cache generation `v3.2.6-oauth-insets-diagnostics1`.
+
+### Signed Release build and artifacts
+
+- The safe build-only workflow `.github/workflows/android-build-only.yml` was manually dispatched on `main`; run ID `51807205530`. No publishing step exists in this workflow.
+- The first build attempt encountered a transient Maven Central HTTP 429 response while downloading Netty dependencies. The failed job was rerun once; the retry completed successfully.
+- The successful job configured the persistent signing key, generated Firebase Web configuration, accepted the strict Firebase Android OAuth validation, validated release metadata, ran the complete application test suite, and built both signed Release outputs.
+- Release build verification passed: `jarsigner` for AAB, `apksigner` for APK, APK/AAB application and version metadata, upload-key certificate consistency, and presence of `default_web_client_id` in both package resource sets.
+- Artifact ID `17857362290`, artifact name `dalilna-3.2.6-4129904-build-only-3`, size 19,781,422 bytes. The downloaded artifact is retained under `C:\\Dalilna_Project\\release-artifacts\\dalilna-3.2.6-4129904-run51807205530\\`.
+- Signed APK: `C:\\Dalilna_Project\\release-artifacts\\Dalilna-3.2.6-4129904-release.apk`; size 7,468,369 bytes; SHA-256 `EC6A061A802FCADFD1B62D5AEFDCCD20E08AC632CA1DDFCABAA17AD0899A5794`.
+- Signed AAB: `C:\\Dalilna_Project\\release-artifacts\\Dalilna-3.2.6-4129904-release.aab`; size 9,921,728 bytes; SHA-256 `8CF06D7A05346FEDD18CDA6047BE49FB46AE1A2CA796C06196566CAD16F75DCC`.
+- The local APK and AAB SHA-256 values matched their original downloaded Artifact copies. APK metadata is package `ye.dalilna.app`, version `3.2.6`, versionCode `4129904`, minSdk `24`, targetSdk `36`. APK and AAB signing certificate SHA-256 values matched the configured upload key and one another.
+
+### R8 verification
+
+- The artifact contains `mapping.txt` (33,785,660 bytes), `usage.txt` (2,876,149 bytes), `configuration.txt` (44,503 bytes), and `seeds.txt` (307,533 bytes).
+- The required core classes `androidx.credentials.CredentialManager`, `CredentialProviderPlayServicesImpl`, `GetGoogleIdOption`, `GoogleIdTokenCredential`, and `MainActivity$DalilnaNativeBridge` are present in `mapping.txt` and are not fully removed according to `usage.txt`.
+- All ten `@JavascriptInterface` methods in `DalilnaNativeBridge` remain mapped under their original names and are not reported removed: version getters, local-storage load/save, remote-ready/switch, detail-banner control, privacy options, Google sign-in, and credential-state clearing.
+- Entries in `usage.txt` for Credential Manager include unused overloads and synthetic lambdas; the actual overloads used by this app are present in `mapping.txt`. The Play Services provider class remains present with its original name. No additional broad R8 keep rule was added.
+
+### Production release submission
+
+- The existing Chrome session was verified on Play Console developer `5265530742505620015`, app `4973244168813276652`, application `دليلنا — دليل اليمن`, package `ye.dalilna.app`. No other app was opened.
+- The AAB was uploaded to the Production track and processed as `4129904 (3.2.6)`. Play Console bundle details showed API levels `24+`, Target SDK `36`, 19,832 supported Android devices, and 85 localizations.
+- The release notes were entered for both `ar` and `en-US`. Preview and confirm displayed `Ready to release`, release notes for `2 of 2 languages`, and zero previously supported devices removed in every listed device form factor.
+- Staged rollout was set to `100.0%`. The selected Country availability option was `Available in all targeted countries`, inheriting the Production track's existing 178 countries/regions. The Production change description was `Start full rollout`.
+- Submission Activity recorded **Submission ID 9**, submitted **December 25, 2026 at 11:53 PM MYT**, with one change: `Production`. Submission details show release `4129904 (3.2.6)`, `Start full rollout`. Submission Activity row status is exactly `In review`.
+- Publishing overview status is exactly **`Changes in review`**. Managed publishing is `off`. The page was still displaying `Running quick checks for commonly found issues` at the latest check. Google states these checks send the change for review once they complete successfully.
+- The release has been submitted for review; it is **not yet confirmed live to users**. The configured rollout is 100% across the 178 existing targeted countries/regions, subject to Google completing review and processing the release.
+
+### Validation gates
+
+- Gate 1 — Firebase OAuth and Actions secret: PASS. Updated secret timestamp is newer than the required previous timestamp, and signed Release strict validation passed for project/package and OAuth types 1 and 3.
+- Gate 2 — application tests, PR and live Pages: PASS. Local `npm test` was 393/393; PR #80 quality and verify passed; Pages deployment succeeded; all six live resources returned HTTP 200.
+- Gate 3 — signed artifact: PASS. Build-only run succeeded; APK/AAB signatures passed; package/version/versionCode, upload-key certificate matching, local file hashes, and `default_web_client_id` were verified.
+- Gate 4 — R8: PASS. The five core classes remain mapped and are not fully removed; the ten JavaScript bridge interface methods remain mapped and are not removed.
+- Gate 5 — Play Console: PASS for release eligibility at submission. Production preview displayed `Ready to release`, Target SDK 36, and no device exclusions or blocking Errors; App content produced no blocking error in the release submission flow. Google automated quick checks were still running after submission, and the submission remains `In review`; this report does not claim that Google review has completed.
+
+### Protected scope
+
+- Closed testing, `.github/workflows/android-apk.yml`, App Signing key controls, `GOOGLE_PLAY_HANDOFF_STATUS.md`, and protected `docs/GOOGLE_PLAY_PRODUCTION_ANSWERS.md` were not opened, read, edited, deleted, or staged.
+- No key change/reset, Firebase Upgrade, App Check configuration, recovery email action, unrelated application, `hubaish-*`, `basma-store`, or Cloudflare resource was accessed or changed.
+- The three existing backup tags were not changed.
