@@ -134,10 +134,20 @@ jobs:
           if (!androidClient) {
             throw new Error("Android Firebase configuration does not contain ye.dalilna.app.");
           }
-          if (!androidClient.oauth_client?.some(client => Number(client.client_type) === 3)) {
+          const oauthClients = androidClient.oauth_client || [];
+          if (!oauthClients.some(client => Number(client.client_type) === 3)) {
             throw new Error("Android Firebase configuration is missing the Web OAuth client.");
           }
-          console.log("Firebase Android client validated for signed Release; values suppressed.");
+          const androidOAuthClients = oauthClients.filter(client =>
+            Number(client.client_type) === 1 &&
+            client.android_info?.package_name === "ye.dalilna.app" &&
+            typeof client.android_info?.certificate_hash === "string" &&
+            client.android_info.certificate_hash.trim().length > 0
+          );
+          if (androidOAuthClients.length < 1) {
+            throw new Error("Android Firebase configuration is missing an Android OAuth client with a package and certificate hash.");
+          }
+          console.log("Firebase Android and Web OAuth clients validated for signed Release; values suppressed.");
           NODE
 
       - name: Build compressed national Yemen search index
@@ -262,6 +272,28 @@ jobs:
           "$BUILD_TOOLS/apksigner" verify --verbose "$APK" >/dev/null
           echo "Signed AAB and APK verified; certificate fingerprints saved for Play Console comparison. No publishing actions were run."
 
+      - name: Collect R8 mapping and shrinker reports
+        if: ${{ github.event_name != 'pull_request' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          R8_SOURCE=android/app/build/outputs/mapping/release
+          R8_DEST=release-artifact-metadata/r8
+          test -s "$R8_SOURCE/mapping.txt" || { echo "::error::R8 mapping.txt is missing."; exit 1; }
+          test -f "$R8_SOURCE/usage.txt" || { echo "::error::R8 usage.txt is missing."; exit 1; }
+          mkdir -p "$R8_DEST"
+          for report in mapping.txt usage.txt configuration.txt seeds.txt; do
+            if [[ -f "$R8_SOURCE/$report" ]]; then
+              cp "$R8_SOURCE/$report" "$R8_DEST/$report"
+            elif [[ "$report" == "mapping.txt" || "$report" == "usage.txt" ]]; then
+              echo "::error::Required R8 report is missing: $report"
+              exit 1
+            else
+              echo "::warning::Optional R8 report is not available: $report"
+            fi
+          done
+          echo "R8 reports collected; report contents are not printed."
+
       - name: Upload signed build artifacts only
         if: ${{ github.event_name != 'pull_request' }}
         uses: actions/upload-artifact@v4
@@ -272,5 +304,9 @@ jobs:
             android/app/build/outputs/bundle/release/app-release.aab
             release-artifact-metadata/upload-keystore-fingerprints.txt
             release-artifact-metadata/aab-signing-fingerprints.txt
-          if-no-files-found: error
+            release-artifact-metadata/r8/mapping.txt
+            release-artifact-metadata/r8/usage.txt
+            release-artifact-metadata/r8/configuration.txt
+            release-artifact-metadata/r8/seeds.txt
+          if-no-files-found: warn
           retention-days: 30

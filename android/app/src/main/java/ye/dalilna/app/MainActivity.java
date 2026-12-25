@@ -27,6 +27,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.view.Gravity;
 import android.view.View;
+import android.view.WindowManager;
 import android.widget.FrameLayout;
 import android.widget.Toast;
 
@@ -56,9 +57,20 @@ import androidx.credentials.CustomCredential;
 import androidx.credentials.GetCredentialRequest;
 import androidx.credentials.GetCredentialResponse;
 import androidx.credentials.exceptions.ClearCredentialException;
+import androidx.credentials.exceptions.GetCredentialCancellationException;
+import androidx.credentials.exceptions.GetCredentialCustomException;
 import androidx.credentials.exceptions.GetCredentialException;
-import androidx.webkit.WebViewAssetLoader;
+import androidx.credentials.exceptions.GetCredentialInterruptedException;
+import androidx.credentials.exceptions.GetCredentialProviderConfigurationException;
+import androidx.credentials.exceptions.GetCredentialUnknownException;
+import androidx.credentials.exceptions.GetCredentialUnsupportedException;
+import androidx.credentials.exceptions.NoCredentialException;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
+import androidx.webkit.WebViewAssetLoader;
 
 public class MainActivity extends Activity {
     private static final int REQ_AUDIO = 301;
@@ -168,9 +180,14 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        WindowCompat.setDecorFitsSystemWindows(getWindow(), true);
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
         getWindow().setStatusBarColor(android.graphics.Color.rgb(24, 20, 17));
-        getWindow().setNavigationBarColor(android.graphics.Color.rgb(18, 14, 12));
+        getWindow().setNavigationBarColor(android.graphics.Color.rgb(24, 20, 17));
+        WindowInsetsControllerCompat insetsController =
+                WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        insetsController.setAppearanceLightStatusBars(false);
+        insetsController.setAppearanceLightNavigationBars(false);
+        getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
 
         preferences = getSharedPreferences(PREFS, MODE_PRIVATE);
         assetLoader = new WebViewAssetLoader.Builder()
@@ -179,6 +196,18 @@ public class MainActivity extends Activity {
 
         rootLayout = new FrameLayout(this);
         rootLayout.setBackgroundColor(android.graphics.Color.rgb(24, 20, 17));
+        ViewCompat.setOnApplyWindowInsetsListener(rootLayout, (view, windowInsets) -> {
+            Insets safeBars = windowInsets.getInsets(
+                    WindowInsetsCompat.Type.systemBars()
+                            | WindowInsetsCompat.Type.displayCutout());
+            Insets imeInsets = windowInsets.getInsets(WindowInsetsCompat.Type.ime());
+            view.setPadding(
+                    safeBars.left,
+                    safeBars.top,
+                    safeBars.right,
+                    Math.max(safeBars.bottom, imeInsets.bottom));
+            return WindowInsetsCompat.CONSUMED;
+        });
 
         webView = new WebView(this);
         rootLayout.addView(webView, new FrameLayout.LayoutParams(
@@ -198,6 +227,7 @@ public class MainActivity extends Activity {
             adView = null;
         }
         setContentView(rootLayout);
+        ViewCompat.requestApplyInsets(rootLayout);
         beginAdsConsentFlow();
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
@@ -362,34 +392,34 @@ public class MainActivity extends Activity {
         String currentUrl = webView.getUrl();
         Uri currentUri = currentUrl == null ? null : Uri.parse(currentUrl);
         if (!isTrustedAppUrl(currentUri)) {
-            reportNativeGoogleError("تعذر بدء تسجيل Google من صفحة غير موثوقة. افتح تطبيق دليلنا ثم أعد المحاولة.");
+            reportNativeGoogleError("CRED_UNTRUSTED_ORIGIN", "افتح تطبيق دليلنا من مصدره الرسمي ثم أعد المحاولة.");
             return;
         }
         if (googleSignInInProgress) {
-            reportNativeGoogleError("طلب تسجيل Google قيد التنفيذ بالفعل. أكمل النافذة الحالية ثم حاول مجدداً.");
+            reportNativeGoogleError("CRED_INTERRUPTED", "طلب تسجيل Google قيد التنفيذ بالفعل. أكمل الطلب الحالي أو أعد المحاولة.");
             return;
         }
         if (!hasValidatedInternetConnection()) {
-            reportNativeGoogleError("تعذر الاتصال بالإنترنت. تحقق من الاتصال ثم أعد تسجيل الدخول عبر Google، أو استخدم البريد وكلمة المرور.");
+            reportNativeGoogleError("CRED_NETWORK", "تحقق من اتصال الإنترنت ثم أعد المحاولة، أو استخدم البريد وكلمة المرور.");
             return;
         }
 
         int playServicesStatus = GoogleApiAvailability.getInstance()
                 .isGooglePlayServicesAvailable(this);
         if (playServicesStatus != ConnectionResult.SUCCESS) {
-            reportNativeGoogleError("خدمات Google Play غير متاحة أو تحتاج إلى تحديث. حدّث خدمات Google Play ثم أعد المحاولة، أو استخدم البريد وكلمة المرور.");
+            reportNativeGoogleError("CRED_PROVIDER_MISSING", "خدمات Google Play غير متاحة أو تحتاج إلى تحديث.");
             return;
         }
 
         int webClientIdResource = getResources().getIdentifier(
                 "default_web_client_id", "string", getPackageName());
         if (webClientIdResource == 0) {
-            reportNativeGoogleError("إعداد Google غير مكتمل في هذا الإصدار. حدّث التطبيق عند توفر النسخة الجديدة، أو استخدم البريد وكلمة المرور.");
+            reportNativeGoogleError("CRED_CONFIG", "إعداد Google غير مكتمل في هذا الإصدار.");
             return;
         }
         String serverClientId = getString(webClientIdResource);
         if (serverClientId == null || serverClientId.trim().isEmpty()) {
-            reportNativeGoogleError("لم يُنشأ معرّف OAuth Web المطلوب لتسجيل Google. استخدم البريد وكلمة المرور حالياً.");
+            reportNativeGoogleError("CRED_CONFIG", "إعداد OAuth Web غير مكتمل في هذا الإصدار.");
             return;
         }
 
@@ -426,7 +456,7 @@ public class MainActivity extends Activity {
                             if (!(credential instanceof CustomCredential)
                                     || !GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
                                     .equals(credential.getType())) {
-                                reportNativeGoogleError("لم يُرجع Google بيانات تسجيل دخول صالحة. اختر حساب Google ثم أعد المحاولة.");
+                                reportNativeGoogleError("CRED_UNKNOWN", "لم يُرجع Google بيانات تسجيل دخول صالحة.");
                                 return;
                             }
 
@@ -436,7 +466,7 @@ public class MainActivity extends Activity {
                                                 ((CustomCredential) credential).getData());
                                 String idToken = googleCredential.getIdToken();
                                 if (idToken == null || idToken.trim().isEmpty()) {
-                                    reportNativeGoogleError("لم يُرجع حساب Google رمز التحقق المطلوب. أعد المحاولة.");
+                                    reportNativeGoogleError("CRED_NO_ACCOUNT", "لم يُرجع Google رمز التحقق المطلوب.");
                                     return;
                                 }
                                 String script = "(function(token){"
@@ -444,12 +474,12 @@ public class MainActivity extends Activity {
                                         + "if(auth&&typeof auth.acceptNativeGoogleIdToken==='function'){"
                                         + "auth.acceptNativeGoogleIdToken(token);"
                                         + "}else if(auth&&typeof auth.reportNativeGoogleError==='function'){"
-                                        + "auth.reportNativeGoogleError('تعذر إكمال تهيئة المصادقة داخل التطبيق.');"
+                                        + "auth.reportNativeGoogleError('تعذر إكمال تهيئة المصادقة داخل التطبيق (رمز: CRED_INIT_FAILED).');"
                                         + "}"
                                         + "})(" + JSONObject.quote(idToken) + ");";
                                 webView.evaluateJavascript(script, null);
-                            } catch (RuntimeException error) {
-                                reportNativeGoogleError("تعذر قراءة بيانات حساب Google. حدّث خدمات Google Play ثم أعد المحاولة.");
+                            } catch (RuntimeException ignored) {
+                                reportNativeGoogleError("CRED_UNKNOWN", "تعذر قراءة بيانات اعتماد Google.");
                             }
                         }
 
@@ -461,39 +491,68 @@ public class MainActivity extends Activity {
                             Uri currentPage = current == null ? null : Uri.parse(current);
                             if (!isTrustedAppUrl(currentPage)) return;
 
-                            String type = error == null ? "" : error.getClass().getSimpleName();
-                            String message;
-                            if (type.contains("Cancellation")) {
-                                message = "ألغيت اختيار حساب Google. يمكنك إعادة المحاولة متى شئت.";
-                            } else if (type.contains("NoCredential")) {
-                                message = "لم نعثر على حساب Google متاح على هذا الجهاز. أضف حساب Google إلى الهاتف ثم أعد المحاولة، أو استخدم البريد وكلمة المرور.";
-                            } else if (type.contains("Network") || !hasValidatedInternetConnection()) {
-                                message = "انقطع الاتصال أثناء تسجيل Google. تحقق من الإنترنت ثم أعد المحاولة.";
-                            } else if (type.contains("ProviderConfiguration") || type.contains("PlayServices")) {
-                                message = "موفر بيانات اعتماد Google أو خدمات Google Play غير متاح. حدّث خدمات Google Play ثم أعد المحاولة.";
-                            } else {
-                                message = "تعذر فتح اختيار حساب Google. تحقق من خدمات Google Play والإنترنت ثم أعد المحاولة، أو استخدم البريد وكلمة المرور.";
-                            }
-                            reportNativeGoogleError(message);
+                            String code = credentialErrorCode(error);
+                            reportNativeGoogleError(code, credentialErrorMessage(code));
                         }
                     }
             );
-        } catch (RuntimeException error) {
-            googleSignInInProgress = false;
-            reportNativeGoogleError("تعذر تشغيل مدير بيانات اعتماد Google على هذا الجهاز. حدّث خدمات Google Play ثم أعد المحاولة.");
+        } catch (RuntimeException ignored) {
+            reportNativeGoogleError("CRED_INIT_FAILED", "تعذر تهيئة مدير بيانات اعتماد Google على هذا الجهاز.");
         }
     }
 
-    private void reportNativeGoogleError(String message) {
+    private String credentialErrorCode(GetCredentialException error) {
+        if (!hasValidatedInternetConnection()) return "CRED_NETWORK";
+        if (error instanceof NoCredentialException) return "CRED_NO_ACCOUNT";
+        if (error instanceof GetCredentialProviderConfigurationException) return "CRED_PROVIDER_MISSING";
+        if (error instanceof GetCredentialUnsupportedException) return "CRED_UNSUPPORTED";
+        if (error instanceof GetCredentialInterruptedException) return "CRED_INTERRUPTED";
+        if (error instanceof GetCredentialCancellationException) return "CRED_CANCELLED";
+        if (error instanceof GetCredentialCustomException) return "CRED_CUSTOM";
+        if (error instanceof GetCredentialUnknownException) return "CRED_UNKNOWN";
+        return "CRED_UNKNOWN";
+    }
+
+    private String credentialErrorMessage(String code) {
+        switch (code) {
+            case "CRED_NO_ACCOUNT":
+                return "لم نعثر على حساب Google متاح على هذا الجهاز. أضف حساباً أو استخدم البريد وكلمة المرور.";
+            case "CRED_PROVIDER_MISSING":
+                return "موفر Google أو خدمات Google Play غير متاح. تحقق من خدمات Google Play.";
+            case "CRED_UNSUPPORTED":
+                return "هذا الجهاز لا يدعم موفر بيانات اعتماد Google الحالي.";
+            case "CRED_INTERRUPTED":
+                return "توقف طلب تسجيل Google قبل اكتماله. أعد المحاولة.";
+            case "CRED_CANCELLED":
+                return "أُلغيت عملية اختيار حساب Google.";
+            case "CRED_CUSTOM":
+                return "رفض موفر Google إكمال طلب بيانات الاعتماد.";
+            case "CRED_NETWORK":
+                return "تعذر الاتصال بخدمات Google. تحقق من الإنترنت.";
+            case "CRED_INIT_FAILED":
+                return "تعذر تهيئة مدير بيانات اعتماد Google.";
+            case "CRED_CONFIG":
+                return "إعداد OAuth الخاص بالتطبيق غير مكتمل.";
+            case "CRED_UNTRUSTED_ORIGIN":
+                return "مصدر صفحة تسجيل الدخول غير موثوق.";
+            default:
+                return "تعذر فتح اختيار حساب Google. أعد المحاولة أو استخدم البريد وكلمة المرور.";
+        }
+    }
+
+    private void reportNativeGoogleError(String code, String detail) {
         googleSignInInProgress = false;
         if (webView == null || isFinishing()) return;
+        String safeCode = code != null && code.matches("CRED_[A-Z_]+") ? code : "CRED_UNKNOWN";
+        String safeDetail = detail == null ? credentialErrorMessage("CRED_UNKNOWN") : detail;
+        String safeMessage = safeDetail + " (رمز: " + safeCode + ").";
         String currentUrl = webView.getUrl();
         Uri currentUri = currentUrl == null ? null : Uri.parse(currentUrl);
         if (!isTrustedAppUrl(currentUri)) return;
         String script = "if(window.DalilnaAuthSupport&&"
                 + "typeof window.DalilnaAuthSupport.reportNativeGoogleError==='function'){"
                 + "window.DalilnaAuthSupport.reportNativeGoogleError("
-                + JSONObject.quote(message == null ? "تعذر تسجيل الدخول عبر Google." : message)
+                + JSONObject.quote(safeMessage)
                 + ");}";
         webView.evaluateJavascript(script, null);
     }

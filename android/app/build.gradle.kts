@@ -162,11 +162,26 @@ tasks.configureEach {
             check(androidClient != null) {
                 "google-services.json must contain the ye.dalilna.app Android client."
             }
-            val webOAuthClients = androidClient["oauth_client"] as? List<*>
-            check(webOAuthClients?.any { oauthClient ->
+            val oauthClients = androidClient["oauth_client"] as? List<*>
+            val webOAuthClients = oauthClients?.filter { oauthClient ->
                 (oauthClient as? Map<*, *>)?.get("client_type")?.toString() == "3"
-            } == true) {
+            }.orEmpty()
+            check(webOAuthClients.isNotEmpty()) {
                 "google-services.json must contain a Web OAuth client for default_web_client_id."
+            }
+            val validAndroidOAuthClients = oauthClients?.filter { oauthClient ->
+                val oauthMap = oauthClient as? Map<*, *>
+                if (oauthMap?.get("client_type")?.toString() != "1") {
+                    false
+                } else {
+                    val androidInfo = oauthMap["android_info"] as? Map<*, *>
+                    val oauthPackage = androidInfo?.get("package_name")?.toString()
+                    val certificateHash = androidInfo?.get("certificate_hash")?.toString().orEmpty()
+                    oauthPackage == "ye.dalilna.app" && certificateHash.isNotBlank()
+                }
+            }.orEmpty()
+            check(validAndroidOAuthClients.isNotEmpty()) {
+                "google-services.json must contain an Android OAuth client for ye.dalilna.app with a certificate_hash."
             }
         }
     }

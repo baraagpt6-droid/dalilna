@@ -20,7 +20,7 @@ function arrayBlock(source, name) {
 }
 
 test("service worker uses the requested isolated cache generation", () => {
-  assert.match(sw, /CACHE_NAME\s*=\s*CACHE_PREFIX\s*\+\s*["']v3\.2\.5-native-google-credential-manager1["']/);
+  assert.match(sw, /CACHE_NAME\s*=\s*CACHE_PREFIX\s*\+\s*["']v3\.2\.6-oauth-insets-diagnostics1["']/);
 });
 
 test("GitHub Pages workflow publishes every offline shell file that exists in the repository", () => {
@@ -46,15 +46,15 @@ test("GitHub Pages injects and validates a configured Firebase Web app before pu
   assert.ok(workflow.includes("test -s _site/firebase-config.js"));
 });
 
-test("GitHub Pages post-deploy smoke test validates the signed 3.2.5 / 4129903 release", () => {
-  assert.ok(workflow.includes('version.webVersion !== "3.2.5"'));
-  assert.ok(workflow.includes('version.version !== "3.2.5"'));
-  assert.ok(workflow.includes('version.androidVersion !== "3.2.5"'));
-  assert.ok(workflow.includes("Number(version.versionCode) !== 4129903"));
-  assert.ok(workflow.includes("Number(version.androidVersionCode) !== 4129903"));
-  assert.ok(workflow.includes('pwaManifest.version !== "3.2.5"'));
-  assert.ok(workflow.includes('content="3.2.5"'));
-  assert.ok(workflow.includes("v3.2.5-native-google-credential-manager1"));
+test("GitHub Pages post-deploy smoke test validates the signed 3.2.6 / 4129904 release", () => {
+  assert.ok(workflow.includes('version.webVersion !== "3.2.6"'));
+  assert.ok(workflow.includes('version.version !== "3.2.6"'));
+  assert.ok(workflow.includes('version.androidVersion !== "3.2.6"'));
+  assert.ok(workflow.includes("Number(version.versionCode) !== 4129904"));
+  assert.ok(workflow.includes("Number(version.androidVersionCode) !== 4129904"));
+  assert.ok(workflow.includes('pwaManifest.version !== "3.2.6"'));
+  assert.ok(workflow.includes('content="3.2.6"'));
+  assert.ok(workflow.includes("v3.2.6-oauth-insets-diagnostics1"));
   assert.doesNotMatch(workflow, /version\.webVersion !== "3\.1\.0"|content="3\.1\.0"|v3\.1\.0-offline-first3/);
 });
 
@@ -94,7 +94,7 @@ test("Pages smoke checks verify all offline resources and the active cache gener
   assert.match(workflow, /offline-data\.js/);
   assert.match(workflow, /readex-pro-arabic\.woff2/);
   assert.match(workflow, /reem-kufi-arabic\.woff2/);
-  assert.match(sw, /v3\.2\.5-native-google-credential-manager1/);
+  assert.match(sw, /v3\.2\.6-oauth-insets-diagnostics1/);
 });
 
 test("PWA document and manifest keep all install paths relative to the GitHub Pages subpath", () => {

@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "dalilna-pwa-";
-const CACHE_NAME = CACHE_PREFIX + "v3.2.5-native-google-credential-manager1";
+const CACHE_NAME = CACHE_PREFIX + "v3.2.6-oauth-insets-diagnostics1";
 const MAX_FETCH_ATTEMPTS = 3;
 const APP_SHELL = [
   "./",
@@ -16,8 +16,8 @@ const APP_SHELL = [
   "./regional-catalog-runtime.js",
   "./smart-upgrades.css?v=3.2.2-quick-jump",
   "./smart-upgrades.js?v=3.2.2-family-order-shortcut",
-  "./auth-support.css?v=3.2.5-native-google-status1",
-  "./auth-support.js?v=3.2.5-native-google-credential-manager1",
+  "./auth-support.css?v=3.2.6-oauth-insets-diagnostics1",
+  "./auth-support.js?v=3.2.6-oauth-insets-diagnostics1",
   "./firebase-config.js?v=3.2.0-auth2",
   "./data-deletion.html",
   "./promo-qr.html",
@@ -65,8 +65,8 @@ const REQUIRED_SHELL = [
   "./regional-catalog-runtime.js",
   "./smart-upgrades.css?v=3.2.2-quick-jump",
   "./smart-upgrades.js?v=3.2.2-family-order-shortcut",
-  "./auth-support.css?v=3.2.5-native-google-status1",
-  "./auth-support.js?v=3.2.5-native-google-credential-manager1",
+  "./auth-support.css?v=3.2.6-oauth-insets-diagnostics1",
+  "./auth-support.js?v=3.2.6-oauth-insets-diagnostics1",
   "./firebase-config.js?v=3.2.0-auth2",
   "./data-deletion.html",
   "./promo-qr.html",

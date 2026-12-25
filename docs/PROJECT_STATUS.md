@@ -496,3 +496,45 @@ This is the workflow inventory from the inspected remote main tree. The current 
 - `GOOGLE_PLAY_HANDOFF_STATUS.md` still exists and has no Git changes. `docs/GOOGLE_PLAY_PRODUCTION_ANSWERS.md` still exists, remains untracked, and was not read or modified.
 - App signing settings were not opened or changed; no `Change key` or `Request reset` action was performed. Release signing used the existing key.
 - Both backup tags `backup-pre-prod-v3.1.0-4129901` and `backup-pre-prod-v3.2.4-4129902` remain present. No unrelated application, `hubaish-*`, `basma-store`, or Cloudflare resource was accessed or modified.
+
+## 15. Dalilna 3.2.6 remediation — 25 December 2026
+
+### Scope and release metadata
+
+- Work is isolated to `ye.dalilna.app`, Play Console app ID `4973244168813276652`, and Firebase project `dalilna-yemen-app`.
+- A new backup tag `backup-pre-prod-v3.2.5-4129903` was created and pushed at the unchanged `origin/main` baseline. Existing backup tags `backup-pre-prod-v3.1.0-4129901` and `backup-pre-prod-v3.2.4-4129902` remain untouched.
+- The next unused version code was confirmed in App Bundle Explorer as `4129904`. The fix branch is `fix/v3.2.6-oauth-insets-diagnostics`, created from `origin/main` in a separate worktree.
+- Root web metadata and Android asset metadata are updated to version `3.2.6`, version code `4129904`. The PWA cache generation is `v3.2.6-oauth-insets-diagnostics1`.
+
+### Firebase OAuth correction
+
+- The previous local `google-services.json` had one matching Android package entry, zero OAuth clients of type `1`, and one Web OAuth client of type `3`.
+- Read-only comparison against the exact Play App Signing and Upload key certificates showed that Firebase already contained both SHA-1 and SHA-256 fingerprints for both certificates. The initial absence of type `1` in the local file was therefore not caused by missing saved certificate fingerprints.
+- Re-downloading `google-services.json` from the Firebase Android app card for `Dalilna Yemen Android` generated a file with project and package matches, two Android OAuth clients of type `1`, and one Web OAuth client of type `3`. The type `1` entries match the App Signing and Upload key SHA-1 fingerprints respectively. SHA-256 fingerprints also matched in the Firebase card comparison.
+- The updated local JSON was copied to the root and isolated worktree app directories. Both paths are ignored by Git. The file contents, OAuth IDs, API values, and full certificate fingerprints are not included in logs or source control.
+- **GitHub Actions secret update remains pending.** The repository secret `DALILNA_GOOGLE_SERVICES_JSON_BASE64` could not be updated through the available execution path because the security layer blocked the attempt to submit its value. No claim is made that the repository secret contains the new JSON. Do not run signed Release CI until this secret is refreshed and independently validated.
+
+### Code changes prepared
+
+- `android/app/build.gradle.kts` retains AndroidX Credential Manager 1.6.0, Play Services adapter 1.6.0 and Google ID 1.2.1. Release prebuild now requires both a Web OAuth client (type `3`) and at least one Android OAuth client (type `1`) with package `ye.dalilna.app` and a nonempty certificate hash. The strict JSON validation remains in the Release prebuild path only.
+- `MainActivity.java` uses explicit exception-class mapping to safe diagnostics: `CRED_NO_ACCOUNT`, `CRED_PROVIDER_MISSING`, `CRED_UNSUPPORTED`, `CRED_INTERRUPTED`, `CRED_CANCELLED`, `CRED_CUSTOM`, `CRED_NETWORK`, `CRED_INIT_FAILED`, and `CRED_UNKNOWN`, with additional codes for configuration and rejected origins. No raw exception message, stack trace, ID token, account name, email, or OAuth value is surfaced.
+- The Credential Manager request continues to use the Activity context, the main-thread executor, `setFilterByAuthorizedAccounts(false)`, and `setAutoSelectEnabled(false)`. Firebase Web Auth remains the only session source; the ID token is passed in memory to the existing callback and is not persisted.
+- Edge-to-edge is enabled explicitly. `WindowInsetsCompat` applies system-bar and display-cutout insets once to the root container and includes IME height when the keyboard is visible. Status and navigation bar icons remain light on the dark window surface. CSS does not add a second top safe-area inset; ordinary browsers keep their existing layout.
+- `android-build-only.yml` now validates both OAuth client types and collects R8 `mapping.txt`, `usage.txt`, `configuration.txt`, and `seeds.txt` into the Release artifact when produced. It requires mapping and usage reports for non-PR Release builds. It remains a build-only workflow and has no Play publishing operation.
+- `deploy-pages.yml` smoke checks now target version `3.2.6` and code `4129904`. Changed PWA files were synchronized to the bundled Android assets and SHA-256 parity was verified locally.
+
+### Validation
+
+- Full `npm test`: 393 passed, 0 failed.
+- Focused Google auth, Android version/manifest and build-workflow tests: 22 passed, 0 failed.
+- Targeted offline, auth, PWA/Android asset synchronization and profile regressions: 94 passed, 0 failed.
+- `git diff --check`: passed. JavaScript syntax checks for `auth-support.js`, `sw.js`, and updated test files: passed. YAML parsing for `android-build-only.yml` and `deploy-pages.yml`: passed.
+- No Android Build, GitHub Actions workflow, deploy, Firebase setting mutation, or Play Console release operation has been run for 3.2.6. The new Credential Manager exception handling has not yet been compiled in Android Debug CI; all PR checks remain required before merge.
+
+### Release gate status and safeguards
+
+- Firebase local JSON content gate: passed (project and package match; type `1` count 2; type `3` count 1; App Signing and Upload key matches verified). Repository Actions secret gate: **pending**, because the existing GitHub secret could not be updated via the available execution path.
+- Full PR/Pages verification and signed artifact gates are not yet run. Release and Production rollout remain blocked until the repository secret is refreshed, PR CI and Pages checks pass, the signed APK/AAB and SHA-256 are verified, R8 mapping/usage are inspected, and Play Console shows no blocking errors.
+- The backup tag `backup-pre-prod-v3.2.5-4129903` is the only new tag in this phase. The older backup tags remain unchanged.
+- Closed testing, `.github/workflows/android-apk.yml`, `GOOGLE_PLAY_HANDOFF_STATUS.md`, App Signing key controls, and the untracked protected `docs/GOOGLE_PLAY_PRODUCTION_ANSWERS.md` were not changed. The protected answers file was not opened or read.
+- No other application, `hubaish-*`, `basma-store`, or Cloudflare project was accessed or changed.

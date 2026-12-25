@@ -693,10 +693,29 @@
       nativeGooglePending = false;
       const button = $("#authGoogleButton");
       if (button) button.disabled = false;
-      showGoogleStatus(
-        String(message || "تعذر تسجيل الدخول عبر Google. أعد المحاولة أو استخدم البريد وكلمة المرور."),
-        "error"
-      );
+
+      const candidate = String(message || "تعذر تسجيل الدخول عبر Google. أعد المحاولة أو استخدم البريد وكلمة المرور.")
+        .replace(/\s+/g, " ")
+        .trim()
+        .slice(0, 320);
+      const codeMatch = candidate.match(/\(رمز:\s*(CRED_[A-Z_]+)\)\.?$/);
+      const allowedCodes = new Set([
+        "CRED_NO_ACCOUNT",
+        "CRED_PROVIDER_MISSING",
+        "CRED_UNSUPPORTED",
+        "CRED_INTERRUPTED",
+        "CRED_CANCELLED",
+        "CRED_CUSTOM",
+        "CRED_NETWORK",
+        "CRED_INIT_FAILED",
+        "CRED_UNKNOWN",
+        "CRED_CONFIG",
+        "CRED_UNTRUSTED_ORIGIN"
+      ]);
+      const safeMessage = codeMatch && allowedCodes.has(codeMatch[1])
+        ? candidate.replace(/\(رمز:[^)]+\)\.?$/, "(رمز: " + codeMatch[1] + ").")
+        : candidate.replace(/\s*\(رمز:[^)]+\)\.?$/, "");
+      showGoogleStatus(safeMessage, "error");
     }
 
     async function acceptNativeGoogleIdToken(idToken) {
