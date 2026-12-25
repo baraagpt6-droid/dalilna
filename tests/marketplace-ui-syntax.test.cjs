@@ -1,5 +1,6 @@
 "use strict";
-const fs=require("node:fs"),path=require("node:path"),vm=require("node:vm"),assert=require("node:assert/strict"),test=require("node:test");
+const fs=require("node:fs"),path=require("node:path"),vm=require("node:vm"),crypto=require("node:crypto"),assert=require("node:assert/strict"),test=require("node:test");
+const digest=file=>crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
 const html=fs.readFileSync("index.html","utf8"),client=fs.readFileSync("marketplace-client.js","utf8"),features=fs.readFileSync("features-2.1.js","utf8"),quickCss=fs.readFileSync("features-2.1.css","utf8"),jobs=fs.readFileSync("scripts/refresh-jobs.cjs","utf8"),sw=fs.readFileSync("sw.js","utf8");
 const workflow=fs.readFileSync(".github/workflows/refresh-regional-catalog.yml","utf8");
 const inline=html.split("<script").slice(1).map(part=>{const start=part.indexOf(">");const end=part.indexOf("</script>");return start>=0&&end>start?part.slice(start+1,end):"";}).filter(code=>code.trim());
@@ -14,21 +15,42 @@ test("smart search uses the local catalogue first and Nominatim as its live fall
  assert.ok(html.includes("/api/places/search"));
  assert.ok(!html.includes("/api/geoapify/search"));
 });
-test("PWA offline-first enhancements stay isolated from the protected Android WebView assets",()=>{
- const androidIndex=fs.readFileSync("android/app/src/main/assets/index.html","utf8");
- const androidSw=fs.readFileSync("android/app/src/main/assets/sw.js","utf8");
+test("Android WebView bundles the same offline shell, auth and smart-upgrade assets as the PWA",()=>{
+ const androidIndex="android/app/src/main/assets/index.html";
+ const androidSw="android/app/src/main/assets/sw.js";
  const androidManifest=JSON.parse(fs.readFileSync("android/app/src/main/assets/manifest.json","utf8"));
+ const assets=[
+  "offline-data.js","category-mapping.json","firebase-config.js","app-native-bridge.js","app-update.js",
+  "smart-upgrades.js","smart-upgrades.css","auth-support.js","auth-support.css","promo-qr.html","promo-qr.js",
+  "marketplace-client.js","profile-manager.js","features-2.1.js","features-2.1.css","v3.0.0.js","v3.0.0.css",
+  "market-price-guide.js","market-price-guide.css","market_prices_yemen.json","jobs-feed.json","manifest.json","version.json",
+  "regions-yemen.js","regions-profiles.js","regional-catalog-runtime.js","privacy.html","data-deletion.html","terms.html"
+ ];
  assert.ok(html.includes("./offline-data.js?v=3.1.0-offline2"));
  assert.ok(html.includes('id="offlineStatus"'));
- assert.ok(sw.includes('CACHE_PREFIX + "v3.1.0-offline-first3"'));
- assert.ok(!androidIndex.includes("offline-data.js"),"The protected Android WebView shell must not be edited in this PWA-only task.");
- assert.ok(!androidIndex.includes('id="offlineStatus"'));
- assert.ok(androidSw.includes("v3.1.0-ui-unified1"),"Android retains its published OTA cache baseline.");
- assert.equal(androidManifest.version,"3.1.0");
- assert.ok(androidManifest.start_url);
+ assert.ok(sw.includes('CACHE_PREFIX + "v3.2.4-account-deletion-data-safety"'));
+ assert.ok(html.includes("./smart-upgrades.js?v=3.2.2-family-order-shortcut"));
+ assert.ok(html.includes("./smart-upgrades.css?v=3.2.2-quick-jump"));
+ assert.ok(html.includes("./auth-support.js?v=3.2.4-account-deletion"));
+ assert.ok(html.includes("./auth-support.css?v=3.2.4-account-deletion"));
+ assert.ok(sw.includes("./smart-upgrades.js?v=3.2.2-family-order-shortcut"));
+ assert.equal(digest("index.html"),digest(androidIndex),"Android WebView HTML differs from the PWA shell");
+ assert.equal(digest("sw.js"),digest(androidSw),"Android service worker differs from the PWA service worker");
+ for(const file of assets){
+  const bundled="android/app/src/main/assets/"+file;
+  assert.ok(fs.existsSync(bundled),file+" is missing from Android assets");
+  assert.equal(digest(file),digest(bundled),file+" differs between PWA and Android");
+ }
+ for(const file of ["fonts/readex-pro-arabic.woff2","fonts/reem-kufi-arabic.woff2","icons/icon.svg","regional-catalog/search_index_light.json"]){
+  const bundled="android/app/src/main/assets/"+file;
+  assert.ok(fs.existsSync(bundled),file+" is missing from Android assets");
+  assert.equal(digest(file),digest(bundled),file+" differs between PWA and Android");
+ }
  const version=JSON.parse(fs.readFileSync("version.json","utf8"));
- assert.equal(version.version,"3.1.0");
- assert.equal(version.versionCode,4129901);
+ assert.equal(androidManifest.version,version.version);
+ assert.ok(androidManifest.start_url);
+ assert.equal(version.version,"3.2.4");
+ assert.equal(version.versionCode,4129902);
 });
 test("marketplace form includes product and rental categories",()=>{
  for(const type of ["phone","car","motorcycle","land","property","apartment","house","honey","coffee","stationery","solar_equipment"])assert.ok(html.includes('value="'+type+'"'),type);
@@ -68,11 +90,13 @@ test("job cards only render apply buttons from approved official provider hosts"
  assert.ok(jobs.includes('function isOfficialApplicationUrl'));
 });
 
-test("PWA version metadata and asset cache tags are 3.1.0",()=>{
- assert.ok(html.includes('content="3.1.0"'));
+test("published app metadata stays at 3.2.4 while existing PWA cache-busters remain stable",()=>{
+ assert.ok(html.includes('content="3.2.4"'));
  assert.ok(html.includes('features-2.1.css?v=3.1.0'));
  assert.ok(html.includes('features-2.1.js?v=3.1.0'));
- assert.ok(sw.includes('CACHE_PREFIX + "v3.1.0-offline-first3"'));
+ assert.ok(html.includes("./smart-upgrades.css?v=3.2.2-quick-jump"));
+ assert.ok(html.includes("./smart-upgrades.js?v=3.2.2-family-order-shortcut"));
+ assert.ok(sw.includes('CACHE_PREFIX + "v3.2.4-account-deletion-data-safety"'));
  assert.ok(sw.includes('"./market_items.json"'));
 });
 test("main directory search loads regional data progressively and persists small chunks",()=>{
@@ -124,9 +148,9 @@ test("Android 3.1.0 reads the shared version.json code and preserves localStorag
  const activity=fs.readFileSync("android/app/src/main/java/ye/dalilna/app/MainActivity.java","utf8");
  const version=JSON.parse(fs.readFileSync("version.json","utf8"));
  assert.ok(gradle.includes('versionCodeForBuild = versionMetadataInt("androidVersionCode")'));
- assert.equal(version.versionCode,4129901);
- assert.equal(version.androidVersionCode,4129901);
- assert.ok(gradle.includes('versionName = "3.1.0"'));
+ assert.equal(version.versionCode,4129902);
+ assert.equal(version.androidVersionCode,4129902);
+ assert.ok(gradle.includes('versionName = "3.2.4"'));
  assert.ok(activity.includes("REMOTE_APP_URL"));
  assert.ok(activity.includes("DalilnaNativeBridge"));
  assert.ok(activity.includes("KEY_STORAGE"));
@@ -181,15 +205,18 @@ test("merchant feed SQL maps latitude, longitude and source metadata to distinct
  assert.ok(feed.includes("ON CONFLICT(client_ref) DO UPDATE"));
  assert.ok(feed.includes("completeSnapshot&&skipped===0"));
 });
-test("Android 3.1.0 cache and version metadata remain synchronized",()=>{
- assert.ok(sw.includes('CACHE_PREFIX + "v3.1.0-offline-first3"'));
- assert.ok(html.includes('content="3.1.0"'));
+test("Android 3.2.4 metadata is retained while its WebView cache matches the PWA",()=>{
+ const androidSw="android/app/src/main/assets/sw.js";
+ assert.equal(digest("sw.js"),digest(androidSw),"Android cache must be built from the current PWA service worker");
+ assert.ok(fs.readFileSync(androidSw,"utf8").includes("smart-upgrades.js"));
+ assert.ok(sw.includes('CACHE_PREFIX + "v3.2.4-account-deletion-data-safety"'));
+ assert.ok(html.includes('content="3.2.4"'));
  const gradle=fs.readFileSync("android/app/build.gradle.kts","utf8");
  const version=JSON.parse(fs.readFileSync("version.json","utf8"));
  assert.ok(gradle.includes('versionCodeForBuild = versionMetadataInt("androidVersionCode")'));
- assert.equal(version.versionCode,4129901);
- assert.equal(version.androidVersionCode,4129901);
- assert.ok(gradle.includes('versionName = "3.1.0"'));
+ assert.equal(version.versionCode,4129902);
+ assert.equal(version.androidVersionCode,4129902);
+ assert.ok(gradle.includes('versionName = "3.2.4"'));
 });
 
 test("daily sync workflow checks jobs, marketplace, exchange and configured merchant feeds",()=>{
@@ -212,9 +239,10 @@ test("empty merchant snapshots never archive existing feed listings",()=>{
 test("quick-jump fallback prevents intrinsic SVGs from rendering as giant black shapes",()=>{
  const start=html.indexOf('<nav class="quick-jump-bar"'),end=html.indexOf('</nav>',start);
  const bar=html.slice(start,end);
- assert.equal((bar.match(/<svg width="18" height="18"/g)||[]).length,3);
- assert.ok(html.includes(".quick-jump-bar{display:grid!important"));
+ assert.equal((bar.match(/<svg width="18" height="18"/g)||[]).length,4);
+ assert.ok(html.includes("grid-template-columns:repeat(2,minmax(0,1fr))"));
  assert.ok(html.includes(".quick-jump-icon svg{display:block!important;width:18px!important;height:18px!important"));
+ assert.ok(bar.includes('id="quickJumpExpatOrder"'));
  assert.ok(html.includes('.quick-jump-btn{display:flex;min-width:0;min-height:48px;align-items:center;justify-content:center;gap:6px;padding:6px 5px;border:1px solid var(--line);border-radius:13px;background:var(--card);color:var(--ink);font:600 11.5px \'Readex Pro\',Tahoma,sans-serif;text-decoration:none;white-space:normal;text-align:center;overflow:hidden}'));
 });
 test("regional catalogue manifest loads quickly while full offline warming runs after Service Worker activation",()=>{
@@ -228,7 +256,7 @@ test("regional catalogue manifest loads quickly while full offline warming runs 
  assert.ok(sw.includes('DALILNA_WARM_OFFLINE_CATALOG'));
 });
 test("service worker refreshes regional data and the profile/Add hub assets from the network",()=>{
- assert.ok(sw.includes('CACHE_PREFIX + "v3.1.0-offline-first3"'));
+ assert.ok(sw.includes('CACHE_PREFIX + "v3.2.4-account-deletion-data-safety"'));
  assert.ok(sw.includes('url.pathname.includes("/regional-catalog/")'));
  assert.ok(sw.includes('url.pathname.endsWith("/app-update.js")'));
  assert.ok(sw.includes('fetch(request, { cache: "no-store" })'));
@@ -236,6 +264,8 @@ test("service worker refreshes regional data and the profile/Add hub assets from
  assert.ok(sw.includes('v3.0.0.js?v=3.1.0-profile-identity1'));
  assert.ok(sw.includes('v3.0.0.css?v=3.1.0-profile-polish1'));
  assert.ok(sw.includes('features-2.1.css?v=3.1.0'));
+ assert.ok(sw.includes('./smart-upgrades.js?v=3.2.2-family-order-shortcut'));
+ assert.ok(sw.includes('./smart-upgrades.css?v=3.2.2-quick-jump'));
 });
 
 test("home results stay mounted in a stable slot and can move to the top search panel",()=>{for(const token of ['id="homeListSlot"','id="latestT"','id="list"','id="searchResultsTop"','id="searchResultList"','id="clearSearch"'])assert.ok(html.includes(token),token);});

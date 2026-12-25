@@ -1,0 +1,226 @@
+name: Build Dalilna signed Android artifacts (no publishing)
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dalilna-build-only-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    env:
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      ADMOB_APP_ID: ${{ secrets.ADMOB_APP_ID }}
+      ADMOB_BANNER_AD_UNIT_ID: ${{ secrets.ADMOB_BANNER_AD_UNIT_ID }}
+    steps:
+      - name: Checkout selected release branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Node.js dependencies
+        run: npm install --no-package-lock --no-audit --no-fund
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.11.1"
+
+      - name: Configure required persistent Android signing key
+        shell: bash
+        run: |
+          set -euo pipefail
+          required=(ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD)
+          for name in "${required[@]}"; do
+            if [[ -z "${!name:-}" ]]; then
+              echo "::error::Missing required Android signing secret: ${name}"
+              exit 1
+            fi
+          done
+          KEYSTORE="$RUNNER_TEMP/dalilna-persistent.keystore"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE"
+          test -s "$KEYSTORE"
+          keytool -list -keystore "$KEYSTORE" -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" >/dev/null
+          mkdir -p release-artifact-metadata
+          keytool -list -v -keystore "$KEYSTORE" -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" | awk '/SHA1:|SHA256:/' > release-artifact-metadata/upload-keystore-fingerprints.txt
+          grep -q 'SHA256:' release-artifact-metadata/upload-keystore-fingerprints.txt
+          echo "ANDROID_KEYSTORE_FILE=$KEYSTORE" >> "$GITHUB_ENV"
+          echo "Persistent Android signing key configured."
+
+      - name: Generate Firebase Web runtime config
+        env:
+          DALILNA_FIREBASE_API_KEY: ${{ vars.DALILNA_FIREBASE_API_KEY }}
+          DALILNA_FIREBASE_AUTH_DOMAIN: ${{ vars.DALILNA_FIREBASE_AUTH_DOMAIN }}
+          DALILNA_FIREBASE_PROJECT_ID: ${{ vars.DALILNA_FIREBASE_PROJECT_ID }}
+          DALILNA_FIREBASE_APP_ID: ${{ vars.DALILNA_FIREBASE_APP_ID }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          required=(DALILNA_FIREBASE_API_KEY DALILNA_FIREBASE_AUTH_DOMAIN DALILNA_FIREBASE_PROJECT_ID DALILNA_FIREBASE_APP_ID)
+          for name in "${required[@]}"; do
+            if [[ -z "${!name:-}" ]]; then
+              echo "::error::Missing required GitHub Actions variable: ${name}"
+              exit 1
+            fi
+          done
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          const firebaseConfig = {
+            apiKey: process.env.DALILNA_FIREBASE_API_KEY,
+            authDomain: process.env.DALILNA_FIREBASE_AUTH_DOMAIN,
+            projectId: process.env.DALILNA_FIREBASE_PROJECT_ID,
+            appId: process.env.DALILNA_FIREBASE_APP_ID
+          };
+          if (firebaseConfig.projectId !== "dalilna-yemen-app") {
+            throw new Error("Firebase project mismatch; expected the active Dalilna web app.");
+          }
+          for (const [key, value] of Object.entries(firebaseConfig)) {
+            if (typeof value !== "string" || !value.trim()) {
+              throw new Error("Incomplete Firebase config field: " + key);
+            }
+          }
+          fs.writeFileSync(
+            "firebase-config.js",
+            "window.DALILNA_FIREBASE_CONFIG = " + JSON.stringify(firebaseConfig) + ";" + String.fromCharCode(10)
+          );
+          console.log("Firebase Web runtime config generated; values suppressed.");
+          NODE
+
+      - name: Build compressed national Yemen search index
+        run: python3 scripts/build_search_index_light.py --catalog-dir regional-catalog --output regional-catalog/search_index_light.json
+
+      - name: Validate release version metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          const file = "version.json";
+          const version = JSON.parse(fs.readFileSync(file, "utf8"));
+          const code = Number(version.androidVersionCode);
+          if (version.version !== "3.2.4" || version.androidVersion !== "3.2.4" ||
+              !Number.isSafeInteger(code) || code !== 4129902 ||
+              Number(version.versionCode) !== code) {
+            throw new Error("Release metadata must match the 3.2.4 / 4129902 release candidate.");
+          }
+          version.androidSigningMode = "persistent";
+          delete version.androidReleaseUrl;
+          version.androidStoreUrl = "https://play.google.com/store/apps/details?id=ye.dalilna.app";
+          version.officialWebUrl = "https://baraagpt6-droid.github.io/dalilna/";
+          version.updatedAt = new Date().toISOString();
+          fs.writeFileSync(file, JSON.stringify(version, null, 2));
+          NODE
+
+      - name: Sync PWA shell and national catalogue into Android WebView assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          TARGET=android/app/src/main/assets
+          mkdir -p "$TARGET/icons" "$TARGET/regional-catalog" "$TARGET/market-price-images" "$TARGET/fonts"
+          cp index.html firebase-config.js offline-data.js category-mapping.json app-native-bridge.js app-update.js smart-upgrades.js smart-upgrades.css auth-support.js auth-support.css promo-qr.html promo-qr.js market-price-guide.js market-price-guide.css market_prices_yemen.json regional-catalog-runtime.js marketplace-client.js profile-manager.js market_items.json features-2.1.js features-2.1.css v3.0.0.js v3.0.0.css jobs-feed.json manifest.json version.json sw.js regions-yemen.js regions-profiles.js privacy.html data-deletion.html terms.html "$TARGET/"
+          cp icons/* "$TARGET/icons/"
+          cp fonts/* "$TARGET/fonts/"
+          cp market-price-images/*.svg "$TARGET/market-price-images/"
+          cp regional-catalog/*.json "$TARGET/regional-catalog/"
+          for name in index.html firebase-config.js offline-data.js category-mapping.json app-native-bridge.js app-update.js smart-upgrades.js smart-upgrades.css auth-support.js auth-support.css promo-qr.html promo-qr.js market-price-guide.js market-price-guide.css market_prices_yemen.json regional-catalog-runtime.js sw.js marketplace-client.js profile-manager.js market_items.json features-2.1.js features-2.1.css v3.0.0.js v3.0.0.css jobs-feed.json manifest.json version.json privacy.html data-deletion.html terms.html; do
+            cmp -s "$name" "$TARGET/$name" || { echo "::error::$name differs between PWA and Android WebView assets."; exit 1; }
+          done
+          for name in icons/icon.svg fonts/readex-pro-arabic.woff2 fonts/reem-kufi-arabic.woff2 regional-catalog/search_index_light.json regional-catalog/manifest.json; do
+            cmp -s "$name" "$TARGET/$name" || { echo "::error::$name differs between PWA and Android WebView assets."; exit 1; }
+          done
+          echo "Android WebView asset parity verified."
+
+      - name: Run complete application test suite
+        run: npm test
+
+      - name: Validate production AdMob identifiers
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "${ADMOB_APP_ID:-}" =~ ^ca-app-pub-[0-9]{16}~[0-9]{10}$ ]] || { echo "::error::Missing or invalid ADMOB_APP_ID."; exit 1; }
+          [[ "${ADMOB_BANNER_AD_UNIT_ID:-}" =~ ^ca-app-pub-[0-9]{16}/[0-9]{10}$ ]] || { echo "::error::Missing or invalid ADMOB_BANNER_AD_UNIT_ID."; exit 1; }
+          echo "Production AdMob identifiers validated."
+
+      - name: Build signed Release APK and AAB
+        run: gradle --no-daemon :android:app:assembleRelease :android:app:bundleRelease
+
+      - name: Verify signed AAB and APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          AAB=android/app/build/outputs/bundle/release/app-release.aab
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          test -s "$AAB"
+          test -s "$APK"
+          jarsigner -verify "$AAB" >/dev/null
+          unzip -t "$AAB" >/dev/null
+          mkdir -p release-artifact-metadata
+          keytool -printcert -jarfile "$AAB" | awk '/SHA1:|SHA256:/' > release-artifact-metadata/aab-signing-fingerprints.txt
+          grep -q 'SHA256:' release-artifact-metadata/aab-signing-fingerprints.txt
+          cmp -s release-artifact-metadata/upload-keystore-fingerprints.txt release-artifact-metadata/aab-signing-fingerprints.txt || {
+            echo "::error::AAB signer fingerprint does not match the configured GitHub upload keystore."
+            exit 1
+          }
+          AAB_MANIFEST_BYTES="$(unzip -p "$AAB" base/manifest/AndroidManifest.xml | wc -c)"
+          [[ "$AAB_MANIFEST_BYTES" -gt 0 ]] || { echo "::error::AAB base manifest is missing."; exit 1; }
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          const metadataPath = "android/app/build/outputs/apk/release/output-metadata.json";
+          const metadata = JSON.parse(fs.readFileSync(metadataPath, "utf8"));
+          const element = metadata.elements?.[0];
+          if (metadata.applicationId !== "ye.dalilna.app" ||
+              Number(element?.versionCode) !== 4129902 ||
+              element?.versionName !== "3.2.4") {
+            throw new Error("AAB output metadata does not match ye.dalilna.app 3.2.4 / 4129902.");
+          }
+          console.log("AAB metadata verified: applicationId, versionName and versionCode.");
+          NODE
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          test -n "$SDK_ROOT" && test -d "$SDK_ROOT/build-tools"
+          BUILD_TOOLS_VERSION="$(ls -1 "$SDK_ROOT/build-tools" | sort -V | tail -n 1)"
+          BUILD_TOOLS="$SDK_ROOT/build-tools/$BUILD_TOOLS_VERSION"
+          BADGING="$("$BUILD_TOOLS/aapt" dump badging "$APK")"
+          ACTUAL_PACKAGE="$(awk -F"'" '/^package: name=/{print $2; exit}' <<< "$BADGING")"
+          ACTUAL_VERSION_CODE="$(awk -F"'" '/^package: name=/{print $4; exit}' <<< "$BADGING")"
+          ACTUAL_VERSION_NAME="$(awk -F"'" '/^package: name=/{print $6; exit}' <<< "$BADGING")"
+          if [[ "$ACTUAL_PACKAGE" != "ye.dalilna.app" || "$ACTUAL_VERSION_CODE" != "4129902" || "$ACTUAL_VERSION_NAME" != "3.2.4" ]]; then
+            echo "::error::APK package, versionName or versionCode does not match the release candidate."
+            exit 1
+          fi
+          EMBEDDED_CODE="$(unzip -p "$APK" assets/version.json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>process.stdout.write(String(JSON.parse(s).androidVersionCode||0)))')"
+          [[ "$EMBEDDED_CODE" == "4129902" ]] || { echo "::error::Embedded OTA versionCode mismatch."; exit 1; }
+          "$BUILD_TOOLS/apksigner" verify --verbose "$APK" >/dev/null
+          echo "Signed AAB and APK verified; certificate fingerprints saved for Play Console comparison. No publishing actions were run."
+
+      - name: Upload signed build artifacts only
+        uses: actions/upload-artifact@v4
+        with:
+          name: dalilna-3.2.4-build-only-${{ github.run_number }}
+          path: |
+            android/app/build/outputs/apk/release/app-release.apk
+            android/app/build/outputs/bundle/release/app-release.aab
+            release-artifact-metadata/upload-keystore-fingerprints.txt
+            release-artifact-metadata/aab-signing-fingerprints.txt
+          if-no-files-found: error
+          retention-days: 30

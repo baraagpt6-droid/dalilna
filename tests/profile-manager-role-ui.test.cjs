@@ -43,7 +43,7 @@ test("customer dashboard hides shop metrics and the free-ad countdown", () => {
 });
 
 test("merchant setup requires store details and offers public-record lookup", () => {
-  const dialog = html.match(/<dialog id="accountDlg">([\s\S]*?)<\/dialog>/)?.[1] || "";
+  const dialog = html.match(/<dialog id="accountDlg"(?:\s+class="[^"]*")?>([\s\S]*?)<\/dialog>/)?.[1] || "";
   for (const id of [
     "merchantSyncPanel", "merchantSyncPhoneInput", "merchantSyncButton",
     "profileStoreNameInput", "profileStoreCategoryInput", "profileStoreCityInput",
@@ -92,7 +92,7 @@ test("Arabic profile messages avoid raw service and network error codes", () => 
 });
 
 test("the service worker cache is versioned for the published profile manager and offline-first shell", () => {
-  assert.match(sw, /const CACHE_NAME = CACHE_PREFIX \+ "v3\.1\.0-offline-first3"/);
-  assert.ok(sw.includes("./profile-manager.js?v=3.1.0-ui-unified2"));
+  assert.match(sw, /const CACHE_NAME = CACHE_PREFIX \+ "v3\.2\.4-account-deletion-data-safety"/);
+  assert.ok(sw.includes("./profile-manager.js?v=3.2.2-auth-state-listener"));
   assert.ok(sw.includes('url.pathname.endsWith("/profile-manager.js")'));
 });

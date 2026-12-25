@@ -24,6 +24,11 @@ function parseDateLabel(value){
  if(m&&ARABIC_MONTHS[m[2]])return new Date(Date.UTC(Number(m[3]),ARABIC_MONTHS[m[2]]-1,Number(m[1]),23,59,59)).toISOString();
  const d=Date.parse(s);return Number.isFinite(d)?new Date(d).toISOString():null;
 }
+function parseDateOnlyUtc(value){
+ const s=String(value||"").trim();
+ const timestamp=Date.parse(s+" 00:00:00 UTC");
+ return Number.isFinite(timestamp)?new Date(timestamp).toISOString():parseDateLabel(s);
+}
 function decodePreserving(value){
  return String(value||"").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(Number(n)));
 }
@@ -115,7 +120,7 @@ function parseCareersSaJob(html,url,fallbackTitle){
  const location=locationMatch?locationMatch[1]:"Saudi Arabia";
  const dateLine=lines.find(line=>/First found/i.test(line))||"";
  const firstFound=(dateLine.match(/First found\s*(\d{1,2}\s+[A-Za-z]+\s+\d{4})/i)||[])[1];
- const publishedAt=firstFound?parseDateLabel(firstFound):new Date(now).toISOString();
+ const publishedAt=firstFound?parseDateOnlyUtc(firstFound):new Date(now).toISOString();
  const eligibility=/Targeting Saudi nationals/i.test(lines.join(" "))?"Saudi nationals":"";
  const applicationUrl=firstDirectApplicationLink(html)||(isOfficialApplicationUrl(url)?url:"");
  if(!applicationUrl)return null;

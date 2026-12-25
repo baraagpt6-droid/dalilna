@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "dalilna-pwa-";
-const CACHE_NAME = CACHE_PREFIX + "v3.1.0-offline-first3";
+const CACHE_NAME = CACHE_PREFIX + "v3.2.4-account-deletion-data-safety";
 const MAX_FETCH_ATTEMPTS = 3;
 const APP_SHELL = [
   "./",
@@ -14,7 +14,15 @@ const APP_SHELL = [
   "./regions-yemen.js",
   "./regions-profiles.js",
   "./regional-catalog-runtime.js",
-  "./profile-manager.js?v=3.1.0-ui-unified2",
+  "./smart-upgrades.css?v=3.2.2-quick-jump",
+  "./smart-upgrades.js?v=3.2.2-family-order-shortcut",
+  "./auth-support.css?v=3.2.4-account-deletion",
+  "./auth-support.js?v=3.2.4-account-deletion",
+  "./firebase-config.js?v=3.2.0-auth2",
+  "./data-deletion.html",
+  "./promo-qr.html",
+  "./promo-qr.js?v=3.2.0",
+  "./profile-manager.js?v=3.2.2-auth-state-listener",
   "./features-2.1.js?v=3.1.0",
   "./features-2.1.css?v=3.1.0",
   "./v3.0.0.js?v=3.1.0-profile-identity1",
@@ -27,6 +35,7 @@ const APP_SHELL = [
   "./regional-catalog/manifest.json?v=3.1.0",
   "./regional-catalog/search_index_light.json?v=3.1.0-pharmacy24",
   "./privacy.html",
+  "./data-deletion.html",
   "./terms.html",
   "./icons/icon.svg",
   "./fonts/readex-pro-arabic.woff2",
@@ -54,6 +63,14 @@ const REQUIRED_SHELL = [
   "./regions-yemen.js",
   "./regions-profiles.js",
   "./regional-catalog-runtime.js",
+  "./smart-upgrades.css?v=3.2.2-quick-jump",
+  "./smart-upgrades.js?v=3.2.2-family-order-shortcut",
+  "./auth-support.css?v=3.2.4-account-deletion",
+  "./auth-support.js?v=3.2.4-account-deletion",
+  "./firebase-config.js?v=3.2.0-auth2",
+  "./data-deletion.html",
+  "./promo-qr.html",
+  "./promo-qr.js?v=3.2.0",
   "./regional-catalog/manifest.json?v=3.1.0",
   "./regional-catalog/search_index_light.json?v=3.1.0-pharmacy24"
 ];
@@ -310,6 +327,7 @@ self.addEventListener("fetch", event => {
       } catch (_) {
         const cache = await caches.open(CACHE_NAME);
         const cached =
+          await cache.match(request) ||
           await cache.match(new URL("./index.html", self.registration.scope).href) ||
           await cache.match(new URL("./", self.registration.scope).href);
 

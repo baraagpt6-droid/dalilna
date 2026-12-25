@@ -20,7 +20,7 @@ function arrayBlock(source, name) {
 }
 
 test("service worker uses the requested isolated cache generation", () => {
-  assert.match(sw, /CACHE_NAME\s*=\s*CACHE_PREFIX\s*\+\s*["']v3\.1\.0-offline-first3["']/);
+  assert.match(sw, /CACHE_NAME\s*=\s*CACHE_PREFIX\s*\+\s*["']v3\.2\.4-account-deletion-data-safety["']/);
 });
 
 test("GitHub Pages workflow publishes every offline shell file that exists in the repository", () => {
@@ -32,6 +32,18 @@ test("GitHub Pages workflow publishes every offline shell file that exists in th
   assert.match(workflow, /test\s+-s\s+_site\/category-mapping\.json/);
   assert.match(workflow, /test\s+-s\s+_site\/fonts\/readex-pro-arabic\.woff2/);
   assert.match(workflow, /test\s+-s\s+_site\/fonts\/reem-kufi-arabic\.woff2/);
+});
+
+test("GitHub Pages injects and validates a configured Firebase Web app before publishing", () => {
+  for (const name of ["DALILNA_FIREBASE_API_KEY", "DALILNA_FIREBASE_AUTH_DOMAIN", "DALILNA_FIREBASE_PROJECT_ID", "DALILNA_FIREBASE_APP_ID"]) {
+    assert.match(workflow, new RegExp(name + ":\\s*\\$\\{\\{\\s*vars\\." + name + "\\s*\\}\\}"));
+  }
+  assert.ok(workflow.includes("Generate Firebase Web runtime config"));
+  assert.ok(workflow.includes("firebase-config.js"));
+  assert.ok(workflow.includes("DALILNA_FIREBASE_CONFIG"));
+  assert.ok(workflow.includes("firebaseConfig.projectId"));
+  assert.ok(workflow.includes("dalilna-yemen-app"));
+  assert.ok(workflow.includes("test -s _site/firebase-config.js"));
 });
 
 test("local static build keeps offline data, category mapping and WOFF2 font files", () => {
@@ -70,7 +82,7 @@ test("Pages smoke checks verify all offline resources and the active cache gener
   assert.match(workflow, /offline-data\.js/);
   assert.match(workflow, /readex-pro-arabic\.woff2/);
   assert.match(workflow, /reem-kufi-arabic\.woff2/);
-  assert.match(workflow, /offline-first3/);
+  assert.match(sw, /account-deletion-data-safety/);
 });
 
 test("PWA document and manifest keep all install paths relative to the GitHub Pages subpath", () => {

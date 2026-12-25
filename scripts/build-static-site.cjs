@@ -8,6 +8,7 @@ const output = path.join(root, "dist");
 
 const publicFiles = [
   "index.html",
+  "firebase-config.js",
   "offline-data.js",
   "category-mapping.json",
   "app-native-bridge.js",
@@ -16,7 +17,14 @@ const publicFiles = [
   "market-price-guide.css",
   "market_prices_yemen.json",
   "regional-catalog-runtime.js",
+  "smart-upgrades.js",
+  "smart-upgrades.css",
+  "auth-support.js",
+  "auth-support.css",
+  "promo-qr.html",
+  "promo-qr.js",
   "marketplace-client.js",
+  "profile-manager.js",
   "market_items.json",
   "features-2.1.js",
   "features-2.1.css",
@@ -29,6 +37,7 @@ const publicFiles = [
   "regions-yemen.js",
   "regions-profiles.js",
   "privacy.html",
+  "data-deletion.html",
   "terms.html",
   "app-ads.txt",
   "store/index.html",
@@ -68,12 +77,30 @@ function build() {
   fs.mkdirSync(output, { recursive: true });
   for (const file of publicFiles) copyFile(file);
   for (const directory of publicDirectories) copyPublicDirectory(directory);
+
+  const firebaseConfig = {
+    apiKey: process.env.DALILNA_FIREBASE_API_KEY || "",
+    authDomain: process.env.DALILNA_FIREBASE_AUTH_DOMAIN || "",
+    projectId: process.env.DALILNA_FIREBASE_PROJECT_ID || "",
+    appId: process.env.DALILNA_FIREBASE_APP_ID || "",
+    messagingSenderId: process.env.DALILNA_FIREBASE_MESSAGING_SENDER_ID || "",
+    storageBucket: process.env.DALILNA_FIREBASE_STORAGE_BUCKET || ""
+  };
+  const firebaseAuthConfigured = ["apiKey", "authDomain", "projectId", "appId"]
+    .every(key => firebaseConfig[key].trim().length > 0);
+  const runtimeFirebaseConfig = firebaseAuthConfigured ? firebaseConfig : null;
+  fs.writeFileSync(
+    path.join(output, "firebase-config.js"),
+    "window.DALILNA_FIREBASE_CONFIG = " + JSON.stringify(runtimeFirebaseConfig) + ";\n"
+  );
+
   fs.writeFileSync(path.join(output, ".nojekyll"), "");
 
   const required = [
     "index.html",
     "store/index.html",
     "privacy.html",
+    "data-deletion.html",
     "terms.html",
     "app-ads.txt",
     "jobs-feed.json",
@@ -93,6 +120,7 @@ function build() {
     includesPwa: true,
     includesLandingPage: true,
     includesPrivacyAndTerms: true,
+    includesAccountDeletionPage: true,
     includesNationalSearchIndex: true
   }, null, 2) + "\n");
 }
