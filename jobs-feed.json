@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-25T06:39:31.764Z",
+  "fetchedAt": "2026-12-25T18:54:10.742Z",
   "refreshedBy": "GitHub Actions six-hour jobs refresh",
   "sources": [
     {
@@ -13,7 +13,7 @@
       "name": "YemenHR public channel",
       "url": "https://t.me/s/hr_yemen",
       "status": "ok",
-      "count": 1
+      "count": 0
     },
     {
       "name": "Careers.sa public listings",
