@@ -101,7 +101,12 @@ test("customer and merchant identities stay separate; Add hub and shop journey w
     });
 
     await page.goto(origin + "/index.html", { waitUntil: "domcontentloaded" });
+    await page.locator("#welcomeGuestTopButton").waitFor({ state: "visible", timeout: 15000 });
+    await page.locator("#welcomeGuestTopButton").click();
+    await page.locator("#dalilnaWelcomeScreen").waitFor({ state: "hidden" });
+    await page.locator("#accountBtn").click();
     await page.locator("#accountDlg").waitFor({ state: "visible", timeout: 15000 });
+    await page.locator("#profileEditToggle").click();
     await page.locator("#profileEditForm").waitFor({ state: "visible" });
     const profileTitleMetrics = await page.locator("#accountDlg .dlg-body > h2").evaluate(el => {
       const style = getComputedStyle(el);

@@ -256,3 +256,11 @@ This is the workflow inventory from the inspected remote main tree. The current 
 - Regression tests were updated to assert the dynamic version checks and build-time catalogue regeneration. They compare Android version identity fields rather than stale catalogue metadata; no file under `android/` was changed.
 - Local checks on the maintenance worktree: YAML parse passed; extracted Node validator syntax passed; six validator scenarios passed (3.2.4 valid, 3.2.5 valid, mismatched names rejected, non-positive code rejected, Gradle name mismatch rejected, Gradle code mismatch rejected); focused tests passed 65/65; full `npm test` passed 374/374; `git diff --check` passed.
 - Validation was completed on the rebased maintenance branch. The branch is one maintenance commit ahead of origin/main `a4e5aff7cbcb0b377d77d26e44c50ab6e921fcc2`. The merged main head and automatic Pages deployment are verified separately after merge.
+
+
+### PR quality follow-up — browser journey alignment
+
+- PR #72 initially passed its public-directory verification check but failed the quality workflow's real-browser journey twice. The failure was isolated to the existing E2E test opening `#accountDlg` immediately after page load, even though first-run users first see the welcome gate and must choose guest browsing before opening the account screen.
+- Updated `tests/e2e/profile-shop-favourites.e2e.cjs` to model the actual user journey: wait for the guest action, select guest browsing, wait for the welcome screen to close, open the account button, then open the profile editor. No application UI or backend source file was changed.
+- The maintenance laptop does not have the Playwright Chromium executable in its local cache. The E2E test was therefore not runnable locally; no browser was downloaded or installed. GitHub PR CI must verify this browser step in its Chromium-enabled runner before merge.
+- After this test-only adjustment, local `npm test` passed again: 374/374, zero failures. The targeted Playwright E2E check remains a remote PR gate.
