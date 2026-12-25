@@ -151,19 +151,28 @@ test("customer and merchant identities stay separate; Add hub and shop journey w
     await page.locator('#v3RoleSwitcher [data-profile-role="customer"]').click();
     await page.locator("#profileEditForm").waitFor({ state: "hidden" });
 
-    // Switching to seller first time asks for store name only; personal name and phone stay intact.
+    // Switching to seller keeps the customer name hidden, preserves the shared phone, and requires the store name, category and governorate.
     await page.locator('#v3RoleSwitcher [data-profile-role="merchant"]').click();
     await page.locator("#profileEditForm").waitFor({ state: "visible" });
     await page.locator("#profileStoreNameRow").waitFor({ state: "visible" });
     assert.equal(await page.locator("#profileCustomerNameRow").isVisible(), false);
-    assert.equal(await page.locator("#profilePhoneRow").isVisible(), false);
+    assert.equal(await page.locator("#profilePhoneRow").isVisible(), true);
     assert.equal(await page.locator("#profilePhoneInput").inputValue(), sharedPhone);
     await page.locator("#profileStoreNameInput").fill(merchantName);
+    await page.locator("#profileStoreCategoryInputButton").click();
+    await page.locator('#pickerList [data-pval="services"]').click();
+    await page.locator("#profileStoreCityInputButton").click();
+    await page.locator('#pickerList [data-pval="إب"]').click();
     await page.locator("#profileEditSave").click();
     await page.locator("#accountDlg").waitFor({ state: "hidden" });
 
     profile = await page.evaluate(() => JSON.parse(localStorage.getItem("dalilna_app_v6") || "{}").profile);
-    assert.deepEqual(profile, {
+    assert.deepEqual({
+      customerName: profile.customerName,
+      storeName: profile.storeName,
+      phone: profile.phone,
+      activeRole: profile.activeRole
+    }, {
       customerName,
       storeName: merchantName,
       phone: sharedPhone,
@@ -240,7 +249,12 @@ test("customer and merchant identities stay separate; Add hub and shop journey w
     state = await page.evaluate(() => JSON.parse(localStorage.getItem("dalilna_app_v6") || "{}"));
     assert.ok(state.items.some(item => item.id === shopId), "The shop should survive an app reload.");
     assert.ok(state.favs.includes(shopId), "The favourite should survive an app reload.");
-    assert.deepEqual(state.profile, {
+    assert.deepEqual({
+      customerName: state.profile.customerName,
+      storeName: state.profile.storeName,
+      phone: state.profile.phone,
+      activeRole: state.profile.activeRole
+    }, {
       customerName,
       storeName: merchantName,
       phone: sharedPhone,
