@@ -263,9 +263,13 @@ test("customer and merchant identities stay separate; Add hub and shop journey w
 
     await page.locator("#accountBtn").click();
     await page.locator("#accountDlg").waitFor({ state: "visible" });
-    assert.equal(await page.locator("#profileName").textContent(), merchantName);
+    assert.equal(await page.locator("#profileHeading").textContent(), "\u0645\u0644\u0641 \u0627\u0644\u0645\u062a\u062c\u0631");
+    assert.equal(await page.locator("#profileName").textContent(), "\u0632\u0627\u0626\u0631");
+    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("dalilna_app_v6") || "{}").profile.storeName), merchantName);
     await page.locator('#v3RoleSwitcher [data-profile-role="customer"]').click();
-    assert.equal(await page.locator("#profileName").textContent(), customerName);
+    assert.equal(await page.locator("#profileHeading").textContent(), "\u0645\u0644\u0641\u064a \u0627\u0644\u0634\u062e\u0635\u064a");
+    assert.equal(await page.locator("#profileName").textContent(), "\u0632\u0627\u0626\u0631");
+    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("dalilna_app_v6") || "{}").profile.customerName), customerName);
     await page.locator("#accClose").click();
 
     await page.locator("#navAdd").evaluate(button => button.click());
