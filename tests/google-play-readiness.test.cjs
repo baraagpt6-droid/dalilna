@@ -168,6 +168,9 @@ test("Android update notices and settings route only to the official Google Play
   assert.ok(html.includes('id="profileEditForm"'));
   assert.ok(customerScript.includes("api.openProfileEditor("));
   assert.doesNotMatch(customerScript, /v3CustomerDialog|v3CustomerRegisterBtn/);
-  assert.equal(read("version.json"), read("android/app/src/main/assets/version.json"));
+  const bundledVersion = JSON.parse(read("android/app/src/main/assets/version.json"));
+  for (const key of ["version", "versionCode", "webVersion", "androidVersion", "androidVersionCode"]) {
+    assert.equal(bundledVersion[key], version[key], "Android version metadata field is stale: " + key);
+  }
   assert.equal(read("app-update.js"), read("android/app/src/main/assets/app-update.js"));
 });

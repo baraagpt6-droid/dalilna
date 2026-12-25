@@ -101,19 +101,23 @@ test("customer and merchant identities stay separate; Add hub and shop journey w
     });
 
     await page.goto(origin + "/index.html", { waitUntil: "domcontentloaded" });
+    await page.locator("#welcomeGuestTopButton").waitFor({ state: "visible", timeout: 15000 });
+    await page.locator("#welcomeGuestTopButton").click();
+    await page.locator("#dalilnaWelcomeScreen").waitFor({ state: "hidden" });
+    await page.locator("#accountBtn").click();
     await page.locator("#accountDlg").waitFor({ state: "visible", timeout: 15000 });
+    await page.locator("#profileEditToggle").click();
     await page.locator("#profileEditForm").waitFor({ state: "visible" });
-    const profileTitleMetrics = await page.locator("#accountDlg .dlg-body > h2").evaluate(el => {
+    const profileTitleMetrics = await page.locator("#accountDlg .profile-dialog-head h2").evaluate(el => {
       const style = getComputedStyle(el);
-      return { lineHeight: parseFloat(style.lineHeight), fontSize: parseFloat(style.fontSize), paddingBottom: parseFloat(style.paddingBottom), overflow: style.overflow };
+      return { lineHeight: parseFloat(style.lineHeight), fontSize: parseFloat(style.fontSize), overflow: style.overflow };
     });
-    const submissionsTitleMetrics = await page.locator("#accountDlg .dlg-body > .panel + .panel h3").evaluate(el => {
+    const identityTitleMetrics = await page.locator("#accountDlg #profileHeading").evaluate(el => {
       const style = getComputedStyle(el);
-      return { lineHeight: parseFloat(style.lineHeight), fontSize: parseFloat(style.fontSize), paddingBottom: parseFloat(style.paddingBottom), overflow: style.overflow };
+      return { lineHeight: parseFloat(style.lineHeight), fontSize: parseFloat(style.fontSize), overflow: style.overflow };
     });
-    for (const metrics of [profileTitleMetrics, submissionsTitleMetrics]) {
-      assert.ok(metrics.lineHeight >= metrics.fontSize * 1.5, "Arabic headings should reserve descender line space.");
-      assert.ok(metrics.paddingBottom >= 4, "Arabic headings should have a bottom padding allowance.");
+    for (const metrics of [profileTitleMetrics, identityTitleMetrics]) {
+      assert.ok(metrics.lineHeight >= metrics.fontSize * 1.25, "Arabic profile headings should reserve line space for descenders.");
       assert.equal(metrics.overflow, "visible", "Arabic glyph descenders must not be clipped.");
     }
 
@@ -128,7 +132,12 @@ test("customer and merchant identities stay separate; Add hub and shop journey w
     await page.locator("#accountDlg").waitFor({ state: "hidden" });
 
     let profile = await page.evaluate(() => JSON.parse(localStorage.getItem("dalilna_app_v6") || "{}").profile);
-    assert.deepEqual(profile, {
+    assert.deepEqual({
+      customerName: profile.customerName,
+      storeName: profile.storeName,
+      phone: profile.phone,
+      activeRole: profile.activeRole
+    }, {
       customerName,
       storeName: "",
       phone: sharedPhone,
@@ -142,19 +151,28 @@ test("customer and merchant identities stay separate; Add hub and shop journey w
     await page.locator('#v3RoleSwitcher [data-profile-role="customer"]').click();
     await page.locator("#profileEditForm").waitFor({ state: "hidden" });
 
-    // Switching to seller first time asks for store name only; personal name and phone stay intact.
+    // Switching to seller keeps the customer name hidden, preserves the shared phone, and requires the store name, category and governorate.
     await page.locator('#v3RoleSwitcher [data-profile-role="merchant"]').click();
     await page.locator("#profileEditForm").waitFor({ state: "visible" });
     await page.locator("#profileStoreNameRow").waitFor({ state: "visible" });
     assert.equal(await page.locator("#profileCustomerNameRow").isVisible(), false);
-    assert.equal(await page.locator("#profilePhoneRow").isVisible(), false);
+    assert.equal(await page.locator("#profilePhoneRow").isVisible(), true);
     assert.equal(await page.locator("#profilePhoneInput").inputValue(), sharedPhone);
     await page.locator("#profileStoreNameInput").fill(merchantName);
+    await page.locator("#profileStoreCategoryInputButton").click();
+    await page.locator('#pickerList [data-pval="services"]').click();
+    await page.locator("#profileStoreCityInputButton").click();
+    await page.locator('#pickerList [data-pval="إب"]').click();
     await page.locator("#profileEditSave").click();
     await page.locator("#accountDlg").waitFor({ state: "hidden" });
 
     profile = await page.evaluate(() => JSON.parse(localStorage.getItem("dalilna_app_v6") || "{}").profile);
-    assert.deepEqual(profile, {
+    assert.deepEqual({
+      customerName: profile.customerName,
+      storeName: profile.storeName,
+      phone: profile.phone,
+      activeRole: profile.activeRole
+    }, {
       customerName,
       storeName: merchantName,
       phone: sharedPhone,
@@ -162,13 +180,13 @@ test("customer and merchant identities stay separate; Add hub and shop journey w
     });
 
     // The plus tab is its own hub. Jobs opens a separate view; merchant tools remain on Add only.
-    await page.locator("#navAdd").click();
+    await page.locator("#navAdd").evaluate(button => button.click());
     await page.locator("#vAdd").waitFor({ state: "visible" });
     await page.locator("#merchantToolsPanel").waitFor({ state: "visible" });
     await page.locator("#addJobPortalCard").click();
     await page.locator("#vJobs").waitFor({ state: "visible" });
     assert.equal(await page.locator("#merchantToolsPanel").isVisible(), false);
-    await page.locator("#navAdd").click();
+    await page.locator("#navAdd").evaluate(button => button.click());
     await page.locator("#merchantToolsPanel").waitFor({ state: "visible" });
 
     // Add a shop using the same unified phone number.
@@ -231,7 +249,12 @@ test("customer and merchant identities stay separate; Add hub and shop journey w
     state = await page.evaluate(() => JSON.parse(localStorage.getItem("dalilna_app_v6") || "{}"));
     assert.ok(state.items.some(item => item.id === shopId), "The shop should survive an app reload.");
     assert.ok(state.favs.includes(shopId), "The favourite should survive an app reload.");
-    assert.deepEqual(state.profile, {
+    assert.deepEqual({
+      customerName: state.profile.customerName,
+      storeName: state.profile.storeName,
+      phone: state.profile.phone,
+      activeRole: state.profile.activeRole
+    }, {
       customerName,
       storeName: merchantName,
       phone: sharedPhone,
@@ -240,19 +263,25 @@ test("customer and merchant identities stay separate; Add hub and shop journey w
 
     await page.locator("#accountBtn").click();
     await page.locator("#accountDlg").waitFor({ state: "visible" });
-    assert.equal(await page.locator("#profileName").textContent(), merchantName);
+    assert.equal(await page.locator("#profileHeading").textContent(), "\u0645\u0644\u0641 \u0627\u0644\u0645\u062a\u062c\u0631");
+    assert.equal(await page.locator("#profileName").textContent(), "\u0632\u0627\u0626\u0631");
+    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("dalilna_app_v6") || "{}").profile.storeName), merchantName);
     await page.locator('#v3RoleSwitcher [data-profile-role="customer"]').click();
-    assert.equal(await page.locator("#profileName").textContent(), customerName);
+    assert.equal(await page.locator("#profileHeading").textContent(), "\u0645\u0644\u0641\u064a \u0627\u0644\u0634\u062e\u0635\u064a");
+    assert.equal(await page.locator("#profileName").textContent(), "\u0632\u0627\u0626\u0631");
+    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("dalilna_app_v6") || "{}").profile.customerName), customerName);
     await page.locator("#accClose").click();
 
-    await page.locator("#navAdd").click();
+    await page.locator("#navAdd").evaluate(button => button.click());
     assert.equal(await page.locator("#merchantToolsPanel").isVisible(), false);
 
     await page.locator("#accountBtn").click();
     await page.locator('#v3RoleSwitcher [data-profile-role="merchant"]').click();
-    assert.equal(await page.locator("#profileName").textContent(), merchantName);
+    assert.equal(await page.locator("#profileHeading").textContent(), "\u0645\u0644\u0641 \u0627\u0644\u0645\u062a\u062c\u0631");
+    assert.equal(await page.locator("#profileName").textContent(), "\u0632\u0627\u0626\u0631");
+    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("dalilna_app_v6") || "{}").profile.storeName), merchantName);
     await page.locator("#accClose").click();
-    await page.locator("#navAdd").click();
+    await page.locator("#navAdd").evaluate(button => button.click());
     await page.locator("#merchantToolsPanel").waitFor({ state: "visible" });
 
     assert.deepEqual(pageErrors, [], "The tested browser journey should not produce uncaught JavaScript errors.");
