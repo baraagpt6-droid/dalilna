@@ -459,7 +459,40 @@ This is the workflow inventory from the inspected remote main tree. The current 
 - Full `npm test`: 392 passed, 0 failed. Focused Google/Gradle/metadata/workflow validation: 40 passed, 0 failed. Targeted Google/cache/profile/offline regression validation: 57 passed, 0 failed. PR #77 quality checks passed, including Chromium E2E and Android Debug APK; the verify workflow also passed.
 - `node --check` for updated JavaScript files, YAML parse for `android-build-only.yml` and `deploy-pages.yml`, `git diff --check`, and root-to-Android asset hash checks passed.
 - The signed Release build-only workflow `android-build-only.yml` completed successfully as run `51788810881`. It generated `3.2.5 (4129903)`, validated the Firebase Android client and Web OAuth configuration, ran the full application test suite, built both Release outputs, and verified APK/AAB signing and version metadata. The AAB resource table and APK resource table both contain `default_web_client_id`.
-- PR #77 is merged. GitHub Pages deployment run `51788359784` completed successfully. The homepage, `privacy.html`, `data-deletion.html`, `firebase-config.js`, the versioned `auth-support.js`, and `sw.js` all returned HTTP 200. The Firebase Web config was checked for a non-null runtime object without logging any values. No Production rollout or Play publishing action was performed.
+- PR #77 is merged. GitHub Pages deployment run `51788359784` completed successfully. The homepage, `privacy.html`, `data-deletion.html`, `firebase-config.js`, the versioned `auth-support.js`, and `sw.js` all returned HTTP 200. The Firebase Web config was checked for a non-null runtime object without logging any values. At the time this build-and-pages phase completed, no Production submission had yet been performed; see section 14 for the later Production submission.
 - The backup tag `backup-pre-prod-v3.2.4-4129902` was created at the original `origin/main` state and pushed to GitHub. Existing `backup-pre-prod-v3.1.0-4129901` remains untouched.
 - The downloaded signed APK is `C:\\Dalilna_Project\\release-artifacts\\Dalilna-3.2.5-4129903-release.apk` (7,466,737 bytes). The downloaded signed AAB is `C:\\Dalilna_Project\\release-artifacts\\Dalilna-3.2.5-4129903-release.aab` (9,918,327 bytes). The CI artifact and signing metadata are retained under `C:\\Dalilna_Project\\release-artifacts\\dalilna-3.2.5-4129903-run51788810881\\`.
-- No changes were made to `android-apk.yml`, Closed testing, unrelated applications, Cloudflare, signing-key management, or the protected handoff files. The workflow stopped after artifact upload and validation; no `Start rollout to Production` action was run.
+- The build-only workflow stopped after artifact upload and validation; it did not perform any Google Play publication action. Production submission was performed later as recorded in section 14.
+
+## 14. Production submission for Dalilna 3.2.5 — 25 December 2026
+
+### Application and upload guard
+
+- The Production Console URL was verified in the existing Chrome window to contain app ID `4973244168813276652`, and the displayed app was `دليلنا — دليل اليمن` with package `ye.dalilna.app`. No other app was opened.
+- App Bundle Explorer showed 8 versions. The highest previously uploaded version was `3.2.4 (4129902)`; `4129903` was unused before upload.
+- The local file `C:\\Dalilna_Project\\release-artifacts\\Dalilna-3.2.5-4129903-release.aab` was `9,918,327` bytes. Its SHA-256 was `CEAE51D1C82E49968C0DAC46FD370B53FF03C1CED5819BCEC4BBECFB8E0791AE`; `jarsigner -verify` passed. The corresponding APK was checked by `aapt` for package `ye.dalilna.app`, version name `3.2.5`, and version code `4129903`.
+- Play Console accepted the uploaded AAB and displayed `4129903 (3.2.5)`, API levels `24+`, and Target SDK `36`.
+
+### Release notes and rollout configuration
+
+- Arabic (`ar`): `إضافة تسجيل الدخول الأصلي بحساب Google داخل التطبيق مباشرة دون فتح متصفح خارجي، وتحسين رسائل المصادقة في المتصفحات، وتحسينات عامة في الاستقرار والأداء。`
+- English (`en-US`): `Added native in-app Google Sign-In using Credential Manager without opening an external browser, improved authentication messages in browsers, and general stability improvements.`
+- Play Console confirmed release notes for `2 of 2 languages`. The Preview and confirm step displayed `Ready to release`, showed no devices removed from support, and no blocking App content or API 36 issue.
+- Rollout percentage was `100.0%`. The `Available in all targeted countries` option was selected. The Production track showed `178 countries / regions` and `14 installs` on active devices. The saved Publishing overview change described the action as `Start full rollout`.
+- Three non-blocking recommendations appeared on the Production dashboard: edge-to-edge may not display for all users; deprecated APIs or parameters are used for edge-to-edge; optimize memory and performance with R8. No critical blocker was shown.
+
+### Submission result
+
+- The Console confirmation dialog was `Send 1 change for review?`; `Send changes for review` was confirmed.
+- Submission Activity recorded submission ID `8`, submitted `December 25, 2026 at 9:32 PM` (Asia/Kuala_Lumpur), with Changes `Production` only.
+- Production track status displayed exactly: `Release 4129903 (3.2.5) in review`. The track summary showed `178 countries / regions` and `14 installs`.
+- Publishing overview displayed exactly: `Changes in review`. Managed publishing displayed `off`. At the latest check, the page still showed `Running quick checks for commonly found issues` and stated that changes would be sent for review as soon as those checks completed successfully. No separate critical error or policy blocker was displayed.
+- The release is submitted and in review; it is not yet live to users. The intended full rollout remains 100% across the existing 178 targeted countries/regions, subject to Google completing review.
+
+### Protected paths and release safeguards
+
+- Closed testing was not edited during this Production operation. Submission Activity showed the current submission ID `8` as `Production`; the prior Closed testing entries (IDs `5`–`7`) were dated November 20, 2026.
+- `.github/workflows/android-apk.yml` is unchanged from the release baseline and was not manually dispatched during this Production operation. GitHub history shows two earlier runs before this task began: `51788359849` (push, December 25, 2026 8:55:24 PM MYT, failure) and `51789256732` (workflow_dispatch, December 25, 2026 9:02:51 PM MYT, failure). No new run was created for this Production submission.
+- `GOOGLE_PLAY_HANDOFF_STATUS.md` still exists and has no Git changes. `docs/GOOGLE_PLAY_PRODUCTION_ANSWERS.md` still exists, remains untracked, and was not read or modified.
+- App signing settings were not opened or changed; no `Change key` or `Request reset` action was performed. Release signing used the existing key.
+- Both backup tags `backup-pre-prod-v3.1.0-4129901` and `backup-pre-prod-v3.2.4-4129902` remain present. No unrelated application, `hubaish-*`, `basma-store`, or Cloudflare resource was accessed or modified.
