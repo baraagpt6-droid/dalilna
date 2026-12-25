@@ -186,7 +186,7 @@ jobs:
           [[ "$AAB_MANIFEST_BYTES" -gt 0 ]] || { echo "::error::AAB base manifest is missing."; exit 1; }
           node --input-type=module <<'NODE'
           import fs from "node:fs";
-          const metadataPath = "android/app/build/outputs/bundle/release/output-metadata.json";
+          const metadataPath = "android/app/build/outputs/apk/release/output-metadata.json";
           const metadata = JSON.parse(fs.readFileSync(metadataPath, "utf8"));
           const element = metadata.elements?.[0];
           if (metadata.applicationId !== "ye.dalilna.app" ||
