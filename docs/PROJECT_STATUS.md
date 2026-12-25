@@ -316,3 +316,36 @@ This is the workflow inventory from the inspected remote main tree. The current 
 - The separate .github/workflows/android-build-only.yml now uses scripts/android-build-metadata.cjs to validate version.json and Android Gradle identity dynamically, exports the validated version for signed AAB/APK metadata checks, and names artifacts with the validated version and code. It retains contents: read, persist-credentials: false, signer-fingerprint comparison, and artifact-only upload. It has no Play, Closed testing, GitHub Release, OTA, or Pages publication step. Regression cases accept 3.2.4 and a simulated future 3.2.5 while rejecting inconsistent version names or codes.
 - For 3.2.5 and later, use a reviewed release-candidate branch and the manual android-build-only.yml workflow only after version.json and Android Gradle metadata agree; keep the resulting artifacts as build outputs and handle any Play submission through a separately reviewed, explicitly approved release path.
 - Do not use android-apk.yml for monthly publishing until its legacy Closed testing, GitHub Release, and OTA stages are separately migrated, tested, and explicitly approved without reusing v3.1.0.
+
+
+## 10. Post-merge verification — PR #73 — 25 December 2026
+
+### Android build-only workflow update
+
+- PR #73 (https://github.com/baraagpt6-droid/dalilna/pull/73) merged to main. Merge commit: 7bedf2499a3eb53945d169282cf3da713b88d3cc.
+- The merge commit title includes [release-build-only]. The push-triggered legacy Android publisher run 51749275084 completed with conclusion skipped; no Closed testing, Play submission, GitHub Release update, or OTA publisher action ran.
+- PR quality run 51748998709 passed, including JavaScript tests, Chromium profile/shop/favourites E2E, Yemen regional catalogue tests, and a successful Android debug APK build. PR verify run 51748998710 passed. The optional CodeRabbit check was skipped.
+- Local full suite before PR: 381 passed, 0 failed, 0 skipped. Focused Android build-only and metadata checks: 12 passed, 0 failed. Current 3.2.4 / 4129902 metadata matched the Gradle source. A synthetic 3.2.5 / 4129903 identity passed; this was a validator test, not a signed 3.2.5 build.
+- PyYAML parsed both android-build-only.yml and android-apk.yml successfully. git diff --check passed. The workflow remains artifact-only with contents: read, persist-credentials: false, signing fingerprint equality validation, and no Play, Closed testing, Release, OTA, or Pages publish action.
+
+### GitHub Pages after the merge
+
+- Pages deployment run 51749275039 completed successfully on merge commit 7bedf2499a3eb53945d169282cf3da713b88d3cc.
+- Public directory/marketplace verification run 51749274924 completed successfully on the same commit.
+- After deployment, unauthenticated GET requests returned HTTP 200 for:
+  - https://baraagpt6-droid.github.io/dalilna/
+  - https://baraagpt6-droid.github.io/dalilna/privacy.html
+  - https://baraagpt6-droid.github.io/dalilna/data-deletion.html
+  - https://baraagpt6-droid.github.io/dalilna/firebase-config.js
+- firebase-config.js contains a valid non-null Firebase configuration object with the required fields present. Every value was suppressed and no Firebase configuration data was printed.
+
+### Final state and remaining Console-only checks
+
+- The root workspace C:\Dalilna_Project\dalilna was fast-forwarded to local main commit 7bedf2499a3eb53945d169282cf3da713b88d3cc and exactly matched origin/main at that time.
+- The public Play listing returned HTTP 200 and showed the public app title, Contains ads, and no Beta label in the returned public page text. This does not establish the exact Production or Publishing overview state shown inside Play Console.
+- Firebase Google provider Enabled state, authorized domains, and SHA-1/SHA-256 compatibility were not confirmed because the requested connected Chrome profile was inaccessible. No Firebase setting was changed.
+- Play Console App content values for Ads, Financial features, Government apps, Data safety, and the listing submission state were not read or changed. The public listing's Contains ads label is not proof of the Console form answers.
+- The Arabic and English long-description draft is updated with only +60 18-376 2776 and +90 536 564 87 31 as support channels. It was not submitted to Play Console because the authenticated Console session was inaccessible.
+- The older feature-branch PROJECT_STATUS.md remains intact at its temporary backup path outside the repository. The protected docs/GOOGLE_PLAY_PRODUCTION_ANSWERS.md remains untracked in the root workspace and was not opened, copied, moved, staged, changed, or deleted. GOOGLE_PLAY_HANDOFF_STATUS.md was not edited or deleted.
+- The backup annotated tag was rechecked after merge: tag object b23716768346bef1449cb8bb575b573b5a17e070, target commit 95fdfbff675aba1504952a8325b7284fb028f3bf.
+- No Play Console, Firebase, Cloudflare, signing-key, Closed testing, GitHub Release, or OTA setting was changed.
