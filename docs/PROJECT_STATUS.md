@@ -400,3 +400,35 @@ This is the workflow inventory from the inspected remote main tree. The current 
 - The legacy .github/workflows/android-apk.yml, Android source/assets, and backup tag backup-pre-prod-v3.1.0-4129901 were not changed.
 - Protected docs/GOOGLE_PLAY_PRODUCTION_ANSWERS.md was not opened, read, copied, moved, staged, edited, or deleted and remains untracked. GOOGLE_PLAY_HANDOFF_STATUS.md was not modified or deleted.
 - No signing key, Change key, Request reset, App Check, Upgrade, recovery-email, Cloudflare, or unrelated project action was performed.
+
+
+## 12. Android WebView Google sign-in guard — phase 1 — 25 December 2026
+
+### Confirmed code path and root cause
+
+- In root `auth-support.js`, the Google button previously called Firebase Web SDK `signInWithPopup()` directly.
+- In `android/app/src/main/java/ye/dalilna/app/MainActivity.java`, `shouldOverrideUrlLoading()` keeps only the official GitHub Pages app URL and the local appassets origin inside the WebView. Other HTTP/HTTPS URLs are sent to `Intent.ACTION_VIEW`. The Firebase auth domain is therefore opened in the external browser when the Web popup flow navigates there.
+- The Android WebChromeClient disables automatic/multiple WebView windows. The existing `DalilnaNativeBridge` only saves/restores local storage and controls the remote-web fallback; it does not implement Google Sign-In or Credential Manager.
+- This explains the reported external-browser launch and the loss of the popup's initial auth state. The phone's Logcat was not captured during this read-only diagnosis, so the exact runtime state failure was not independently traced in Logcat.
+
+### Phase 1 web-only protection for installed 3.2.4
+
+- The root web `auth-support.js` now routes Google sign-in based on the presence of `window.DalilnaNative`.
+- For the currently published Android 3.2.4 bridge, which has no `startGoogleSignIn` method, the web flow does not call `signInWithPopup`. It displays an Arabic message explaining that Google sign-in inside the app requires the next app update and that email/password sign-in or account creation remains available.
+- For a future native bridge exposing `startGoogleSignIn()`, the web handler delegates to that method instead of calling the web popup. The native result-to-Firebase-WebView session callback still belongs to phase 2; this compatibility branch does not claim to implement that native flow today.
+- Browsers without `window.DalilnaNative` continue to use the existing Firebase `signInWithPopup` flow.
+- The email/password creation and sign-in calls, account deletion flow, Firebase `authDomain` configuration, and `getRedirectResult()` listener remain unchanged.
+- The script URL version was changed to `3.2.4-webview-google-guard1`, and the service-worker generation was bumped to `v3.2.4-account-deletion-data-safety-google-webview-guard1`. Both the service-worker precache list and asset reference use the same script URL.
+- This changes only the root GitHub Pages web assets. The bundled Android copies under `android/app/src/main/assets` remain unchanged. Consequently, connected 3.2.4 installations that are running the official remote GitHub Pages content receive the guard after the updated page/service worker loads; an installation remaining on its bundled local fallback does not receive this web-only fix until it switches to remote content.
+
+### Phase 2 requirements for 3.2.5
+
+- Register the Android application ID `ye.dalilna.app` in the existing Firebase project, retaining the existing Web app and providers.
+- Obtain the Play App Signing SHA-1 and SHA-256 fingerprints from Play Console App integrity. Add these fingerprints to the Firebase Android app configuration without changing or resetting the signing key. Do not substitute the upload-certificate fingerprints for the Play App Signing certificate.
+- Generate the matching `google-services.json` for the Android package and protect its handling. Verify project/package identity, keep the file out of logs and accidental public artifacts, and use the repository's reviewed secure provisioning approach rather than copying arbitrary Firebase configuration from another project.
+- Add the Google Services Gradle plugin, Firebase Android BoM/Auth SDK, AndroidX Credential Manager, its Play Services adapter, and the Google ID library. Keep minSdk 24 and targetSdk 36 unless a separate reviewed compatibility change proves necessary.
+- Implement the native Google Credential Manager flow in MainActivity, exchange the Google ID token for a Firebase credential using Firebase Android Auth, and provide a narrowly scoped native-to-WebView session synchronization contract. Never place the raw ID token in JavaScript-visible storage or route Google sign-in pages into an embedded WebView.
+- Update web auth handling to invoke the native bridge inside Android and preserve the web popup in normal browsers. Keep the existing email/password path and account deletion behavior.
+- Make Android `versionName` derive from the release metadata or otherwise update its fixed 3.2.4 assertions for 3.2.5; the current `android/app/build.gradle.kts` contains fixed 3.2.4 checks and a fixed `versionName`.
+- Before release, test native sign-in, cancellation, repeated launch, persistence, sign-out, no-network behavior, email/password sign-in, and ordinary Chrome/Brave/Safari web popup behavior. Verify with a Play-installed build signed by the existing App Signing key before submitting 3.2.5.
+- Phase 1 did not modify Android code/assets, Gradle, version.json, Firebase, Play Console, Cloudflare, or either Android workflow. No Android build was run.

@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "dalilna-pwa-";
-const CACHE_NAME = CACHE_PREFIX + "v3.2.4-account-deletion-data-safety";
+const CACHE_NAME = CACHE_PREFIX + "v3.2.4-account-deletion-data-safety-google-webview-guard1";
 const MAX_FETCH_ATTEMPTS = 3;
 const APP_SHELL = [
   "./",
@@ -17,7 +17,7 @@ const APP_SHELL = [
   "./smart-upgrades.css?v=3.2.2-quick-jump",
   "./smart-upgrades.js?v=3.2.2-family-order-shortcut",
   "./auth-support.css?v=3.2.4-account-deletion",
-  "./auth-support.js?v=3.2.4-account-deletion",
+  "./auth-support.js?v=3.2.4-webview-google-guard1",
   "./firebase-config.js?v=3.2.0-auth2",
   "./data-deletion.html",
   "./promo-qr.html",
@@ -66,7 +66,7 @@ const REQUIRED_SHELL = [
   "./smart-upgrades.css?v=3.2.2-quick-jump",
   "./smart-upgrades.js?v=3.2.2-family-order-shortcut",
   "./auth-support.css?v=3.2.4-account-deletion",
-  "./auth-support.js?v=3.2.4-account-deletion",
+  "./auth-support.js?v=3.2.4-webview-google-guard1",
   "./firebase-config.js?v=3.2.0-auth2",
   "./data-deletion.html",
   "./promo-qr.html",
