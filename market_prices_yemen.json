@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "title": "دليل أسعار السوق اليمنية الاسترشادية",
-  "generatedAt": "2026-11-23T00:00:00Z",
+  "generatedAt": "2026-12-25T03:41:07.343Z",
   "updateFrequencyDays": 7,
-  "lastChecked": "2026-11-23",
+  "lastChecked": "2026-12-25",
   "priceDisclosure": "الأسعار المنشورة من المتاجر وأدلة الأسعار أسعار مرجعية وليست متوسطاً حكومياً. أسعار السيارات وبعض الإيجارات عينات إعلانات أفراد وليست متوسط السوق. تحويل صنعاء وعدن مبني على سعر صرف منشور في 23 نوفمبر 2026 ولا يمثل عرض تاجر محلي.",
   "exchangeRates": {
     "asOf": "2026-11-23",
@@ -69,8 +69,9 @@
       },
       "sourceName": "Yemenfiy Store",
       "sourceUrl": "https://yemenfiy.com/shop/electronics/monocrystalline-solar-panel-550w/",
-      "sourceCheckedAt": "2026-11-23",
-      "priceLabel": "سعر متجر منشور"
+      "sourceCheckedAt": "2026-12-25",
+      "priceLabel": "سعر متجر منشور",
+      "refreshStatus": "updated"
     },
     {
       "id": "hybrid-inverter-55kw",
@@ -87,8 +88,9 @@
       },
       "sourceName": "Yemenfiy Store",
       "sourceUrl": "https://yemenfiy.com/shop/electronics/hybrid-solar-inverter-5500w-mppt/",
-      "sourceCheckedAt": "2026-11-23",
-      "priceLabel": "سعر متجر منشور"
+      "sourceCheckedAt": "2026-12-25",
+      "priceLabel": "سعر متجر منشور",
+      "refreshStatus": "updated"
     },
     {
       "id": "lithium-battery-48v-100ah",
@@ -105,8 +107,9 @@
       },
       "sourceName": "Yemenfiy Store",
       "sourceUrl": "https://yemenfiy.com/shop/electronics/lithium-solar-battery-48v-100ah/",
-      "sourceCheckedAt": "2026-11-23",
-      "priceLabel": "سعر متجر منشور"
+      "sourceCheckedAt": "2026-12-25",
+      "priceLabel": "سعر متجر منشور",
+      "refreshStatus": "updated"
     },
     {
       "id": "gel-battery-12v-200ah",
@@ -343,5 +346,10 @@
     "vehicles": "https://ye.opensooq.com/en/cars",
     "property": "https://ye.opensooq.com/en/property"
   },
-  "refreshPolicy": "تُراجع أسعار الهواتف والطاقة أسبوعياً آلياً عند توافر سعر واضح في مصدره. لا تُستبدل القيم عند تعذر التحقق. عينات السيارات والإيجارات تُعرض بتاريخ الإعلان وتحتاج مراجعة منفصلة."
+  "refreshPolicy": "تُراجع أسعار الهواتف والطاقة أسبوعياً آلياً عند توافر سعر واضح في مصدره. لا تُستبدل القيم عند تعذر التحقق. عينات السيارات والإيجارات تُعرض بتاريخ الإعلان وتحتاج مراجعة منفصلة.",
+  "lastRefresh": {
+    "at": "2026-12-25T03:41:07.343Z",
+    "updated": 3,
+    "sourceCount": 5
+  }
 }
