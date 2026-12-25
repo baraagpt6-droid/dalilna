@@ -49,8 +49,8 @@ test("Android WebView bundles the same offline shell, auth and smart-upgrade ass
  const version=JSON.parse(fs.readFileSync("version.json","utf8"));
  assert.equal(androidManifest.version,version.version);
  assert.ok(androidManifest.start_url);
- assert.equal(version.version,"3.1.0");
- assert.equal(version.versionCode,4129901);
+ assert.equal(version.version,"3.2.4");
+ assert.equal(version.versionCode,4129902);
 });
 test("marketplace form includes product and rental categories",()=>{
  for(const type of ["phone","car","motorcycle","land","property","apartment","house","honey","coffee","stationery","solar_equipment"])assert.ok(html.includes('value="'+type+'"'),type);
@@ -90,8 +90,8 @@ test("job cards only render apply buttons from approved official provider hosts"
  assert.ok(jobs.includes('function isOfficialApplicationUrl'));
 });
 
-test("protected store metadata stays 3.1.0 while PWA smart-upgrade assets use 3.2.0",()=>{
- assert.ok(html.includes('content="3.1.0"'));
+test("published app metadata stays at 3.2.4 while existing PWA cache-busters remain stable",()=>{
+ assert.ok(html.includes('content="3.2.4"'));
  assert.ok(html.includes('features-2.1.css?v=3.1.0'));
  assert.ok(html.includes('features-2.1.js?v=3.1.0'));
  assert.ok(html.includes("./smart-upgrades.css?v=3.2.2-quick-jump"));
@@ -148,9 +148,9 @@ test("Android 3.1.0 reads the shared version.json code and preserves localStorag
  const activity=fs.readFileSync("android/app/src/main/java/ye/dalilna/app/MainActivity.java","utf8");
  const version=JSON.parse(fs.readFileSync("version.json","utf8"));
  assert.ok(gradle.includes('versionCodeForBuild = versionMetadataInt("androidVersionCode")'));
- assert.equal(version.versionCode,4129901);
- assert.equal(version.androidVersionCode,4129901);
- assert.ok(gradle.includes('versionName = "3.1.0"'));
+ assert.equal(version.versionCode,4129902);
+ assert.equal(version.androidVersionCode,4129902);
+ assert.ok(gradle.includes('versionName = "3.2.4"'));
  assert.ok(activity.includes("REMOTE_APP_URL"));
  assert.ok(activity.includes("DalilnaNativeBridge"));
  assert.ok(activity.includes("KEY_STORAGE"));
@@ -205,18 +205,18 @@ test("merchant feed SQL maps latitude, longitude and source metadata to distinct
  assert.ok(feed.includes("ON CONFLICT(client_ref) DO UPDATE"));
  assert.ok(feed.includes("completeSnapshot&&skipped===0"));
 });
-test("Android 3.1.0 metadata is retained while its WebView cache matches the PWA",()=>{
+test("Android 3.2.4 metadata is retained while its WebView cache matches the PWA",()=>{
  const androidSw="android/app/src/main/assets/sw.js";
  assert.equal(digest("sw.js"),digest(androidSw),"Android cache must be built from the current PWA service worker");
  assert.ok(fs.readFileSync(androidSw,"utf8").includes("smart-upgrades.js"));
  assert.ok(sw.includes('CACHE_PREFIX + "v3.2.4-account-deletion-data-safety"'));
- assert.ok(html.includes('content="3.1.0"'));
+ assert.ok(html.includes('content="3.2.4"'));
  const gradle=fs.readFileSync("android/app/build.gradle.kts","utf8");
  const version=JSON.parse(fs.readFileSync("version.json","utf8"));
  assert.ok(gradle.includes('versionCodeForBuild = versionMetadataInt("androidVersionCode")'));
- assert.equal(version.versionCode,4129901);
- assert.equal(version.androidVersionCode,4129901);
- assert.ok(gradle.includes('versionName = "3.1.0"'));
+ assert.equal(version.versionCode,4129902);
+ assert.equal(version.androidVersionCode,4129902);
+ assert.ok(gradle.includes('versionName = "3.2.4"'));
 });
 
 test("daily sync workflow checks jobs, marketplace, exchange and configured merchant feeds",()=>{

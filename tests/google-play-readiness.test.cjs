@@ -10,7 +10,7 @@ test("Android production configuration targets API 36 and enables safe R8 shrink
   const gradle = read("android/app/build.gradle.kts");
   assert.match(gradle, /compileSdk\s*=\s*36/);
   assert.match(gradle, /targetSdk\s*=\s*36/);
-  assert.match(gradle, /versionName\s*=\s*"3\.1\.0"/);
+  assert.match(gradle, /versionName\s*=\s*"3\.2\.4"/);
   assert.match(gradle, /isMinifyEnabled\s*=\s*true/);
   assert.match(gradle, /proguard-rules\.pro/);
   assert.match(gradle, /play-services-ads:25\.5\.0/);
@@ -156,7 +156,7 @@ test("Android update notices and settings route only to the official Google Play
   assert.ok(buildToolsAssignment >= 0 && packageCheck > buildToolsAssignment, "package verification must run after Android build-tools are initialized");
   assert.ok(workflow.includes('version.androidStoreUrl = "https://play.google.com/store/apps/details?id=ye.dalilna.app"'));
   assert.ok(workflow.includes('v.androidStoreUrl = "https://play.google.com/store/apps/details?id=ye.dalilna.app"'));
-  assert.equal(version.androidVersion, "3.1.0");
+  assert.equal(version.androidVersion, "3.2.4");
   assert.equal(version.androidStoreUrl, "https://play.google.com/store/apps/details?id=ye.dalilna.app");
   assert.equal(Object.hasOwn(version, "androidReleaseUrl"), false);
   assert.ok(update.includes("getVersionName"));

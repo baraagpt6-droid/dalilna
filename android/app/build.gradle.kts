@@ -62,9 +62,9 @@ android {
             .find(versionMetadataText)?.groupValues?.get(1)
             ?: error("version.json must declare string $key")
     }
-    check(versionMetadataString("version") == "3.1.0" &&
-        versionMetadataString("androidVersion") == "3.1.0") {
-        "version.json must keep web and Android versionName at 3.1.0."
+    check(versionMetadataString("version") == "3.2.4" &&
+        versionMetadataString("androidVersion") == "3.2.4") {
+        "version.json must keep web and Android versionName at 3.2.4."
     }
     val versionCodeForBuild = versionMetadataInt("androidVersionCode")
     check(versionMetadataInt("versionCode") == versionCodeForBuild) {
@@ -85,7 +85,7 @@ android {
         minSdk = 24
         targetSdk = 36
         versionCode = versionCodeForBuild
-        versionName = "3.1.0"
+        versionName = "3.2.4"
         manifestPlaceholders["adMobAppId"] = testAdMobAppId
     }
 

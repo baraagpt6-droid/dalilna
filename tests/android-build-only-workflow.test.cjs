@@ -5,6 +5,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 
 const workflow = fs.readFileSync(".github/workflows/android-build-only.yml", "utf8");
+const legacyAndroidWorkflow = fs.readFileSync(".github/workflows/android-apk.yml", "utf8");
 
 test("manual Android build workflow uses the selected release branch", () => {
   assert.match(workflow, /^on:\s*\n\s+workflow_dispatch:/m);
@@ -37,7 +38,11 @@ test("manual Android build workflow verifies signed APK and AAB", () => {
   assert.ok(workflow.includes(":android:app:bundleRelease"));
   assert.ok(workflow.includes("jarsigner -verify"));
   assert.ok(workflow.includes("apksigner"));
-  assert.ok(workflow.includes("4129901"));
+  assert.ok(workflow.includes("output-metadata.json"));
+  assert.ok(workflow.includes("upload-keystore-fingerprints.txt"));
+  assert.ok(workflow.includes("aab-signing-fingerprints.txt"));
+  assert.ok(workflow.includes("cmp -s release-artifact-metadata/upload-keystore-fingerprints.txt release-artifact-metadata/aab-signing-fingerprints.txt"));
+  assert.ok(workflow.includes("4129902"));
 });
 
 test("manual Android build workflow only uploads artifacts and cannot publish releases", () => {
@@ -54,4 +59,13 @@ test("manual Android build workflow only uploads artifacts and cannot publish re
     assert.ok(!workflow.includes(forbidden), "Unexpected publish action: " + forbidden);
   }
   assert.match(workflow, /persist-credentials:\s*false/);
+});
+
+test("release branch dispatch calls the reusable build-only workflow and skips the Closed testing publisher", () => {
+  assert.ok(legacyAndroidWorkflow.includes("[release-build-only]"));
+  assert.ok(legacyAndroidWorkflow.includes("github.ref != 'refs/heads/release/v3.2.4-account-deletion'"));
+  assert.ok(legacyAndroidWorkflow.includes("uses: ./.github/workflows/android-build-only.yml"));
+  assert.ok(legacyAndroidWorkflow.includes("secrets: inherit"));
+  assert.ok(legacyAndroidWorkflow.includes("github.ref == 'refs/heads/release/v3.2.4-account-deletion'"));
+  assert.ok(workflow.includes("workflow_call:"));
 });

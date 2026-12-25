@@ -2,6 +2,7 @@ name: Build Dalilna signed Android artifacts (no publishing)
 
 on:
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
@@ -31,10 +32,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: npm
 
       - name: Install Node.js dependencies
-        run: npm ci
+        run: npm install --no-package-lock --no-audit --no-fund
 
       - name: Set up Java 17
         uses: actions/setup-java@v4
@@ -62,6 +62,9 @@ jobs:
           printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE"
           test -s "$KEYSTORE"
           keytool -list -keystore "$KEYSTORE" -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" >/dev/null
+          mkdir -p release-artifact-metadata
+          keytool -list -v -keystore "$KEYSTORE" -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" | awk '/SHA1:|SHA256:/' > release-artifact-metadata/upload-keystore-fingerprints.txt
+          grep -q 'SHA256:' release-artifact-metadata/upload-keystore-fingerprints.txt
           echo "ANDROID_KEYSTORE_FILE=$KEYSTORE" >> "$GITHUB_ENV"
           echo "Persistent Android signing key configured."
 
@@ -116,10 +119,10 @@ jobs:
           const file = "version.json";
           const version = JSON.parse(fs.readFileSync(file, "utf8"));
           const code = Number(version.androidVersionCode);
-          if (version.version !== "3.1.0" || version.androidVersion !== "3.1.0" ||
-              !Number.isSafeInteger(code) || code !== 4129901 ||
+          if (version.version !== "3.2.4" || version.androidVersion !== "3.2.4" ||
+              !Number.isSafeInteger(code) || code !== 4129902 ||
               Number(version.versionCode) !== code) {
-            throw new Error("Release metadata must remain at the Play-verified baseline 3.1.0 / 4129901 until Console review.");
+            throw new Error("Release metadata must match the 3.2.4 / 4129902 release candidate.");
           }
           version.androidSigningMode = "persistent";
           delete version.androidReleaseUrl;
@@ -171,28 +174,53 @@ jobs:
           test -s "$AAB"
           test -s "$APK"
           jarsigner -verify "$AAB" >/dev/null
-          keytool -printcert -jarfile "$AAB" >/dev/null
+          unzip -t "$AAB" >/dev/null
+          mkdir -p release-artifact-metadata
+          keytool -printcert -jarfile "$AAB" | awk '/SHA1:|SHA256:/' > release-artifact-metadata/aab-signing-fingerprints.txt
+          grep -q 'SHA256:' release-artifact-metadata/aab-signing-fingerprints.txt
+          cmp -s release-artifact-metadata/upload-keystore-fingerprints.txt release-artifact-metadata/aab-signing-fingerprints.txt || {
+            echo "::error::AAB signer fingerprint does not match the configured GitHub upload keystore."
+            exit 1
+          }
+          AAB_MANIFEST_BYTES="$(unzip -p "$AAB" base/manifest/AndroidManifest.xml | wc -c)"
+          [[ "$AAB_MANIFEST_BYTES" -gt 0 ]] || { echo "::error::AAB base manifest is missing."; exit 1; }
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          const metadataPath = "android/app/build/outputs/bundle/release/output-metadata.json";
+          const metadata = JSON.parse(fs.readFileSync(metadataPath, "utf8"));
+          const element = metadata.elements?.[0];
+          if (metadata.applicationId !== "ye.dalilna.app" ||
+              Number(element?.versionCode) !== 4129902 ||
+              element?.versionName !== "3.2.4") {
+            throw new Error("AAB output metadata does not match ye.dalilna.app 3.2.4 / 4129902.");
+          }
+          console.log("AAB metadata verified: applicationId, versionName and versionCode.");
+          NODE
           SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
           test -n "$SDK_ROOT" && test -d "$SDK_ROOT/build-tools"
           BUILD_TOOLS_VERSION="$(ls -1 "$SDK_ROOT/build-tools" | sort -V | tail -n 1)"
           BUILD_TOOLS="$SDK_ROOT/build-tools/$BUILD_TOOLS_VERSION"
-          ACTUAL_PACKAGE="$("$BUILD_TOOLS/aapt" dump badging "$APK" | awk -F"'" '/^package: name=/{print $2; exit}')"
-          ACTUAL_VERSION_CODE="$("$BUILD_TOOLS/aapt" dump badging "$APK" | sed -n "s/.*versionCode='\\([0-9]*\\)'.*/\\1/p" | head -n 1)"
-          if [[ "$ACTUAL_PACKAGE" != "ye.dalilna.app" || "$ACTUAL_VERSION_CODE" != "4129901" ]]; then
-            echo "::error::APK package or versionCode does not match the verified baseline."
+          BADGING="$("$BUILD_TOOLS/aapt" dump badging "$APK")"
+          ACTUAL_PACKAGE="$(awk -F"'" '/^package: name=/{print $2; exit}' <<< "$BADGING")"
+          ACTUAL_VERSION_CODE="$(awk -F"'" '/^package: name=/{print $4; exit}' <<< "$BADGING")"
+          ACTUAL_VERSION_NAME="$(awk -F"'" '/^package: name=/{print $6; exit}' <<< "$BADGING")"
+          if [[ "$ACTUAL_PACKAGE" != "ye.dalilna.app" || "$ACTUAL_VERSION_CODE" != "4129902" || "$ACTUAL_VERSION_NAME" != "3.2.4" ]]; then
+            echo "::error::APK package, versionName or versionCode does not match the release candidate."
             exit 1
           fi
           EMBEDDED_CODE="$(unzip -p "$APK" assets/version.json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>process.stdout.write(String(JSON.parse(s).androidVersionCode||0)))')"
-          [[ "$EMBEDDED_CODE" == "4129901" ]] || { echo "::error::Embedded OTA versionCode mismatch."; exit 1; }
+          [[ "$EMBEDDED_CODE" == "4129902" ]] || { echo "::error::Embedded OTA versionCode mismatch."; exit 1; }
           "$BUILD_TOOLS/apksigner" verify --verbose "$APK" >/dev/null
-          echo "Signed AAB and APK verified; no publishing actions were run."
+          echo "Signed AAB and APK verified; certificate fingerprints saved for Play Console comparison. No publishing actions were run."
 
       - name: Upload signed build artifacts only
         uses: actions/upload-artifact@v4
         with:
-          name: dalilna-3.1.0-build-only-${{ github.run_number }}
+          name: dalilna-3.2.4-build-only-${{ github.run_number }}
           path: |
             android/app/build/outputs/apk/release/app-release.apk
             android/app/build/outputs/bundle/release/app-release.aab
+            release-artifact-metadata/upload-keystore-fingerprints.txt
+            release-artifact-metadata/aab-signing-fingerprints.txt
           if-no-files-found: error
           retention-days: 30

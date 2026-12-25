@@ -158,5 +158,5 @@ test("offline data support is loaded before the main application code", () => {
   assert.ok(offlineIndex >= 0);
   assert.ok(firstAppScript >= 0);
   assert.ok(offlineIndex < firstAppScript);
-  assert.equal(packageJson.version, "3.1.0");
+  assert.equal(packageJson.version, "3.2.4");
 });
