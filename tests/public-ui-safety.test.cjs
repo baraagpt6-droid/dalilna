@@ -120,7 +120,7 @@ test("Android WebView source assets remain present in this web-only release", ()
 });
 
 test("service worker cache revision is raised for the profile release", () => {
-  assert.ok(read("sw.js").includes("v3.2.4-account-deletion-data-safety"));
+  assert.ok(read("sw.js").includes("v3.2.5-native-google-credential-manager1"));
   assert.ok(read("sw.js").includes("./profile-manager.js?v=3.2.2-auth-state-listener"));
 });
 

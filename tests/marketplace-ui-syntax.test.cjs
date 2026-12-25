@@ -1,7 +1,7 @@
 "use strict";
 const fs=require("node:fs"),path=require("node:path"),vm=require("node:vm"),crypto=require("node:crypto"),assert=require("node:assert/strict"),test=require("node:test");
 const digest=file=>crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
-const normalizePhaseOneWebAsset=source=>String(source).replaceAll("./auth-support.js?v=3.2.4-webview-google-guard1","./auth-support.js?v=3.2.4-account-deletion").replace("v3.2.4-account-deletion-data-safety-google-webview-guard1","v3.2.4-account-deletion-data-safety");
+const normalizePhaseOneWebAsset=source=>String(source).replaceAll("./auth-support.js?v=3.2.5-native-google-credential-manager1","./auth-support.js?v=3.2.4-account-deletion").replace("v3.2.5-native-google-credential-manager1","v3.2.4-account-deletion-data-safety");
 const digestText=source=>crypto.createHash("sha256").update(source).digest("hex");
 const html=fs.readFileSync("index.html","utf8"),client=fs.readFileSync("marketplace-client.js","utf8"),features=fs.readFileSync("features-2.1.js","utf8"),quickCss=fs.readFileSync("features-2.1.css","utf8"),jobs=fs.readFileSync("scripts/refresh-jobs.cjs","utf8"),sw=fs.readFileSync("sw.js","utf8");
 const workflow=fs.readFileSync(".github/workflows/refresh-regional-catalog.yml","utf8");
@@ -30,11 +30,11 @@ test("Android WebView bundles the same offline shell, auth and smart-upgrade ass
  ];
  assert.ok(html.includes("./offline-data.js?v=3.1.0-offline2"));
  assert.ok(html.includes('id="offlineStatus"'));
- assert.ok(sw.includes('CACHE_PREFIX + "v3.2.4-account-deletion-data-safety-google-webview-guard1"'));
+ assert.ok(sw.includes('CACHE_PREFIX + "v3.2.5-native-google-credential-manager1"'));
  assert.ok(html.includes("./smart-upgrades.js?v=3.2.2-family-order-shortcut"));
  assert.ok(html.includes("./smart-upgrades.css?v=3.2.2-quick-jump"));
- assert.ok(html.includes("./auth-support.js?v=3.2.4-webview-google-guard1"));
- assert.ok(html.includes("./auth-support.css?v=3.2.4-account-deletion"));
+ assert.ok(html.includes("./auth-support.js?v=3.2.5-native-google-credential-manager1"));
+ assert.ok(html.includes("./auth-support.css?v=3.2.5-native-google-status1"));
  assert.ok(sw.includes("./smart-upgrades.js?v=3.2.2-family-order-shortcut"));
  assert.ok(digestText(fs.readFileSync("index.html","utf8"))===digest(androidIndex)||digestText(normalizePhaseOneWebAsset(fs.readFileSync("index.html","utf8")))===digest(androidIndex),"Android CI may contain either the untouched local shell or its temporary PWA-synced copy.");
  assert.ok(digestText(fs.readFileSync("sw.js","utf8"))===digest(androidSw)||digestText(normalizePhaseOneWebAsset(fs.readFileSync("sw.js","utf8")))===digest(androidSw),"Android CI may contain either the untouched local service worker or its temporary PWA-synced copy.");
@@ -44,23 +44,16 @@ test("Android WebView bundles the same offline shell, auth and smart-upgrade ass
   if(file==="auth-support.js"){
    const bundledAuth=fs.readFileSync(bundled,"utf8");
    assert.match(fs.readFileSync(file,"utf8"),/function startGoogleAuthentication/);
-   assert.doesNotMatch(bundledAuth,/startGoogleAuthentication/);
+   assert.match(bundledAuth,/function startGoogleAuthentication/);
+   assert.match(bundledAuth,/signInWithNativeGoogleIdToken/);
    assert.match(bundledAuth,/signInWithPopup\(provider\)/);
-  }else{
-   assert.equal(digest(file),digest(bundled),file+" differs between PWA and Android");
   }
+  assert.equal(digest(file),digest(bundled),file+" differs between PWA and Android");
  }
  for(const file of ["fonts/readex-pro-arabic.woff2","fonts/reem-kufi-arabic.woff2","icons/icon.svg"]){
   const bundled="android/app/src/main/assets/"+file;
   assert.ok(fs.existsSync(bundled),file+" is missing from Android assets");
-  if(file==="auth-support.js"){
-   const bundledAuth=fs.readFileSync(bundled,"utf8");
-   assert.match(fs.readFileSync(file,"utf8"),/function startGoogleAuthentication/);
-   assert.doesNotMatch(bundledAuth,/startGoogleAuthentication/);
-   assert.match(bundledAuth,/signInWithPopup\(provider\)/);
-  }else{
-   assert.equal(digest(file),digest(bundled),file+" differs between PWA and Android");
-  }
+  assert.equal(digest(file),digest(bundled),file+" differs between PWA and Android");
  }
  const androidWorkflow=fs.readFileSync(".github/workflows/android-apk.yml","utf8");
  assert.ok(androidWorkflow.includes("scripts/build_search_index_light.py"));
@@ -72,8 +65,8 @@ test("Android WebView bundles the same offline shell, auth and smart-upgrade ass
  }
  assert.equal(androidManifest.version,version.version);
  assert.ok(androidManifest.start_url);
- assert.equal(version.version,"3.2.4");
- assert.equal(version.versionCode,4129902);
+ assert.equal(version.version,"3.2.5");
+ assert.equal(version.versionCode,4129903);
 });
 test("marketplace form includes product and rental categories",()=>{
  for(const type of ["phone","car","motorcycle","land","property","apartment","house","honey","coffee","stationery","solar_equipment"])assert.ok(html.includes('value="'+type+'"'),type);
@@ -113,13 +106,13 @@ test("job cards only render apply buttons from approved official provider hosts"
  assert.ok(jobs.includes('function isOfficialApplicationUrl'));
 });
 
-test("published app metadata stays at 3.2.4 while existing PWA cache-busters remain stable",()=>{
- assert.ok(html.includes('content="3.2.4"'));
+test("published app metadata stays at 3.2.5 while existing PWA cache-busters remain stable",()=>{
+ assert.ok(html.includes('content="3.2.5"'));
  assert.ok(html.includes('features-2.1.css?v=3.1.0'));
  assert.ok(html.includes('features-2.1.js?v=3.1.0'));
  assert.ok(html.includes("./smart-upgrades.css?v=3.2.2-quick-jump"));
  assert.ok(html.includes("./smart-upgrades.js?v=3.2.2-family-order-shortcut"));
- assert.ok(sw.includes('CACHE_PREFIX + "v3.2.4-account-deletion-data-safety-google-webview-guard1"'));
+ assert.ok(sw.includes('CACHE_PREFIX + "v3.2.5-native-google-credential-manager1"'));
  assert.ok(sw.includes('"./market_items.json"'));
 });
 test("main directory search loads regional data progressively and persists small chunks",()=>{
@@ -171,9 +164,9 @@ test("Android 3.1.0 reads the shared version.json code and preserves localStorag
  const activity=fs.readFileSync("android/app/src/main/java/ye/dalilna/app/MainActivity.java","utf8");
  const version=JSON.parse(fs.readFileSync("version.json","utf8"));
  assert.ok(gradle.includes('versionCodeForBuild = versionMetadataInt("androidVersionCode")'));
- assert.equal(version.versionCode,4129902);
- assert.equal(version.androidVersionCode,4129902);
- assert.ok(gradle.includes('versionName = "3.2.4"'));
+ assert.equal(version.versionCode,4129903);
+ assert.equal(version.androidVersionCode,4129903);
+ assert.ok(gradle.includes('versionName = androidVersionName'));
  assert.ok(activity.includes("REMOTE_APP_URL"));
  assert.ok(activity.includes("DalilnaNativeBridge"));
  assert.ok(activity.includes("KEY_STORAGE"));
@@ -228,18 +221,18 @@ test("merchant feed SQL maps latitude, longitude and source metadata to distinct
  assert.ok(feed.includes("ON CONFLICT(client_ref) DO UPDATE"));
  assert.ok(feed.includes("completeSnapshot&&skipped===0"));
 });
-test("Android 3.2.4 metadata is retained while its WebView cache matches the PWA",()=>{
+test("Android 3.2.5 metadata is retained while its WebView cache matches the PWA",()=>{
  const androidSw="android/app/src/main/assets/sw.js";
  assert.ok(digest("sw.js")===digest(androidSw)||digestText(normalizePhaseOneWebAsset(fs.readFileSync("sw.js","utf8")))===digest(androidSw),"Android service worker must be the unchanged local copy or its temporary PWA-synced CI copy.");
  assert.ok(fs.readFileSync(androidSw,"utf8").includes("smart-upgrades.js"));
- assert.ok(sw.includes('CACHE_PREFIX + "v3.2.4-account-deletion-data-safety-google-webview-guard1"'));
- assert.ok(html.includes('content="3.2.4"'));
+ assert.ok(sw.includes('CACHE_PREFIX + "v3.2.5-native-google-credential-manager1"'));
+ assert.ok(html.includes('content="3.2.5"'));
  const gradle=fs.readFileSync("android/app/build.gradle.kts","utf8");
  const version=JSON.parse(fs.readFileSync("version.json","utf8"));
  assert.ok(gradle.includes('versionCodeForBuild = versionMetadataInt("androidVersionCode")'));
- assert.equal(version.versionCode,4129902);
- assert.equal(version.androidVersionCode,4129902);
- assert.ok(gradle.includes('versionName = "3.2.4"'));
+ assert.equal(version.versionCode,4129903);
+ assert.equal(version.androidVersionCode,4129903);
+ assert.ok(gradle.includes('versionName = androidVersionName'));
 });
 
 test("daily sync workflow checks jobs, marketplace, exchange and configured merchant feeds",()=>{
@@ -279,7 +272,7 @@ test("regional catalogue manifest loads quickly while full offline warming runs 
  assert.ok(sw.includes('DALILNA_WARM_OFFLINE_CATALOG'));
 });
 test("service worker refreshes regional data and the profile/Add hub assets from the network",()=>{
- assert.ok(sw.includes('CACHE_PREFIX + "v3.2.4-account-deletion-data-safety-google-webview-guard1"'));
+ assert.ok(sw.includes('CACHE_PREFIX + "v3.2.5-native-google-credential-manager1"'));
  assert.ok(sw.includes('url.pathname.includes("/regional-catalog/")'));
  assert.ok(sw.includes('url.pathname.endsWith("/app-update.js")'));
  assert.ok(sw.includes('fetch(request, { cache: "no-store" })'));

@@ -6,8 +6,14 @@ import android.app.Activity;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.Uri;
+import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.NetworkCapabilities;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.CancellationSignal;
+import android.os.Handler;
+import android.os.Looper;
 import android.webkit.GeolocationPermissions;
 import android.webkit.JavascriptInterface;
 import android.webkit.PermissionRequest;
@@ -33,7 +39,24 @@ import com.google.android.gms.ads.MobileAds;
 import com.google.android.ump.ConsentInformation;
 import com.google.android.ump.ConsentRequestParameters;
 import com.google.android.ump.UserMessagingPlatform;
+import com.google.android.gms.common.ConnectionResult;
+import com.google.android.gms.common.GoogleApiAvailability;
+import com.google.android.libraries.identity.googleid.GetGoogleIdOption;
+import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
 
+import org.json.JSONObject;
+
+import java.util.concurrent.Executor;
+
+import androidx.credentials.ClearCredentialStateRequest;
+import androidx.credentials.Credential;
+import androidx.credentials.CredentialManager;
+import androidx.credentials.CredentialManagerCallback;
+import androidx.credentials.CustomCredential;
+import androidx.credentials.GetCredentialRequest;
+import androidx.credentials.GetCredentialResponse;
+import androidx.credentials.exceptions.ClearCredentialException;
+import androidx.credentials.exceptions.GetCredentialException;
 import androidx.webkit.WebViewAssetLoader;
 import androidx.core.view.WindowCompat;
 
@@ -63,6 +86,9 @@ public class MainActivity extends Activity {
     private boolean adViewPaused = true;
     private android.content.SharedPreferences preferences;
     private boolean fallbackLoading = false;
+    private CredentialManager credentialManager;
+    private boolean googleSignInInProgress = false;
+    private final Executor mainExecutor = command -> new Handler(Looper.getMainLooper()).post(command);
     private PermissionRequest pendingWebPermission;
     private GeolocationPermissions.Callback pendingGeoCallback;
     private String pendingGeoOrigin;
@@ -120,6 +146,21 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void showPrivacyOptionsForm() {
             runOnUiThread(MainActivity.this::openPrivacyOptionsForm);
+        }
+
+        @JavascriptInterface
+        public void startGoogleSignIn() {
+            runOnUiThread(MainActivity.this::startNativeGoogleSignIn);
+        }
+
+        @JavascriptInterface
+        public void clearGoogleCredentialState() {
+            runOnUiThread(() -> {
+                if (webView == null) return;
+                String currentUrl = webView.getUrl();
+                Uri currentUri = currentUrl == null ? null : Uri.parse(currentUrl);
+                if (isTrustedAppUrl(currentUri)) clearGoogleCredentialStateOnUi();
+            });
         }
     }
 
@@ -298,6 +339,183 @@ public class MainActivity extends Activity {
 
     private int dp(int value) {
         return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+
+    private boolean hasValidatedInternetConnection() {
+        try {
+            ConnectivityManager connectivityManager =
+                    (ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
+            Network network = connectivityManager == null ? null : connectivityManager.getActiveNetwork();
+            NetworkCapabilities capabilities = connectivityManager == null || network == null
+                    ? null : connectivityManager.getNetworkCapabilities(network);
+            return capabilities != null
+                    && capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                    && capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED);
+        } catch (RuntimeException ignored) {
+            return false;
+        }
+    }
+
+    private void startNativeGoogleSignIn() {
+        if (isFinishing() || webView == null) return;
+
+        String currentUrl = webView.getUrl();
+        Uri currentUri = currentUrl == null ? null : Uri.parse(currentUrl);
+        if (!isTrustedAppUrl(currentUri)) {
+            reportNativeGoogleError("تعذر بدء تسجيل Google من صفحة غير موثوقة. افتح تطبيق دليلنا ثم أعد المحاولة.");
+            return;
+        }
+        if (googleSignInInProgress) {
+            reportNativeGoogleError("طلب تسجيل Google قيد التنفيذ بالفعل. أكمل النافذة الحالية ثم حاول مجدداً.");
+            return;
+        }
+        if (!hasValidatedInternetConnection()) {
+            reportNativeGoogleError("تعذر الاتصال بالإنترنت. تحقق من الاتصال ثم أعد تسجيل الدخول عبر Google، أو استخدم البريد وكلمة المرور.");
+            return;
+        }
+
+        int playServicesStatus = GoogleApiAvailability.getInstance()
+                .isGooglePlayServicesAvailable(this);
+        if (playServicesStatus != ConnectionResult.SUCCESS) {
+            reportNativeGoogleError("خدمات Google Play غير متاحة أو تحتاج إلى تحديث. حدّث خدمات Google Play ثم أعد المحاولة، أو استخدم البريد وكلمة المرور.");
+            return;
+        }
+
+        int webClientIdResource = getResources().getIdentifier(
+                "default_web_client_id", "string", getPackageName());
+        if (webClientIdResource == 0) {
+            reportNativeGoogleError("إعداد Google غير مكتمل في هذا الإصدار. حدّث التطبيق عند توفر النسخة الجديدة، أو استخدم البريد وكلمة المرور.");
+            return;
+        }
+        String serverClientId = getString(webClientIdResource);
+        if (serverClientId == null || serverClientId.trim().isEmpty()) {
+            reportNativeGoogleError("لم يُنشأ معرّف OAuth Web المطلوب لتسجيل Google. استخدم البريد وكلمة المرور حالياً.");
+            return;
+        }
+
+        try {
+            if (credentialManager == null) {
+                credentialManager = CredentialManager.create(this);
+            }
+
+            GetGoogleIdOption googleOption = new GetGoogleIdOption.Builder()
+                    .setServerClientId(serverClientId)
+                    .setFilterByAuthorizedAccounts(false)
+                    .setAutoSelectEnabled(false)
+                    .build();
+            GetCredentialRequest request = new GetCredentialRequest.Builder()
+                    .addCredentialOption(googleOption)
+                    .build();
+
+            googleSignInInProgress = true;
+            credentialManager.getCredentialAsync(
+                    this,
+                    request,
+                    new CancellationSignal(),
+                    mainExecutor,
+                    new CredentialManagerCallback<GetCredentialResponse, GetCredentialException>() {
+                        @Override
+                        public void onResult(GetCredentialResponse response) {
+                            googleSignInInProgress = false;
+                            if (webView == null || isFinishing()) return;
+                            String resultUrl = webView.getUrl();
+                            Uri resultUri = resultUrl == null ? null : Uri.parse(resultUrl);
+                            if (!isTrustedAppUrl(resultUri)) return;
+
+                            Credential credential = response == null ? null : response.getCredential();
+                            if (!(credential instanceof CustomCredential)
+                                    || !GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
+                                    .equals(credential.getType())) {
+                                reportNativeGoogleError("لم يُرجع Google بيانات تسجيل دخول صالحة. اختر حساب Google ثم أعد المحاولة.");
+                                return;
+                            }
+
+                            try {
+                                GoogleIdTokenCredential googleCredential =
+                                        GoogleIdTokenCredential.createFrom(
+                                                ((CustomCredential) credential).getData());
+                                String idToken = googleCredential.getIdToken();
+                                if (idToken == null || idToken.trim().isEmpty()) {
+                                    reportNativeGoogleError("لم يُرجع حساب Google رمز التحقق المطلوب. أعد المحاولة.");
+                                    return;
+                                }
+                                String script = "(function(token){"
+                                        + "var auth=window.DalilnaAuthSupport;"
+                                        + "if(auth&&typeof auth.acceptNativeGoogleIdToken==='function'){"
+                                        + "auth.acceptNativeGoogleIdToken(token);"
+                                        + "}else if(auth&&typeof auth.reportNativeGoogleError==='function'){"
+                                        + "auth.reportNativeGoogleError('تعذر إكمال تهيئة المصادقة داخل التطبيق.');"
+                                        + "}"
+                                        + "})(" + JSONObject.quote(idToken) + ");";
+                                webView.evaluateJavascript(script, null);
+                            } catch (RuntimeException error) {
+                                reportNativeGoogleError("تعذر قراءة بيانات حساب Google. حدّث خدمات Google Play ثم أعد المحاولة.");
+                            }
+                        }
+
+                        @Override
+                        public void onError(GetCredentialException error) {
+                            googleSignInInProgress = false;
+                            if (webView == null || isFinishing()) return;
+                            String current = webView.getUrl();
+                            Uri currentPage = current == null ? null : Uri.parse(current);
+                            if (!isTrustedAppUrl(currentPage)) return;
+
+                            String type = error == null ? "" : error.getClass().getSimpleName();
+                            String message;
+                            if (type.contains("Cancellation")) {
+                                message = "ألغيت اختيار حساب Google. يمكنك إعادة المحاولة متى شئت.";
+                            } else if (type.contains("NoCredential")) {
+                                message = "لم نعثر على حساب Google متاح على هذا الجهاز. أضف حساب Google إلى الهاتف ثم أعد المحاولة، أو استخدم البريد وكلمة المرور.";
+                            } else if (type.contains("Network") || !hasValidatedInternetConnection()) {
+                                message = "انقطع الاتصال أثناء تسجيل Google. تحقق من الإنترنت ثم أعد المحاولة.";
+                            } else if (type.contains("ProviderConfiguration") || type.contains("PlayServices")) {
+                                message = "موفر بيانات اعتماد Google أو خدمات Google Play غير متاح. حدّث خدمات Google Play ثم أعد المحاولة.";
+                            } else {
+                                message = "تعذر فتح اختيار حساب Google. تحقق من خدمات Google Play والإنترنت ثم أعد المحاولة، أو استخدم البريد وكلمة المرور.";
+                            }
+                            reportNativeGoogleError(message);
+                        }
+                    }
+            );
+        } catch (RuntimeException error) {
+            googleSignInInProgress = false;
+            reportNativeGoogleError("تعذر تشغيل مدير بيانات اعتماد Google على هذا الجهاز. حدّث خدمات Google Play ثم أعد المحاولة.");
+        }
+    }
+
+    private void reportNativeGoogleError(String message) {
+        googleSignInInProgress = false;
+        if (webView == null || isFinishing()) return;
+        String currentUrl = webView.getUrl();
+        Uri currentUri = currentUrl == null ? null : Uri.parse(currentUrl);
+        if (!isTrustedAppUrl(currentUri)) return;
+        String script = "if(window.DalilnaAuthSupport&&"
+                + "typeof window.DalilnaAuthSupport.reportNativeGoogleError==='function'){"
+                + "window.DalilnaAuthSupport.reportNativeGoogleError("
+                + JSONObject.quote(message == null ? "تعذر تسجيل الدخول عبر Google." : message)
+                + ");}";
+        webView.evaluateJavascript(script, null);
+    }
+
+    private void clearGoogleCredentialStateOnUi() {
+        try {
+            if (credentialManager == null) {
+                credentialManager = CredentialManager.create(this);
+            }
+            credentialManager.clearCredentialStateAsync(
+                    new ClearCredentialStateRequest(),
+                    null,
+                    mainExecutor,
+                    new CredentialManagerCallback<Void, ClearCredentialException>() {
+                        @Override
+                        public void onResult(Void result) { }
+
+                        @Override
+                        public void onError(ClearCredentialException error) { }
+                    }
+            );
+        } catch (RuntimeException ignored) { }
     }
 
     private void beginAdsConsentFlow() {
