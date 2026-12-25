@@ -7,10 +7,10 @@ Support and privacy email: **dalilnasupport@gmail.com**
 
 ## Current release handoff — 25 December 2026
 
-- GitHub main is at `ffd825346d8fb5760ae69ee41f085416d28f5fa5`. The release candidate is `3.2.4 / 4129902`.
-- Build-only GitHub Actions run [51717592906](https://github.com/baraagpt6-droid/dalilna/actions/runs/51717592906) succeeded. The legacy Closed testing publisher was skipped.
-- The signed AAB is stored locally at `C:\\Dalilna_Project\\release-artifacts\\dalilna-3.2.4-4129902\\dalilna-3.2.4-4129902.aab` (9,024,197 bytes). Its application ID, version, signature and SHA-1/SHA-256 fingerprint match with the GitHub upload keystore were verified locally. Play Console's stored Upload key fingerprints were not readable because the Console session returned to Google sign-in.
-- GitHub Pages deployment [51719152507](https://github.com/baraagpt6-droid/dalilna/actions/runs/51719152507) succeeded with the 3.2.4 smoke test. Homepage, privacy, account deletion and Firebase runtime config returned HTTP 200; the runtime config is non-null and matches the Dalilna Firebase web app.
+- The code snapshot used for the release is main commit `5eb4d71704a93e1b9be82dd93907b1fd85ab4105`; it includes the latest checked jobs feed, Yemen market prices and 24,924-place national catalogue. The release candidate is `3.2.4 / 4129902`.
+- Final build-only GitHub Actions run [51719816013](https://github.com/baraagpt6-droid/dalilna/actions/runs/51719816013) succeeded on that source snapshot. The legacy Closed testing publisher was skipped.
+- The signed AAB is stored locally at `C:\\Dalilna_Project\\release-artifacts\\dalilna-3.2.4-4129902\\dalilna-3.2.4-4129902.aab` (9,021,993 bytes). The companion APK is 6,897,175 bytes. Bundletool verified application ID, versionName and versionCode; jarsigner verified the AAB; SHA-1/SHA-256 fingerprints matched the GitHub upload keystore. Play Console's stored Upload key fingerprints were not readable because the Console session returned to Google sign-in.
+- GitHub Pages deployment [51719588048](https://github.com/baraagpt6-droid/dalilna/actions/runs/51719588048) succeeded with the 3.2.4 smoke test. Homepage, privacy, account deletion and Firebase runtime config returned HTTP 200; the runtime config is non-null and matches the Dalilna Firebase web app.
 - Render assistant health, actual Gemini inference and the jobs API returned HTTP 200.
 - AdMob is enabled in the Android app (Google Mobile Ads 25.5.0 and UMP 4.0.0). Data Safety must declare ads and Advertising ID. The updated worksheet is not imported into Console.
 - Firebase Email/Password is enabled and both GitHub Pages domains are authorized. Google OAuth provider activation was not confirmed through the Firebase API.
