@@ -1,12 +1,15 @@
-# GOOGLE PLAY DATA SAFETY — DALILNA 3.1.0
+# GOOGLE PLAY DATA SAFETY — DALILNA 3.2.4
 
-Source review: 27 November 2026  
-Android application ID: `ye.dalilna.app`  
-Android version: `3.1.0` · latest signed GitHub AAB versionCode `4128601` (not yet staged into the current Play edit) · Google Play internal-track versionCode `4100101` completed · target SDK 36  
-Developer display name: `Dalilna Team` — the app owner's team/brand name  
+Source review: 25 December 2026
+Android application ID: `ye.dalilna.app`
+Android release candidate: `3.2.4` · `versionCode 4129902` · target SDK 36 · signed AAB verified locally and against the GitHub upload keystore
+Google Play current highest bundle code: **not yet confirmed in App bundle explorer**; `4129902` is based on the last repository-verified baseline `4129901` and must be checked before upload.
+Developer display name: `Dalilna Team` — the app owner's team/brand name
 Support and privacy contact: `dalilnasupport@gmail.com`
 
-This worksheet reflects the checked Android manifest, WebView bridge, JavaScript search flow, Node.js API, PostgreSQL schema, and Google Mobile Ads (AdMob) SDK 25.5.0 / UMP 4.0.0 configuration. Google treats app-controlled WebView behavior and SDK collection as part of the developer's Data safety declaration.
+This worksheet reflects the checked Android manifest, WebView bridge, JavaScript search flow, Node.js API, PostgreSQL schema, and active Google Mobile Ads (AdMob) SDK 25.5.0 / UMP 4.0.0 configuration. Google treats app-controlled WebView behavior and SDK collection as part of the developer's Data safety declaration.
+
+**Submission state:** this CSV remains a worksheet and has not been imported into Google Play Console. Production App content, Data safety, Ads and account-deletion declarations require authenticated Console read-back. Firebase Email/Password and the GitHub Pages authorized domains were verified through the Firebase admin API. Google provider activation could not be confirmed.
 
 ## Console answers
 
@@ -69,7 +72,7 @@ For each provider, classify the provider as a service provider or third party ac
 - Clearing app data or uninstalling removes device-local profile/preferences/favourites; it does not remove a submission already stored on the server.
 - Do not promise that provider logs or backups disappear immediately. Their retention follows the provider configuration.
 
-## Data not used as a core feature in 3.1.0
+## Data not used as a core feature in 3.2.4
 
 - No Firebase Analytics or Firebase Crashlytics SDK is included in the checked Android native project. Firebase Authentication is loaded through the JavaScript SDK on demand inside WebView when the user chooses cloud sign-in.
 - Customer/merchant profile data, role selection, preferences and favourites remain device-local; profile data does not synchronize across devices, even when a user signs in to Firebase Authentication.
