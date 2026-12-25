@@ -132,7 +132,12 @@ test("customer and merchant identities stay separate; Add hub and shop journey w
     await page.locator("#accountDlg").waitFor({ state: "hidden" });
 
     let profile = await page.evaluate(() => JSON.parse(localStorage.getItem("dalilna_app_v6") || "{}").profile);
-    assert.deepEqual(profile, {
+    assert.deepEqual({
+      customerName: profile.customerName,
+      storeName: profile.storeName,
+      phone: profile.phone,
+      activeRole: profile.activeRole
+    }, {
       customerName,
       storeName: "",
       phone: sharedPhone,

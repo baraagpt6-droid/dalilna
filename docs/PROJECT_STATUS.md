@@ -266,3 +266,5 @@ This is the workflow inventory from the inspected remote main tree. The current 
 - After this test-only adjustment, local `npm test` passed again: 374/374, zero failures. The targeted Playwright E2E check remains a remote PR gate.
 
 - The first follow-up E2E attempt passed the welcome gate and account-opening steps, then exposed a second stale selector: it queried the former direct-child `h2` / secondary-panel `h3` markup, while the current profile dialog renders `.profile-dialog-head h2` and `#profileHeading`. The test now targets those current headings and checks their computed line-height/overflow without changing app CSS or cacheable site assets. The updated browser run is pending in PR CI.
+
+- The next PR CI E2E run reached profile persistence, then found an exact-object assertion that rejected additional optional fields already present in the profile schema (`customerCity`, `storeCategory`, `storeCity`, `storeArea`, `merchantCreatedAt`). The test now asserts only the four customer identity fields relevant to this scenario, leaving unrelated profile metadata free to evolve. No app data model or application source was changed.
