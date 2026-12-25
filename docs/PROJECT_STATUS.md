@@ -583,9 +583,9 @@ This is the workflow inventory from the inspected remote main tree. The current 
 - The AAB was uploaded to the Production track and processed as `4129904 (3.2.6)`. Play Console bundle details showed API levels `24+`, Target SDK `36`, 19,832 supported Android devices, and 85 localizations.
 - The release notes were entered for both `ar` and `en-US`. Preview and confirm displayed `Ready to release`, release notes for `2 of 2 languages`, and zero previously supported devices removed in every listed device form factor.
 - Staged rollout was set to `100.0%`. The selected Country availability option was `Available in all targeted countries`, inheriting the Production track's existing 178 countries/regions. The Production change description was `Start full rollout`.
-- Submission Activity recorded **Submission ID 9**, submitted **December 25, 2026 at 11:53 PM MYT**, with one change: `Production`. Submission details show release `4129904 (3.2.6)`, `Start full rollout`. Submission Activity row status is exactly `In review`.
-- Publishing overview status is exactly **`Changes in review`**. Managed publishing is `off`. At the 26 December 2026, 12:07 AM MYT checkpoint, the page displayed `Your changes are now in review. We may find additional issues when reviewing your app.` The prior `Running quick checks for commonly found issues` indicator was no longer present. Submission Activity still showed Submission ID `9` as `In review`. The release is not yet confirmed published or live to users; the configured 100% rollout across the existing 178 targeted countries/regions remains subject to Google completing review and processing the release.
-- The release has been submitted for review; it is **not yet confirmed live to users**. The configured rollout is 100% across the 178 existing targeted countries/regions, subject to Google completing review and processing the release.
+- Submission Activity recorded **Submission ID 9**, submitted **December 25, 2026 at 11:53 PM MYT**, with one change: `Production`. Submission details show release `4129904 (3.2.6)`, `Start full rollout`. Its initial row status was `In review`; the status later changed to `Published`, as confirmed in the final publication checkpoint below.
+- Publishing overview status was **`Changes in review`** at the 26 December 2026, 12:07 AM MYT checkpoint. Managed publishing was `off`. The page displayed `Your changes are now in review. We may find additional issues when reviewing your app.` and the prior `Running quick checks for commonly found issues` indicator was no longer present. Submission Activity still showed Submission ID `9` as `In review` at that checkpoint. This interim state was subsequently superseded by Google's publication confirmation recorded below.
+- At the initial submission checkpoint, the release was awaiting Google review. Its eventual publication is recorded below.
 
 ### Validation gates
 
@@ -593,10 +593,23 @@ This is the workflow inventory from the inspected remote main tree. The current 
 - Gate 2 — application tests, PR and live Pages: PASS. Local `npm test` was 393/393; PR #80 quality and verify passed; Pages deployment succeeded; all six live resources returned HTTP 200.
 - Gate 3 — signed artifact: PASS. Build-only run succeeded; APK/AAB signatures passed; package/version/versionCode, upload-key certificate matching, local file hashes, and `default_web_client_id` were verified.
 - Gate 4 — R8: PASS. The five core classes remain mapped and are not fully removed; the ten JavaScript bridge interface methods remain mapped and are not removed.
-- Gate 5 — Play Console: PASS for release eligibility at submission. Production preview displayed `Ready to release`, Target SDK 36, and no device exclusions or blocking Errors; App content produced no blocking error in the release submission flow. Google automated quick checks were still running after submission, and the submission remains `In review`; this report does not claim that Google review has completed.
+- Gate 5 — Play Console: PASS. Production preview displayed `Ready to release`, Target SDK 36, and no device exclusions or blocking Errors; App content produced no blocking error in the release submission flow. Google quick checks subsequently completed and Google accepted the release for review, then published it as recorded below.
 
 ### Protected scope
 
 - Closed testing, `.github/workflows/android-apk.yml`, App Signing key controls, `GOOGLE_PLAY_HANDOFF_STATUS.md`, and protected `docs/GOOGLE_PLAY_PRODUCTION_ANSWERS.md` were not opened, read, edited, deleted, or staged.
 - No key change/reset, Firebase Upgrade, App Check configuration, recovery email action, unrelated application, `hubaish-*`, `basma-store`, or Cloudflare resource was accessed or changed.
 - The three existing backup tags were not changed.
+
+## 17. Dalilna 3.2.6 Production publication confirmation — 26 December 2026
+
+### Final Google Play status
+
+- After the prior review checkpoints, the Production Releases tab displayed release `4129904 (3.2.6)` with the exact status **`Available on Google Play`**.
+- Google Play displayed the release timestamp **December 26, 2026 at 12:10 AM MYT** (`Released on Dec 26 12:10 AM`).
+- The Production track summary displayed **Latest release: 4129904 (3.2.6)**, **178 countries / regions**, and **14 installs** at the time of verification.
+- The expanded release summary showed version code `4129904`, **178 countries / regions**, and **19,832 supported Android devices**.
+- Submission Activity row for **Submission ID 9** changed from `In review` to **`Published`** after refreshing the page.
+- Publishing overview displayed `Last published on December 26, 2026`.
+- The rollout was configured as `100.0%` with `Available in all targeted countries`; the published Production release summary confirms all 178 targeted countries/regions. No further rollout action or duplicate release was created.
+- The app is now published on Google Play. This is a verified Production publication, not merely a submitted or pending release.
