@@ -437,12 +437,12 @@ This is the workflow inventory from the inspected remote main tree. The current 
 
 ### Scope and verified accounts
 
-- Work is isolated on `feat/v3.2.5-native-google-auth`, created from `origin/main` at `2218f54`.
+- Implementation was developed on `feat/v3.2.5-native-google-auth` from `origin/main` at `2218f54`; PR #77 was merged into `main` on 25 December 2026. The squash merge commit is `57810f3737502925b20c9e1f433811281d4508b3`.
 - Repository visibility is `Public`.
 - Play Console work is scoped to Developer ID `5265530742505620015` and app ID `4973244168813276652` (`ye.dalilna.app`). Firebase work is scoped to `dalilna-yemen-app` and its existing Web app `dalilna-web`.
 - The Firebase Android app `Dalilna Yemen Android` was registered for package `ye.dalilna.app`. App Signing and Upload key SHA-1/SHA-256 fingerprints were submitted in Firebase without recording their values in this document.
 - The `DALILNA_GOOGLE_SERVICES_JSON_BASE64` GitHub Actions secret is configured. The downloaded `android/app/google-services.json` is ignored by Git and is validated during Release CI for project, package, and Web OAuth client type; its content is not written to logs or committed.
-- App Bundle Explorer was opened for app `4973244168813276652`, but the bundle table remained on its loading indicator and did not expose its highest uploaded version code. `4129903` is the proposed next code following the verified public `3.2.4 (4129902)` baseline and remains subject to final Play Console confirmation before upload.
+- App Bundle Explorer for app `4973244168813276652` displayed 8 app versions. The highest uploaded version was `3.2.4 (4129902)`; `4129903` was not present and was confirmed as the next unused code before the build-only Release workflow was started.
 
 ### Implemented 3.2.5 changes
 
@@ -456,9 +456,10 @@ This is the workflow inventory from the inspected remote main tree. The current 
 
 ### Validation and remaining release gates
 
-- Full `npm test`: 392 passed, 0 failed. Focused Google/Gradle/metadata/workflow validation: 40 passed, 0 failed. Targeted Google/cache/profile/offline regression validation: 57 passed, 0 failed.
+- Full `npm test`: 392 passed, 0 failed. Focused Google/Gradle/metadata/workflow validation: 40 passed, 0 failed. Targeted Google/cache/profile/offline regression validation: 57 passed, 0 failed. PR #77 quality checks passed, including Chromium E2E and Android Debug APK; the verify workflow also passed.
 - `node --check` for updated JavaScript files, YAML parse for `android-build-only.yml` and `deploy-pages.yml`, `git diff --check`, and root-to-Android asset hash checks passed.
-- No Gradle/APK/AAB build has been run locally. Signed Release APK/AAB must be built through `android-build-only.yml` CI after the branch is reviewed and merged; CI must verify Java compilation, generated `default_web_client_id`, and signatures.
-- App Bundle Explorer did not load its version table during this session, so confirm `4129903` is still unused before upload. No PR has been created yet, no Release build has been triggered, GitHub Pages has not been redeployed, and no Production rollout has been started.
-- The backup tag `backup-pre-prod-v3.2.4-4129902` was created at the original `origin/main` state. Existing `backup-pre-prod-v3.1.0-4129901` remains untouched.
-- No changes were made to `android-apk.yml`, Closed testing, unrelated applications, Cloudflare, signing-key management, or the protected handoff files.
+- The signed Release build-only workflow `android-build-only.yml` completed successfully as run `51788810881`. It generated `3.2.5 (4129903)`, validated the Firebase Android client and Web OAuth configuration, ran the full application test suite, built both Release outputs, and verified APK/AAB signing and version metadata. The AAB resource table and APK resource table both contain `default_web_client_id`.
+- PR #77 is merged. GitHub Pages deployment run `51788359784` completed successfully. The homepage, `privacy.html`, `data-deletion.html`, `firebase-config.js`, the versioned `auth-support.js`, and `sw.js` all returned HTTP 200. The Firebase Web config was checked for a non-null runtime object without logging any values. No Production rollout or Play publishing action was performed.
+- The backup tag `backup-pre-prod-v3.2.4-4129902` was created at the original `origin/main` state and pushed to GitHub. Existing `backup-pre-prod-v3.1.0-4129901` remains untouched.
+- The downloaded signed APK is `C:\\Dalilna_Project\\release-artifacts\\Dalilna-3.2.5-4129903-release.apk` (7,466,737 bytes). The downloaded signed AAB is `C:\\Dalilna_Project\\release-artifacts\\Dalilna-3.2.5-4129903-release.aab` (9,918,327 bytes). The CI artifact and signing metadata are retained under `C:\\Dalilna_Project\\release-artifacts\\dalilna-3.2.5-4129903-run51788810881\\`.
+- No changes were made to `android-apk.yml`, Closed testing, unrelated applications, Cloudflare, signing-key management, or the protected handoff files. The workflow stopped after artifact upload and validation; no `Start rollout to Production` action was run.
