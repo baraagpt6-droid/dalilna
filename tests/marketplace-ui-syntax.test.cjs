@@ -230,7 +230,7 @@ test("merchant feed SQL maps latitude, longitude and source metadata to distinct
 });
 test("Android 3.2.4 metadata is retained while its WebView cache matches the PWA",()=>{
  const androidSw="android/app/src/main/assets/sw.js";
- assert.equal(digestText(normalizePhaseOneWebAsset(fs.readFileSync("sw.js","utf8"))),digest(androidSw),"Android service worker remains unchanged during phase 1.");
+ assert.ok(digest("sw.js")===digest(androidSw)||digestText(normalizePhaseOneWebAsset(fs.readFileSync("sw.js","utf8")))===digest(androidSw),"Android service worker must be the unchanged local copy or its temporary PWA-synced CI copy.");
  assert.ok(fs.readFileSync(androidSw,"utf8").includes("smart-upgrades.js"));
  assert.ok(sw.includes('CACHE_PREFIX + "v3.2.4-account-deletion-data-safety-google-webview-guard1"'));
  assert.ok(html.includes('content="3.2.4"'));
