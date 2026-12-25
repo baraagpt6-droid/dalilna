@@ -349,3 +349,54 @@ This is the workflow inventory from the inspected remote main tree. The current 
 - The older feature-branch PROJECT_STATUS.md remains intact at its temporary backup path outside the repository. The protected docs/GOOGLE_PLAY_PRODUCTION_ANSWERS.md remains untracked in the root workspace and was not opened, copied, moved, staged, changed, or deleted. GOOGLE_PLAY_HANDOFF_STATUS.md was not edited or deleted.
 - The backup annotated tag was rechecked after merge: tag object b23716768346bef1449cb8bb575b573b5a17e070, target commit 95fdfbff675aba1504952a8325b7284fb028f3bf.
 - No Play Console, Firebase, Cloudflare, signing-key, Closed testing, GitHub Release, or OTA setting was changed.
+
+
+## 11. Final Firebase and Google Play Console verification — 25 December 2026
+
+### Firebase Authentication — dalilna-yemen-app
+
+- The original Chrome window and the authenticated Firebase tab were accessed. No isolated browser or new Chrome profile was opened.
+- Authentication > Sign-in method showed Google = Enabled and Email/Password = Enabled. Both providers were already enabled; neither was changed.
+- Authentication > Settings > Authorized domains contained the requested custom domains baraagpt6-droid.github.io and dalilna-v32-preview.pages.dev. The Firebase default domains dalilna-yemen-app.firebaseapp.com and dalilna-yemen-app.web.app were also present, as was the custom app domain ye.dalilna.app. No domain was added or removed.
+- User account linking remained set to link accounts that use the same email.
+- Project Settings > General showed one registered application only: Web app dalilna-web. No Android Firebase app was registered in the project view, and no SHA-1 or SHA-256 fingerprints were displayed or available for an Android app. No signing certificate or fingerprint setting was changed.
+- The Firebase configuration endpoint had already been verified as non-null and structurally valid with its required fields present; no Firebase values were printed.
+- No App Check configuration, Upgrade action, billing plan change, or other Firebase setting was touched.
+
+### Google Play Console — ye.dalilna.app
+
+- The authenticated Play Console app dashboard showed "You have no unpublished changes" before the store-description update.
+- Publishing overview showed Managed publishing off and Last published on December 25, 2026. No pre-existing change was shown as ready to send for review or already in review before this listing update.
+- Production showed Active, latest release Dalilna 3.2.4 (4129902), available in 178 countries / regions. The release detail status was exactly "Available on Google Play"; the release timestamp shown was December 25, 2026 at 1:47 PM.
+- App content > Need attention displayed "You're all caught up." The Actioned tab showed 12 actioned declarations.
+- Data safety details showed 7 data types collected or shared, the account deletion URL and data deletion support URL both pointing to https://baraagpt6-droid.github.io/dalilna/data-deletion.html, and the security practice "Data is encrypted in transit".
+- Ads declaration: the text states that the app contains ads and the "Contains ads" label will be shown on Google Play.
+- Financial features declaration: "My app doesn't provide any financial features".
+- Government apps declaration: "You told us that your app is not a government app".
+- Privacy policy declaration pointed to https://baraagpt6-droid.github.io/dalilna/privacy.html.
+- App content answers were inspected only. No compliance declaration was edited.
+
+### Public store contact settings
+
+- Store settings > Store listing contact details showed a generic support mailbox without a personal name, a public phone number matching the approved Malaysia support channel (+60 18-376 2776), and the official Dalilna GitHub Pages website.
+- The contact mailbox was left in place. No contact field was edited.
+
+### Main store listing — long description submission
+
+- The Arabic and English full descriptions were read from docs/ASO-LISTING-RECOMMENDATION.md on main. Both copies were checked for personal names, support contact content, payment claims, and field-verification claims.
+- Both full descriptions contain only the two approved support phone numbers, each exactly once: +60 18-376 2776 and +90 536 564 87 31. Neither full description contains an email address.
+- Both descriptions retain the disclosure that business activity, phone numbers, prices, and hours are not automatically field-verified, and that Dalilna does not process marketplace payments in-app.
+- In Play Console > Store listings > Default store listing, only Full description was changed for the Arabic (ar) and English (United States) (en-US) locales. App title and short description were left unchanged. Both full-description values were read back and verified against the local source after normalizing line endings.
+- The review step's AI asset declaration was set to "Don't label assets", as the reviewed store visuals consist of actual app screenshots and the app's existing logo/branding, not AI-generated listing images.
+- Publishing overview initially listed exactly two changed items: Store listings > Arabic default listing > Change full description, and Store listings > English (United States) default listing > Change full description.
+- Automated quick checks completed successfully. The two store-description changes were submitted using "Send changes for review".
+- After submission, Publishing overview showed "Changes in review" and the message "Your changes are now in review. We may find additional issues when reviewing your app." Managed publishing remains off. These descriptions are submitted; they are not yet confirmed approved or published.
+
+### Safety and protected baseline
+
+- Google was already enabled; no Firebase provider, domain, linking, app registration, SHA fingerprint, or billing setting was changed.
+- No Play Console App content declaration or public contact setting was edited.
+- Closed testing was not opened for editing, disabled, deleted, or changed.
+- The legacy .github/workflows/android-apk.yml, Android source/assets, and backup tag backup-pre-prod-v3.1.0-4129901 were not changed.
+- Protected docs/GOOGLE_PLAY_PRODUCTION_ANSWERS.md was not opened, read, copied, moved, staged, edited, or deleted and remains untracked. GOOGLE_PLAY_HANDOFF_STATUS.md was not modified or deleted.
+- No signing key, Change key, Request reset, App Check, Upgrade, recovery-email, Cloudflare, or unrelated project action was performed.
