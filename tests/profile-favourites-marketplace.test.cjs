@@ -46,7 +46,7 @@ test("switching a customer to merchant asks for storeName and preserves customer
 
 test("account dialog has one role card and an inline editor without duplicate registration forms", () => {
   const html = read("index.html");
-  const dialog = html.match(/<dialog id="accountDlg">([\s\S]*?)<\/dialog>/)?.[1] || "";
+  const dialog = html.match(/<dialog id="accountDlg"[^>]*>([\s\S]*?)<\/dialog>/)?.[1] || "";
   for (const token of [
     'id="profilePanel"','id="v3RoleSwitcher"','id="profileEditToggle"',
     'id="profileEditForm"','id="profileStoreNameInput"','data-profile-role="customer"',
@@ -122,6 +122,6 @@ test("the profile remains a device-local record without cross-device synchroniza
   const safety = read("GOOGLE_PLAY_DATA_SAFETY.md");
   assert.match(html, /يُحفظ اسم المستفيد واسم المحل ورقم الجوال الموحد محلياً على هذا الجهاز/);
   assert.match(privacy, /not automatically synchronized between devices/);
-  assert.match(privacy, /لا تتم مزامنة هذه البيانات الشخصية المحلية تلقائياً بين الأجهزة/);
-  assert.match(safety, /do not synchronize profile data across devices/);
+  assert.match(privacy, /الملف الشخصي المحلي والتفضيلات والمفضلة غير المرتبطة بحساب المصادقة تبقى على الجهاز ولا تتم مزامنتها تلقائياً بين الأجهزة/);
+  assert.match(safety, /profile data does not synchronize across devices/);
 });

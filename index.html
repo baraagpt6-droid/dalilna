@@ -17,6 +17,11 @@
 <script src="./regions-yemen.js"></script>
 <script src="./regions-profiles.js"></script>
 <script src="./regional-catalog-runtime.js"></script>
+<link rel="stylesheet" href="./smart-upgrades.css?v=3.2.2-quick-jump">
+<script src="./smart-upgrades.js?v=3.2.2-family-order-shortcut"></script>
+<link rel="stylesheet" href="./auth-support.css?v=3.2.4-account-deletion">
+<script defer src="./firebase-config.js?v=3.2.0-auth2"></script>
+<script defer src="./auth-support.js?v=3.2.4-account-deletion"></script>
 <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
 <title>دليلنا | دليل الخدمات والمحلات في اليمن</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23181411'/%3E%3Cpath d='M18 54 A32 32 0 0 1 82 54 Z' fill='none' stroke='%23F4EFE6' stroke-width='4'/%3E%3Cpath d='M22 54 L36 54 A14 14 0 0 1 42 42 L29 33 A28 28 0 0 0 22 54 Z' fill='%233A7EC2'/%3E%3Cpath d='M29 33 L42 42 A14 14 0 0 1 50 40 L50 26 A28 28 0 0 0 29 33 Z' fill='%23E8A025'/%3E%3Cpath d='M50 26 L50 40 A14 14 0 0 1 58 42 L71 33 A28 28 0 0 0 50 26 Z' fill='%23D6455D'/%3E%3Cpath d='M71 33 L58 42 A14 14 0 0 1 64 54 L78 54 A28 28 0 0 0 71 33 Z' fill='%23E8A025'/%3E%3Ccircle cx='50' cy='54' r='11' fill='%23F2B949' stroke='%23F4EFE6' stroke-width='3'/%3E%3Crect x='18' y='54' width='64' height='24' rx='4' fill='%23181411' stroke='%23F4EFE6' stroke-width='4'/%3E%3Cpath d='M50 54 v24 M18 66 h64' stroke='%23F4EFE6' stroke-width='3'/%3E%3C/svg%3E">
@@ -74,17 +79,18 @@ h1,h2,h3{font-family:'Reem Kufi','Readex Pro',sans-serif;margin:0;line-height:1.
 
 /* Header & Navigation */
 .app{
-  position:sticky;top:0;z-index:20;
-  background:rgba(18,14,12,.92);
-  backdrop-filter:blur(12px);
-  padding:calc(8px + env(safe-area-inset-top, 0px)) max(4vw,14px) 10px;
+  position:sticky;top:0;z-index:120;
+  background:rgba(18,14,12,.96);
+  backdrop-filter:blur(14px);
+  padding:calc(7px + env(safe-area-inset-top, 0px)) max(4vw,14px) 8px;
   box-shadow:0 8px 24px -12px rgba(0,0,0,.5);
   border-bottom:1px solid var(--line);
 }
-body.light .app{background:rgba(255,255,255,.94);box-shadow:0 6px 20px -10px rgba(0,0,0,.1)}
+body.light .app{background:rgba(255,255,255,.96);box-shadow:0 6px 20px -10px rgba(0,0,0,.1)}
 .brand{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
-  max-width:1160px;margin:auto;
+  width:100%;max-width:1160px;margin:auto;
+  position:relative;padding-inline-end:0;
 }
 .brand-link{
   display:flex;align-items:center;gap:9px;cursor:pointer;
@@ -429,7 +435,7 @@ label{display:grid;gap:4px;font-size:13.5px;font-weight:500}
 }
 @media(min-width:900px){
   body{padding-bottom:calc(28px + env(safe-area-inset-bottom, 0px))}
-  .brand{padding-inline-end:390px;position:relative}
+  .brand{padding-inline-end:0;position:relative}
   .bottom{
     position:fixed;top:10px;bottom:auto;inset-inline-start:auto;inset-inline-end:max(4vw,14px);
     width:auto;display:flex;gap:4px;background:transparent;backdrop-filter:none;border:0;padding:0;
@@ -605,7 +611,7 @@ label{display:grid;gap:4px;font-size:13.5px;font-weight:500}
 .add-lifetime-intro{display:grid;gap:7px;margin:0 0 12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card2);font-size:13px;line-height:1.7}.add-lifetime-intro ol{margin:0;padding-inline-start:22px;display:grid;gap:3px}.dalilna-map{height:230px;min-height:230px;margin:8px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card2)}[data-map-toggle]{min-height:34px;padding:7px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card2);color:var(--ink);font:inherit;cursor:pointer}.region-sources summary{cursor:pointer;font-weight:700}
 
 /* 3.1.0 critical quick-access fallback. */
-.quick-jump-bar{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:7px;padding:9px 14px 7px;max-width:1160px;margin:0 auto}
+.quick-jump-bar{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:7px;padding:9px 14px 7px;max-width:1160px;margin:0 auto}
 .quick-jump-btn{display:flex;min-width:0;min-height:48px;align-items:center;justify-content:center;gap:6px;padding:6px 5px;border:1px solid var(--line);border-radius:13px;background:var(--card);color:var(--ink);font:600 11.5px 'Readex Pro',Tahoma,sans-serif;text-decoration:none;white-space:normal;text-align:center;overflow:hidden}
 .quick-jump-icon{display:grid;place-items:center;flex:0 0 26px;width:26px;height:26px;border-radius:8px;background:var(--chip);color:var(--acc)}
 .quick-jump-icon svg{display:block!important;width:18px!important;height:18px!important;max-width:18px;max-height:18px;fill:none!important;stroke:currentColor!important;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -637,10 +643,171 @@ label{display:grid;gap:4px;font-size:13.5px;font-weight:500}
 .assistant-result-card.is-context-selected{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
 .assistant-result-actions button.assistant-job-save{display:inline-flex;align-items:center;justify-content:center;min-height:32px;border:1px solid var(--gold);border-radius:8px;padding:5px 10px;background:rgba(232,160,37,.12);color:var(--gold);font:inherit;font-size:11px;font-weight:700}
 .assistant-result-actions button.assistant-job-save:disabled{opacity:.75;cursor:default}
+
+.profile-support-card{
+  display:grid;gap:9px;margin:12px 0;padding:13px;
+  border:1px solid rgba(43,181,164,.38);border-radius:15px;
+  background:linear-gradient(135deg,rgba(43,181,164,.14),rgba(232,160,37,.08));
+}
+.profile-support-copy{display:grid;gap:4px;min-width:0}
+.profile-support-kicker{font-size:10px;font-weight:800;color:var(--acc)}
+.profile-support-copy>b{font-size:14px}
+.profile-support-copy>p{margin:0;color:var(--mute);font-size:12px;line-height:1.7}
+.profile-support-card>button{
+  width:100%;min-height:42px;display:flex;align-items:center;justify-content:center;gap:8px;
+  border:1px solid rgba(43,181,164,.42);border-radius:11px;
+  background:rgba(43,181,164,.13);color:var(--ink);font-weight:800;
+}
+.profile-support-card>button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.assistant-fab{
+  position:fixed;left:14px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:29;
+  width:44px;height:44px;min-width:44px;min-height:44px;padding:0;overflow:hidden;
+  display:grid;place-items:center;border-radius:50%;isolation:isolate;
+  border:1px solid rgba(255,255,255,.34);
+  background:radial-gradient(circle at 32% 22%,#58D9B7 0,#24A987 45%,#087B5B 100%);
+  color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.26);
+  transition:opacity .18s ease,box-shadow .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.assistant-robot-mark{
+  position:relative;z-index:2;width:30px;height:30px;display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.22);border-radius:14px;
+  background:linear-gradient(145deg,#F7F2E8,#DCD2C2);
+  box-shadow:0 4px 10px rgba(0,0,0,.2);
+  animation:dalilna-assistant-bob 3.2s ease-in-out infinite;
+}
+.assistant-robot-mark svg{width:26px;height:26px;overflow:visible}
+.assistant-robot-mark .robot-shell{fill:#1C2C2A;stroke:#F4EFE6;stroke-width:1.8}
+.assistant-robot-mark .robot-line{fill:none;stroke:#F4EFE6;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.assistant-robot-mark .robot-eye{fill:#42D3B3;stroke:#123E37;stroke-width:.6}
+.assistant-robot-mark .robot-accent{fill:#E8A025;stroke:#FFF4D5;stroke-width:.8}
+.assistant-fab-orbit{
+  position:absolute;z-index:1;inset:-5px;border:1px dashed rgba(255,255,255,.52);
+  border-radius:50%;pointer-events:none;animation:dalilna-assistant-orbit 9s linear infinite;
+}
+.assistant-fab-orbit::before{
+  content:"";position:absolute;top:1px;right:8px;width:7px;height:7px;border-radius:50%;
+  background:#F6C35C;box-shadow:0 0 10px rgba(246,195,92,.8);
+}
+.assistant-fab:active{transform:scale(.95)}
+body.is-scrolling .assistant-fab{opacity:0;pointer-events:none;visibility:hidden;box-shadow:none}
+.assistant-view-heading{
+  display:flex;align-items:center;gap:11px;margin:14px 0 8px;
+  padding:10px 12px;border:1px solid var(--line);border-radius:17px;
+  background:linear-gradient(110deg,rgba(56,182,166,.12),rgba(232,160,37,.06)),var(--card);
+}
+.assistant-view-heading>[data-go="home"]{min-width:44px;padding-inline:10px;flex:none}
+.assistant-view-robot{
+  width:48px;height:48px;display:grid;place-items:center;flex:none;
+  border-radius:15px;background:linear-gradient(145deg,#F7F2E8,#DCD2C2);
+  border:1px solid rgba(56,182,166,.36);box-shadow:0 5px 13px rgba(0,0,0,.16);
+}
+.assistant-view-robot svg{width:40px;height:40px}
+.assistant-view-robot .robot-shell{fill:#1C2C2A;stroke:#F4EFE6;stroke-width:1.8}
+.assistant-view-robot .robot-line{fill:none;stroke:#F4EFE6;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.assistant-view-robot .robot-eye{fill:#42D3B3;stroke:#123E37;stroke-width:.6}
+.assistant-view-robot .robot-accent{fill:#E8A025;stroke:#FFF4D5;stroke-width:.8}
+.assistant-view-title{display:grid;gap:2px;min-width:0}
+.assistant-view-title h2{font-size:20px!important}
+.assistant-view-title small{font-size:11px;color:var(--mute)}
+@keyframes dalilna-assistant-bob{
+  0%,100%{transform:translateY(0) rotate(-2deg)}
+  50%{transform:translateY(-3px) rotate(2deg)}
+}
+@keyframes dalilna-assistant-orbit{to{transform:rotate(360deg)}}
+@media(min-width:900px){
+  .assistant-fab{left:24px;bottom:24px;width:44px;height:44px;min-width:44px;min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){
+  .assistant-fab,.assistant-robot-mark,.assistant-fab-orbit{animation:none!important;transition:none!important}
+}
 </style>
 
 </head>
 <body>
+<script>
+  (function () {
+    try {
+      window.__DALILNA_WELCOME_PENDING =
+        !window.localStorage.getItem("dalilna-welcome-choice-v1");
+    } catch (_) {
+      window.__DALILNA_WELCOME_PENDING = false;
+    }
+  })();
+</script>
+<section id="dalilnaWelcomeScreen" class="dalilna-auth-screen" dir="rtl" hidden aria-hidden="true" data-auth-mode="login" aria-label="الترحيب وتسجيل الدخول">
+  <div class="dalilna-auth-card">
+    <header class="dalilna-auth-hero">
+      <img class="dalilna-auth-logo" src="./icons/icon.svg" alt="شعار دليلنا" width="76" height="76">
+      <h1>دليلنا — دليل اليمن</h1>
+      <p>دليلك التجاري والخدمي الشامل في كل محافظات اليمن</p>
+    </header>
+    <div class="dalilna-auth-intro">
+      <b id="authWelcomeGreeting">مرحباً بك من جديد — اختر طريقة الدخول المناسبة لك</b>
+      <span>استخدم حساباً محلياً أو ابدأ التصفح مباشرة دون انتظار الاتصال</span>
+    </div>
+    <button type="button" id="welcomeGuestTopButton" class="dalilna-auth-guest dalilna-auth-guest-top">تصفح كزائر فوراً ←</button>
+    <div class="dalilna-auth-tabs" role="tablist" aria-label="طريقة الدخول">
+      <button type="button" id="authLoginTab" data-auth-tab="login" role="tab" aria-selected="true" class="is-active">تسجيل الدخول</button>
+      <button type="button" id="authRegisterTab" data-auth-tab="register" role="tab" aria-selected="false">حساب جديد</button>
+    </div>
+    <form id="localAuthForm" class="dalilna-auth-form" novalidate>
+      <h2 id="authFormHeading">تسجيل الدخول</h2>
+      <p id="authFormHint" class="dalilna-auth-disclaimer">ادخل إلى حسابك المحلي أو تابع التصفح كزائر.</p>
+      <label id="authNameField" hidden>الاسم
+        <input id="authDisplayName" type="text" maxlength="80" autocomplete="name" placeholder="الاسم الذي سيظهر في حسابك">
+      </label>
+      <label>البريد الإلكتروني أو رقم الهاتف
+        <input id="authIdentity" type="text" inputmode="email" maxlength="160" autocomplete="username" required placeholder="البريد الإلكتروني أو رقم الهاتف">
+      </label>
+      <label>كلمة المرور
+        <div class="dalilna-auth-password">
+          <input id="authPassword" type="password" minlength="8" maxlength="128" autocomplete="current-password" required placeholder="8 أحرف على الأقل">
+          <button id="authPasswordToggle" type="button" aria-pressed="false">إظهار</button>
+        </div>
+      </label>
+      <div class="dalilna-auth-links">
+        <button type="button" id="authForgotPassword">نسيت كلمة المرور؟</button>
+        <span>تُحفظ بيانات الحساب محلياً على هذا الجهاز</span>
+      </div>
+      <button id="authSubmitButton" type="submit" class="dalilna-auth-primary">تسجيل الدخول</button>
+    </form>
+    <section id="authRecoveryPanel" hidden aria-label="استعادة الحساب">
+      <h3>استعادة كلمة المرور</h3>
+      <p>أرسل رابط استعادة إلى بريد حساب Firebase. الحسابات المحلية تُعاد كلمة مرورها على هذا الجهاز فقط، ولا يعني تطابق البريد أو الهاتف إثبات ملكيته.</p>
+      <label>البريد الإلكتروني للحساب السحابي
+        <input id="authRecoveryEmail" type="email" inputmode="email" dir="ltr" autocomplete="email" maxlength="160" placeholder="name@example.com">
+      </label>
+      <button type="button" id="authRecoveryEmailSubmit">إرسال رابط الاستعادة إلى البريد</button>
+      <div class="auth-recovery-divider">استعادة حساب محلي على هذا الجهاز</div>
+      <label>البريد أو الهاتف المسجل
+        <input id="authRecoveryContact" type="text" inputmode="email" dir="auto" maxlength="160" autocomplete="username" placeholder="البريد أو رقم الهاتف">
+      </label>
+      <label>كلمة المرور الجديدة
+        <input id="authRecoveryPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="8 أحرف على الأقل">
+      </label>
+      <label>تأكيد كلمة المرور الجديدة
+        <input id="authRecoveryPasswordConfirm" type="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور">
+      </label>
+      <div class="recovery-actions">
+        <button type="button" id="authRecoverySubmit">تحديث كلمة مرور الحساب المحلي</button>
+        <button type="button" id="authRecoveryClose">إغلاق</button>
+      </div>
+      <p>إعادة التعيين المحلية لا تغيّر كلمة مرور حساب سحابي، ولا تنتقل إلى جهاز آخر.</p>
+    </section>
+    <div class="dalilna-auth-divider">أو</div>
+    <button type="button" id="authGoogleButton" class="dalilna-auth-google" aria-describedby="authGoogleDisclosure">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.7-.4-4H24v7.6h11a9.5 9.5 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.8 6.1-14.9Z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.8l-6.6-5.1c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3A20 20 0 0 0 24 44Z"/><path fill="#FBBC05" d="M12.6 27.7a12 12 0 0 1 0-7.4V15H5.8a20 20 0 0 0 0 18Z"/><path fill="#EA4335" d="M24 11.9c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 5.9 29.5 4 24 4A20 20 0 0 0 5.8 15l6.8 5.3c1.6-4.8 6.1-8.4 11.4-8.4Z"/></svg>
+      المتابعة باستخدام Google
+    </button>
+    <p id="authGoogleDisclosure" class="dalilna-auth-disclaimer">تسجيل الدخول باستخدام Google يحتاج اتصالاً بالإنترنت عند أول استخدام.</p>
+    <div class="dalilna-auth-links">
+      <a id="authPrivacyLink" href="#legalDialog" data-auth-legal>سياسة الخصوصية وشروط الاستخدام</a>
+      <button type="button" id="welcomeSupportButton" data-open-support>الدعم الفني والاستفسارات</button>
+    </div>
+    <p class="dalilna-auth-disclaimer">تحفظ المفضلة ومسودات الطلب محلياً على جهازك. تُستخدم خدمة الحساب السحابي فقط للتحقق من الهوية عند تفعيل Firebase.</p>
+  </div>
+</section>
 <div id="offlineStatus" class="offline-status" role="status" aria-live="polite" hidden>وضع عدم الاتصال — يتم العرض من النسخة المحفوظة</div>
 
 <header class="app">
@@ -667,16 +834,22 @@ label{display:grid;gap:4px;font-size:13.5px;font-weight:500}
       </svg>
       <div class="brand-title">
         <h1>دليلنا</h1>
-        <small>دليلك لكل الخدمات في اليمن</small>
+        <small>دليلك لكل اليمن</small>
       </div>
     </a>
     <div class="top-tools">
       <button type="button" class="tbtn v3-favorite-trigger" id="savedHubBtn" aria-label="المفضلة والمحفوظات" title="المفضلة والمحفوظات"><span aria-hidden="true">♥</span><span class="lbl">المحفوظات</span><span class="v3-count-badge" id="savedHubCount">0</span></button>
+      <button type="button" class="tbtn" id="openSupportCenter" data-open-support="true" title="الدعم الفني والاستفسارات">الدعم</button>
       <button type="button" class="tbtn" id="accountBtn" title="تبديل الحساب">
+        <img id="accountAvatar" class="account-avatar" alt="" referrerpolicy="no-referrer" hidden>
         <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        <span class="lbl" id="accountLbl">عميل</span>
+        <span class="account-identity">
+          <span class="lbl" id="accountLbl">عميل</span>
+          <small id="accountEmailLbl" dir="ltr" hidden></small>
+          <small id="accountConnectedBadge" class="account-connected-badge" hidden>حساب متصل</small>
+        </span>
       </button>
-      <button type="button" class="tbtn" id="themeBtn" aria-label="تبديل المظهر">
+      <button type="button" class="tbtn" id="themeBtn" aria-label="تبديل المظهر" hidden aria-hidden="true">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
         <span class="lbl">المظهر</span>
       </button>
@@ -686,7 +859,9 @@ label{display:grid;gap:4px;font-size:13.5px;font-weight:500}
       </button>
     </div>
   </div>
+</header>
 
+<div class="page-tools">
   <div class="search-bar">
     <div class="search">
       <button type="button" class="search-submit" id="searchSubmit" aria-label="تنفيذ البحث" title="بحث"><svg class="s-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
@@ -702,6 +877,14 @@ label{display:grid;gap:4px;font-size:13.5px;font-weight:500}
     </button>
   </div>
 
+  <nav class="smart-quick-filters" id="smartQuickFilters" aria-label="فلاتر الدليل السريعة">
+    <button type="button" data-smart-filter="all" aria-pressed="true">الكل</button>
+    <button type="button" data-smart-filter="favorites" aria-pressed="false">المفضلة ★</button>
+    <button type="button" data-smart-filter="open" aria-pressed="false">مفتوح الآن</button>
+    <button type="button" data-smart-filter="open24" aria-pressed="false">خدمة 24 ساعة</button>
+    <button type="button" data-smart-filter="expat" aria-pressed="false">خدمات المغتربين</button>
+  </nav>
+
   <nav class="quick-jump-bar" id="quickJumpBar" aria-label="وصول سريع إلى الخدمات">
     <a class="quick-jump-btn" href="#fxBox" data-quick-jump="fxBox" aria-label="الانتقال إلى أسعار الصرف والذهب">
       <span class="quick-jump-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M15.2 8.3c-.7-.8-1.7-1.2-3.1-1.2-1.5 0-2.5.8-2.5 1.9 0 3.1 5.1 1.1 5.1 4.2 0 1.1-1 2-2.8 2-1.2 0-2.3-.4-3-1.2M12 5.5v13"/></svg></span>
@@ -715,13 +898,18 @@ label{display:grid;gap:4px;font-size:13.5px;font-weight:500}
       <span class="quick-jump-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 19 6v5c0 4.7-2.7 7.9-7 10.2C7.7 18.9 5 15.7 5 11V6l7-3.2Z"/><path d="M12 7.3v5.2M12 16.1h.01"/></svg></span>
       <span>أرقام الطوارئ</span>
     </a>
-  </nav>
+
+    <button type="button" class="quick-jump-btn" id="quickJumpExpatOrder" aria-label="افتح طلباً لعائلتك في اليمن">
+      <span class="quick-jump-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18l-1.5 11h-15Z"/><path d="M7 9 9 4h6l2 5M9 14h6M12 11v6"/></svg></span>
+      <span>اطلب لعائلتك</span>
+    </button>
+</nav>
 
   <div class="voice-bar" id="voiceBar" hidden>
     <span id="voiceTxt">جارٍ الاستماع… تحدث الآن</span>
     <button type="button" class="tbtn" id="voiceStop" style="min-height:30px">إيقاف</button>
   </div>
-</header>
+</div>
 
 <section id="searchResultsTop" class="search-results-top" hidden aria-live="polite">
   <div id="searchResultList"></div>
@@ -816,6 +1004,7 @@ label{display:grid;gap:4px;font-size:13.5px;font-weight:500}
 
   <!-- Home View -->
   <section id="vHome">
+
     <!-- Smart Categories Hub -->
     <div class="cat-hub" id="catHub">
       <div class="cat-head">
@@ -862,7 +1051,7 @@ label{display:grid;gap:4px;font-size:13.5px;font-weight:500}
     <section class="shared-marketplace-panel" id="sharedDirectoryPanel">
       <div class="shared-marketplace-head"><h2>الإعلانات المعتمدة في دليلنا</h2><span class="tag">تظهر للجميع</span></div>
       <p class="shared-marketplace-status">تظهر هنا إضافات المستخدمين التي اعتمدتها الإدارة، وتدخل أيضاً في نتائج البحث حسب المنطقة.</p>
-      
+
       <div class="shared-marketplace-status" id="sharedDirectoryStatus" aria-live="polite">جارٍ تحميل الإعلانات المشتركة…</div>
       <div class="shared-marketplace-list" id="sharedDirectoryItems"></div>
     </section>
@@ -1012,9 +1201,15 @@ label{display:grid;gap:4px;font-size:13.5px;font-weight:500}
 
   <!-- AI & Feedback View -->
   <section id="vFb" hidden>
-    <div style="display:flex;align-items:center;gap:10px;margin:14px 0 8px">
-      <button class="ghost" data-go="home" style="min-width:42px;padding:0 12px">رجوع</button>
-      <h2 style="font-size:21px">مساعد دليلنا الذكي</h2>
+    <div class="assistant-view-heading">
+      <button class="ghost" data-go="home" aria-label="العودة للرئيسية">رجوع</button>
+      <span class="assistant-view-robot" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><path d="M24 5v5" class="robot-line"/><circle cx="24" cy="4" r="2.5" class="robot-accent"/><rect x="8" y="12" width="32" height="26" rx="9" class="robot-shell"/><path d="M8 23H4v9h4m32-9h4v9h-4" class="robot-line"/><circle cx="18" cy="24" r="2.4" class="robot-eye"/><circle cx="30" cy="24" r="2.4" class="robot-eye"/><path d="M18 31c3.5 3.2 8.5 3.2 12 0" class="robot-line"/></svg>
+      </span>
+      <div class="assistant-view-title">
+        <h2 style="font-size:21px">مساعد دليلنا الذكي</h2>
+        <small>مساعدك للعثور على الخدمة المناسبة</small>
+      </div>
     </div>
     <div class="panel ai-chat-panel" style="margin-top:6px">
       <p class="where" id="aiModeHint" style="margin:0 0 8px">المساعد المحلي يبحث في بيانات هذا الجهاز دون إنترنت. يمكنك تفعيل المساعد السحابي اختيارياً للحصول على إجابات أوسع.</p>
@@ -1042,8 +1237,134 @@ label{display:grid;gap:4px;font-size:13.5px;font-weight:500}
 <footer class="live-directory-attribution" style="padding:18px 16px 92px;text-align:center;line-height:1.8;font-size:10px;color:var(--mute)">
  <div id="liveDirectoryAttribution">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · <a href="https://docs.overturemaps.org/guides/places/" target="_blank" rel="noopener noreferrer">Overture Maps</a> · <a href="https://docs.foursquare.com/data-products/docs/fsq-places-open-source" target="_blank" rel="noopener noreferrer">Foursquare Open Places</a> · Open Admin Data Yemen · geoBoundaries.</div>
  <button type="button" class="privacy-options-entry" id="privacyOptionsEntry" hidden>خيارات خصوصية الإعلانات</button>
+ <button type="button" id="openLegalModal">إخلاء المسؤولية وشروط الاستخدام</button>
  <div><a href="./privacy.html">سياسة الخصوصية</a> · <a href="./terms.html">شروط الاستخدام</a></div>
+ <button type="button" id="footerSupportCenter" class="support-footer-trigger" data-open-support>الدعم الفني والاستفسارات</button>
+ <a href="./promo-qr.html" class="support-footer-trigger">ملصق QR — A5</a>
 </footer>
+<dialog id="supportCenterDialog" class="support-center-dialog" aria-labelledby="supportCenterTitle">
+  <div class="support-center-body">
+    <div class="support-center-head">
+      <div>
+        <h2 id="supportCenterTitle">الدعم الفني والاستفسارات — خدمة عملاء دليلنا</h2>
+        <p>اختر قناة التواصل المناسبة. يمكنك الاتصال أو فتح واتساب أو نسخ الرقم مباشرة.</p>
+      </div>
+      <button type="button" id="closeSupportCenter" class="support-center-close" aria-label="إغلاق">×</button>
+    </div>
+    <p class="support-channel-title">فريق دعم دليلنا — خدمة العملاء</p>
+    <section class="support-channel-card" data-support-channel="asia">
+      <b class="support-channel-title">خدمة العملاء والدعم الفني — آسيا وماليزيا</b>
+      <b class="support-channel-number" dir="ltr">+60 18-376 2776</b>
+      <div class="support-channel-actions">
+        <a href="https://wa.me/60183762776?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%A5%D9%84%D9%89%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D9%85%D9%86%20%D9%81%D8%B1%D9%8A%D9%82%20%D8%AF%D8%B9%D9%85%20%D8%AF%D9%84%D9%8A%D9%84%D9%86%D8%A7." target="_blank" rel="noopener noreferrer">واتساب مباشر</a>
+        <a href="tel:+60183762776">اتصال</a>
+        <button type="button" data-support-copy="60183762776">نسخ الرقم</button>
+      </div>
+    </section>
+    <section class="support-channel-card" data-support-channel="middleEast">
+      <b class="support-channel-title">خدمة العملاء وإدارة الأنشطة — تركيا والشرق الأوسط</b>
+      <b class="support-channel-number" dir="ltr">+90 536 564 87 31</b>
+      <div class="support-channel-actions">
+        <a href="https://wa.me/905365648731?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%A5%D9%84%D9%89%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D9%85%D9%86%20%D9%81%D8%B1%D9%8A%D9%82%20%D8%AF%D8%B9%D9%85%20%D8%AF%D9%84%D9%8A%D9%84%D9%86%D8%A7." target="_blank" rel="noopener noreferrer">واتساب مباشر</a>
+        <a href="tel:+905365648731">اتصال</a>
+        <button type="button" data-support-copy="905365648731">نسخ الرقم</button>
+      </div>
+    </section>
+    <p class="support-center-note">يُعرض الرقم بصفته قناة دعم رسمية باسم فريق دعم دليلنا — خدمة العملاء.</p>
+  </div>
+</dialog>
+
+<dialog id="expatOrderDlg" class="smart-upgrade-dialog" aria-labelledby="expatOrderTitle">
+  <form id="expatOrderForm" class="smart-dialog-body">
+    <div class="smart-dialog-head"><div><h2 id="expatOrderTitle">طلب لعائلتك في اليمن</h2><p class="smart-dialog-subtitle">املأ البيانات ثم راجع الرسالة في واتساب. لا تُنفّذ أي دفعة داخل دليلنا.</p></div><button type="button" class="smart-dialog-close" id="closeExpatOrder" aria-label="إغلاق">×</button></div>
+    <label>اسم المغترب<input name="expatName" maxlength="80" required autocomplete="name" placeholder="اسمك"></label>
+    <label>نوع الطلب<select name="requestType" required><option value="">اختر نوع الطلب</option><option>سلة غذائية ومقاضي منزلية</option><option>هدايا ومناسبات</option><option>أدوية ومستلزمات صحية</option><option>تجهيز طلب خاص</option></select></label>
+    <div class="smart-field-grid">
+      <label>المحافظة<select id="expatGovernorate" name="governorate" required><option value="">اختر المحافظة</option></select></label>
+      <label>المديرية<select id="expatDistrict" name="district" required disabled><option value="">اختر المديرية</option></select></label>
+    </div>
+    <label>جهة التواصل الرسمية
+      <select name="supportChannel" id="expatSupportChannel" data-support-channel-select required>
+        <option value="asia">فريق دعم دليلنا — خدمة العملاء (+60 18-376 2776)</option>
+        <option value="middleEast">فريق دعم دليلنا — خدمة العملاء (+90 536 564 87 31)</option>
+      </select>
+    </label>
+    <div class="smart-field-grid">
+      <label>اسم المستلم في اليمن<input name="recipientName" maxlength="80" required placeholder="اسم الشخص المستلم"></label>
+      <label>رقم المستلم في اليمن<input name="recipientPhone" type="tel" dir="ltr" inputmode="tel" maxlength="30" required placeholder="9677xxxxxxxx"></label>
+    </div>
+    <label>تفاصيل الطلب<textarea name="details" maxlength="1200" required placeholder="اكتب الكمية أو المواصفات أو موعد التسليم المناسب"></textarea></label>
+    <p class="dialog-hint">سيُحفظ الطلب كمسودة محلية على هذا الجهاز. عند الاتصال يفتح واتساب برسالة جاهزة دون تحديد رقم مستلم أو وسيط.</p>
+    <div class="smart-dialog-actions"><button type="submit" class="smart-primary">متابعة عبر واتساب</button><button type="button" class="smart-secondary" id="copyExpatOrderMessage">نسخ الرسالة</button></div>
+  </form>
+</dialog>
+
+<dialog id="reportDataDlg" class="smart-upgrade-dialog" aria-labelledby="reportDataTitle">
+  <form id="reportDataForm" class="smart-dialog-body">
+    <div class="smart-dialog-head"><div><h2 id="reportDataTitle">إبلاغ عن تعديل بيانات</h2><p class="smart-dialog-subtitle">يرسل البلاغ إلى جهة المراجعة التي تختارها عبر واتساب، ويُحفظ محلياً أيضاً.</p></div><button type="button" class="smart-dialog-close" id="closeReportData" aria-label="إغلاق">×</button></div>
+    <input type="hidden" id="reportActivityId" name="activityId">
+    <label>اسم النشاط<input id="reportActivityName" name="activityName" readonly required></label>
+    <div class="smart-field-grid">
+      <label>المحافظة<select id="reportGovernorate" name="governorate" required><option value="">اختر المحافظة</option></select></label>
+      <label>المديرية<select id="reportDistrict" name="district" disabled><option value="">اختر المديرية</option></select></label>
+    </div>
+    <label>جهة التواصل الرسمية
+      <select name="supportChannel" id="reportSupportChannel" data-support-channel-select required>
+        <option value="asia">فريق دعم دليلنا — خدمة العملاء (+60 18-376 2776)</option>
+        <option value="middleEast">فريق دعم دليلنا — خدمة العملاء (+90 536 564 87 31)</option>
+      </select>
+    </label>
+    <label>اسم مقدم البلاغ<input id="reporterName" name="reporterName" maxlength="80" placeholder="اختياري"></label>
+    <label>تفاصيل التعديل المطلوب<textarea id="reportDetails" name="details" maxlength="1000" required placeholder="اكتب البيانات الصحيحة أو التغيير المطلوب"></textarea></label>
+    <label>رقم للتواصل (اختياري)<input id="reportContactPhone" name="contactPhone" type="tel" dir="ltr" inputmode="tel" maxlength="30" placeholder="رقم الهاتف"></label>
+    <div class="smart-dialog-actions"><button type="submit" class="smart-primary">إرسال البلاغ عبر واتساب</button><button type="button" class="smart-secondary" id="copyReportMessage">نسخ الرسالة</button></div>
+  </form>
+</dialog>
+
+<dialog id="legalDialog" class="smart-upgrade-dialog" aria-labelledby="legalDialogTitle">
+  <div class="smart-dialog-body">
+    <div class="smart-dialog-head"><div><h2 id="legalDialogTitle">إخلاء المسؤولية وشروط الاستخدام</h2><p class="smart-dialog-subtitle">معلومات مهمة قبل الاعتماد على الدليل أو إرسال الطلبات.</p></div><button type="button" class="smart-dialog-close" id="closeLegalDialog" aria-label="إغلاق">×</button></div>
+    <ul class="smart-legal-points">
+      <li>دليلنا مبادرة مجتمعية مستقلة وغير حكومية، ولا يمثل جهة رسمية أو حكومية.</li>
+      <li>المعلومات المعروضة إرشادية وقد تتغير. تحقق من النشاط والأسعار والتوفر قبل الزيارة أو الشراء.</li>
+      <li>التواصل والاتفاق والدفع يتم مباشرة بين المستخدم والنشاط أو مقدم الخدمة. لا يتوسط دليلنا في المعاملات ولا يفرض عمولة عليها.</li>
+      <li>تُحفظ المفضلة ومسودات الطلبات والبلاغات محلياً على جهازك. وتظل الرسائل التي تختار إرسالها عبر واتساب خاضعة لسياسة واتساب.</li>
+      <li>يحق لصاحب أي نشاط طلب تعديل بياناته أو حذف إدراجه. تُعالج طلبات التعديل والحذف فور التحقق من ملكية النشاط وصحة الطلب.</li>
+      <li>لا ترسل كلمات مرور أو بيانات بطاقات الدفع أو معلومات شخصية لا تلزم لتنفيذ الطلب.</li>
+    </ul>
+    <div class="smart-legal-links"><a href="./privacy.html">سياسة الخصوصية الكاملة</a><a href="./terms.html">شروط الاستخدام الكاملة</a></div>
+    <div class="smart-dialog-actions"><button type="button" class="smart-primary" id="legalCloseFooter">إغلاق</button></div>
+  </div>
+</dialog>
+
+<button type="button" id="assistantFloatingButton" class="assistant-fab" data-go="fb" aria-label="فتح المساعد الذكي" title="مساعد دليلنا الذكي">
+  <span class="assistant-robot-mark" id="assistantRobotAvatar" aria-hidden="true">
+    <svg viewBox="0 0 48 48">
+      <path d="M24 5v5" class="robot-line"/><circle cx="24" cy="4" r="2.5" class="robot-accent"/>
+      <rect x="8" y="12" width="32" height="26" rx="9" class="robot-shell"/>
+      <path d="M8 23H4v9h4m32-9h4v9h-4" class="robot-line"/>
+      <circle cx="18" cy="24" r="2.4" class="robot-eye"/><circle cx="30" cy="24" r="2.4" class="robot-eye"/>
+      <path d="M18 31c3.5 3.2 8.5 3.2 12 0" class="robot-line"/>
+      <path d="m7 8 1.2 2.4L11 12l-2.8 1.1L7 16l-1.2-2.9L3 12l2.8-1.6Z" class="robot-accent"/>
+    </svg>
+  </span>
+  <span class="assistant-fab-orbit" aria-hidden="true"></span>
+</button>
+<script>
+(function () {
+  const button = document.getElementById("assistantFloatingButton");
+  if (!button || button.dataset.scrollFadeBound === "true") return;
+  button.dataset.scrollFadeBound = "true";
+  let fadeTimer = 0;
+  window.addEventListener("scroll", function () {
+    document.body.classList.add("is-scrolling");
+    window.clearTimeout(fadeTimer);
+    fadeTimer = window.setTimeout(function () {
+      document.body.classList.remove("is-scrolling");
+    }, 260);
+  }, { passive: true });
+})();
+</script>
 
 <!-- Bottom Navigation Bar -->
 <nav class="bottom" aria-label="التنقل الرئيسي">
@@ -1082,22 +1403,32 @@ label{display:grid;gap:4px;font-size:13.5px;font-weight:500}
 </dialog>
 
 <!-- Unified local profile and role switcher -->
-<dialog id="accountDlg">
-  <div class="dlg-body">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
-      <h2 style="font-size:20px">ملفي الشخصي</h2>
-      <button type="button" class="x" id="accClose">✕</button>
+<dialog id="accountDlg" class="profile-dialog">
+  <div class="dlg-body profile-dialog-body">
+    <div class="profile-dialog-head">
+      <div><span class="profile-dialog-kicker">حسابك في دليلنا</span><h2>ملفي الشخصي</h2></div>
+      <button type="button" class="x" id="accClose" aria-label="إغلاق الملف الشخصي">✕</button>
     </div>
-    <section class="panel" id="profilePanel" style="margin:10px 0">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-        <h3 id="profileHeading" style="margin:0">ملفي الشخصي</h3>
-        <span id="profileBadge" class="tag">مستفيد</span>
-      </div>
-      <div style="display:grid;gap:4px;margin:10px 0">
-        <b id="profileName">مستفيد</b>
-        <span id="profileContact" class="where">لا يوجد رقم جوال محفوظ.</span>
-        <span id="profileLocation" class="where">المحافظة / المدينة غير محددة.</span>
-        <span id="profileRoleSummary" class="where">الصفة النشطة: عميل</span>
+    <section class="panel profile-panel" id="profilePanel" style="margin:0">
+      <section class="profile-account-section">
+      <div class="profile-identity-card">
+        <div class="profile-avatar-shell">
+          <span id="profileAvatarFallback" class="profile-avatar-fallback" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M20 20a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>
+          </span>
+          <img id="profileAvatar" class="profile-avatar" alt="" referrerpolicy="no-referrer" hidden>
+        </div>
+        <div class="profile-identity-copy">
+          <div class="profile-identity-topline">
+            <h3 id="profileHeading">حساب دليلنا</h3>
+            <span id="profileBadge" class="tag">مستفيد</span>
+          </div>
+          <b id="profileName">زائر</b>
+          <span id="profileEmail" class="profile-email" dir="ltr" hidden></span>
+          <span id="profileContact" class="where">سجّل الدخول لمزامنة حسابك</span>
+          <span id="profileLocation" class="where">المحافظة / المدينة غير محددة.</span>
+          <span id="profileRoleSummary" class="where">الصفة النشطة: عميل</span>
+        </div>
       </div>
       <section id="profileMerchantCard" class="profile-merchant-card" hidden>
         <div class="profile-merchant-card-head"><b>بيانات المتجر</b><span class="tag">ملف البائع</span></div>
@@ -1110,14 +1441,21 @@ label{display:grid;gap:4px;font-size:13.5px;font-weight:500}
         <button type="button" class="add" id="profileAddShopButton">+ إضافة محل للدليل</button>
         <button type="button" class="ghost" id="profileAddAdButton">+ نشر إعلان في السوق</button>
       </div>
-      <div id="v3RoleSwitcher" class="v3-role-switcher" aria-label="تبديل صفة الحساب">
-        <span>صفة الاستخدام</span>
-        <div>
-          <button type="button" data-profile-role="customer" aria-pressed="true">عميل</button>
-          <button type="button" data-profile-role="merchant" aria-pressed="false">بائع</button>
+      <div class="profile-role-section">
+        <div id="v3RoleSwitcher" class="v3-role-switcher" aria-label="تبديل صفة الحساب">
+          <span>صفة الاستخدام</span>
+          <div>
+            <button type="button" data-profile-role="customer" aria-pressed="true">عميل</button>
+            <button type="button" data-profile-role="merchant" aria-pressed="false">بائع</button>
+          </div>
         </div>
       </div>
-      <button type="button" class="ghost profile-edit-toggle" id="profileEditToggle">تعديل البيانات</button>
+      <div class="profile-account-actions">
+        <button type="button" class="ghost" id="openLocalAuth">تسجيل الدخول</button>
+        <button type="button" class="ghost" id="profileLogoutBtn" hidden>تسجيل الخروج</button>
+        <button type="button" class="danger-btn" id="profileDeleteAccountBtn" hidden>حذف الحساب نهائياً</button>
+      </div>
+      </section>
       <form id="profileEditForm" class="profile-edit-form" hidden>
         <section id="merchantSyncPanel" class="profile-sync-panel" hidden>
           <h4>استعادة بيانات متجر منشور</h4>
@@ -1156,47 +1494,67 @@ label{display:grid;gap:4px;font-size:13.5px;font-weight:500}
           <button type="button" class="ghost" id="profileEditCancel">إلغاء</button>
         </div>
       </form>
-      <button type="button" class="v3-profile-saved" id="profileSavedHub">♥ المفضلة والمحفوظات <span id="profileSavedHubCount">0</span></button>
-      <button type="button" class="ghost" id="profileBlockedSellersBtn">إدارة البائعين المحظورين على هذا الجهاز</button>
-      <div class="profile-metrics" id="profileMetrics">
-        <div id="profileAdsMetric"><b id="profileAdsCount">0</b><span id="profileAdsLabel">إعلاناتي</span></div>
-        <div id="profileShopsMetric"><b id="profileShopsCount">0</b><span id="profileShopsLabel">محلاتي</span></div>
-        <div id="profileFavsMetric"><b id="profileFavsCount">0</b><span id="profileFavsLabel">المفضلة</span></div>
-      </div>
-      <div id="profileActivityList" class="profile-activity" aria-live="polite"></div>
-      <label id="profileRegionLabel" style="display:block;margin-top:10px">المحافظة الافتراضية
-        <input type="hidden" id="profileDefaultGovernorate" value=""><button type="button" class="picker-btn" id="profileDefaultGovernorateBtn" aria-haspopup="dialog" aria-controls="pickerDlg"><span id="profileDefaultGovernorateLabel">كل اليمن</span><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-      </label>
-      <div class="profile-actions">
-        <button type="button" class="ghost" id="profileLanguageBtn">تغيير اللغة</button>
-        <button type="button" class="ghost" id="profileThemeBtn">تبديل المظهر</button>
-        <button type="button" class="ghost" id="profileNotificationsBtn">إدارة الإشعارات</button>
-        <button type="button" class="ghost" id="profileLogoutBtn">تسجيل الخروج</button>
-        <a class="ghost" id="profileStoreUpdateLink" href="https://play.google.com/store/apps/details?id=ye.dalilna.app" target="_blank" rel="noopener noreferrer">تحديث التطبيق من Google Play</a>
-        <a class="ghost" id="profilePrivacyLink" href="./privacy.html">سياسة الخصوصية</a>
-      </div>
-      <p id="profileLocalNote" class="where" style="margin:8px 0 0">بيانات الملف محفوظة محلياً على هذا الجهاز.</p>
-    </section>
-    <section class="panel" style="margin:10px 0">
-      <h3 style="margin:0 0 6px">إضافاتي</h3>
-      <p class="where" style="margin:0 0 8px">انقل الإضافات القديمة المحفوظة على هذا الجهاز إلى قائمة مراجعة الإدارة.</p>
-      <button type="button" class="ghost" id="sharedMigrateLocalButton">نقل إضافاتي القديمة للمراجعة</button>
-    </section>
-    <div class="admin-entry-footer">
-      <button type="button" class="admin-entry-link" id="roleAdminBtn" aria-controls="adminLoginForm" aria-expanded="false">دخول المشرف</button>
-    </div>
-    <p class="dialog-hint" id="adminAccessHint" hidden>ملاحظة: حسابات الإدارة في هذه النسخة محفوظة محلياً على الجهاز، وليست مصادقة مركزية لخدمة عامة.</p>
-    <form id="adminLoginForm" hidden style="padding:12px;background:var(--bg);border-radius:12px;border:1px solid var(--gold)">
-      <label>البريد الإلكتروني<input id="admEmail" type="email" dir="ltr" required placeholder="admin@dalilna.ye"></label>
-      <label>كلمة المرور
-        <div style="display:flex;gap:6px;align-items:center">
-          <input id="admPass" type="password" dir="ltr" required placeholder="كلمة مرور الإدارة" style="flex:1">
-          <button type="button" id="toggleAdmPass" aria-label="إظهار أو إخفاء كلمة المرور">إظهار</button>
+      <section class="profile-shortcuts-section">
+        <div class="profile-section-heading"><h4>اختصاراتك</h4><span>وصول سريع</span></div>
+        <div class="profile-shortcuts-grid">
+          <button type="button" class="v3-profile-saved" id="profileSavedHub">♥ المفضلة <span id="profileSavedHubCount">0</span></button>
+          <button type="button" class="ghost" id="profileAdsShortcut">إعلاناتي <span id="profileAdsShortcutCount">0</span></button>
+          <button type="button" class="ghost" id="profileEditToggle">تعديل البيانات</button>
+          <button type="button" class="profile-support-card" id="profileSupportButton" data-open-support>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13v-1a9 9 0 0 1 18 0v1"/><path d="M5 13h2v6H5a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2Z"/><path d="M19 13h-2v6h2a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2Z"/></svg>
+            قنوات الدعم
+          </button>
         </div>
-      </label>
-      <p class="err" id="admLoginErr"></p>
-      <div class="fbtn"><button type="submit" class="add">دخول المشرف</button></div>
-    </form>
+      </section>
+      <section class="profile-settings-section">
+        <div class="profile-section-heading"><h4>الإعدادات السريعة</h4><span>حسب تفضيلاتك</span></div>
+        <section class="profile-region-card">
+          <label id="profileRegionLabel" style="display:block;margin-top:0">المحافظة الافتراضية
+            <input type="hidden" id="profileDefaultGovernorate" value="">
+            <button type="button" class="picker-btn" id="profileDefaultGovernorateBtn" aria-haspopup="dialog" aria-controls="pickerDlg"><span id="profileDefaultGovernorateLabel">كل اليمن</span><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+          </label>
+        </section>
+        <div class="profile-actions profile-settings-actions">
+          <button type="button" class="ghost" id="profileLanguageBtn">تغيير اللغة</button>
+          <button type="button" class="ghost" id="profileThemeBtn">تبديل المظهر</button>
+          <button type="button" class="ghost" id="profileNotificationsBtn">إدارة الإشعارات</button>
+          <button type="button" class="ghost" id="profileBlockedSellersBtn">إدارة البائعين المحظورين</button>
+        </div>
+      </section>
+      <details class="profile-advanced">
+        <summary>النشاط والخيارات المتقدمة</summary>
+        <div class="profile-advanced-content">
+          <div class="profile-activity-card">
+            <div class="profile-section-heading"><h4>ملخص نشاطك</h4><span>محفوظ على هذا الجهاز</span></div>
+            <div class="profile-metrics" id="profileMetrics">
+              <div id="profileAdsMetric"><b id="profileAdsCount">0</b><span id="profileAdsLabel">إعلاناتي</span></div>
+              <div id="profileShopsMetric"><b id="profileShopsCount">0</b><span id="profileShopsLabel">محلاتي</span></div>
+              <div id="profileFavsMetric"><b id="profileFavsCount">0</b><span id="profileFavsLabel">المفضلة</span></div>
+            </div>
+            <div id="profileActivityList" class="profile-activity" aria-live="polite"></div>
+          </div>
+          <p id="profileLocalNote" class="where">تُحفظ بياناتك المحلية على هذا الجهاز. حساب Firebase يثبت هوية الدخول فقط.</p>
+          <div class="profile-advanced-links">
+            <button type="button" class="ghost" id="sharedMigrateLocalButton">نقل إضافاتي القديمة للمراجعة</button>
+            <a class="ghost" id="profileStoreUpdateLink" href="https://play.google.com/store/apps/details?id=ye.dalilna.app" target="_blank" rel="noopener noreferrer">تحديث التطبيق على Google Play</a>
+            <a class="ghost" id="profilePrivacyLink" href="./privacy.html">سياسة الخصوصية</a>
+            <button type="button" class="admin-entry-link" id="roleAdminBtn" aria-controls="adminLoginForm" aria-expanded="false">دخول المشرف</button>
+          </div>
+          <p class="dialog-hint" id="adminAccessHint" hidden>حسابات الإدارة في هذه النسخة محفوظة محلياً على الجهاز، وليست مصادقة مركزية لخدمة عامة.</p>
+          <form id="adminLoginForm" hidden class="profile-admin-login">
+            <label>البريد الإلكتروني<input id="admEmail" type="email" dir="ltr" required placeholder="admin@dalilna.ye"></label>
+            <label>كلمة المرور
+              <div class="profile-admin-password">
+                <input id="admPass" type="password" dir="ltr" required placeholder="كلمة مرور الإدارة">
+                <button type="button" id="toggleAdmPass" aria-label="إظهار أو إخفاء كلمة المرور">إظهار</button>
+              </div>
+            </label>
+            <p class="err" id="admLoginErr"></p>
+            <div class="fbtn"><button type="submit" class="add">دخول المشرف</button></div>
+          </form>
+        </div>
+      </details>
+    </section>
   </div>
 </dialog>
 
@@ -1295,9 +1653,16 @@ label{display:grid;gap:4px;font-size:13.5px;font-weight:500}
       <input type="checkbox" id="ugcTermsAccept" required style="width:18px;height:18px;flex:none;margin-top:3px">
       <span>أؤكد أن المعلومات والصورة التي أرسلها تخصني أو لدي إذن بنشرها، وأوافق على <a href="./terms.html" target="_blank" rel="noopener noreferrer">شروط الاستخدام وسياسة المحتوى</a>. أفهم أن الإعلان ينتظر مراجعة الإدارة، ويمكن للمستخدمين الإبلاغ عنه أو حظر البائع.</span>
     </label>
+    <label>جهة التواصل الرسمية
+      <select id="listingSupportChannel" name="supportChannel" data-support-channel-select required>
+        <option value="asia">فريق دعم دليلنا — خدمة العملاء (+60 18-376 2776)</option>
+        <option value="middleEast">فريق دعم دليلنا — خدمة العملاء (+90 536 564 87 31)</option>
+      </select>
+    </label>
     <p class="err" id="ferr"></p>
     <div class="fbtn">
       <button class="add" type="submit" id="save">حفظ ونشر</button>
+      <button type="button" class="ghost" id="sendListingSupportWhatsApp">إرسال عبر واتساب للدعم</button>
     </div>
   </form>
 </dialog>
@@ -1341,33 +1706,33 @@ module.exports = {
 var QRMath = {
 
 	glog : function(n) {
-	
+
 		if (n < 1) {
 			throw new Error("glog(" + n + ")");
 		}
-		
+
 		return QRMath.LOG_TABLE[n];
 	},
-	
+
 	gexp : function(n) {
-	
+
 		while (n < 0) {
 			n += 255;
 		}
-	
+
 		while (n >= 256) {
 			n -= 255;
 		}
-	
+
 		return QRMath.EXP_TABLE[n];
 	},
-	
+
 	EXP_TABLE : new Array(256),
-	
+
 	LOG_TABLE : new Array(256)
 
 };
-	
+
 for (var i = 0; i < 8; i++) {
 	QRMath.EXP_TABLE[i] = 1 << i;
 }
@@ -1413,7 +1778,7 @@ var QRUtil = {
         [6, 24, 42],
         [6, 26, 46],
         [6, 28, 50],
-        [6, 30, 54],        
+        [6, 30, 54],
         [6, 32, 58],
         [6, 34, 62],
         [6, 26, 46, 66],
@@ -1452,7 +1817,7 @@ var QRUtil = {
     getBCHTypeInfo : function(data) {
         var d = data << 10;
         while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
-            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );
         }
         return ( (data << 10) | d) ^ QRUtil.G15_MASK;
     },
@@ -1460,7 +1825,7 @@ var QRUtil = {
     getBCHTypeNumber : function(data) {
         var d = data << 12;
         while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
-            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );
         }
         return (data << 12) | d;
     },
@@ -1482,9 +1847,9 @@ var QRUtil = {
     },
 
     getMask : function(maskPattern, i, j) {
-        
+
         switch (maskPattern) {
-            
+
         case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
         case QRMaskPattern.PATTERN001 : return i % 2 === 0;
         case QRMaskPattern.PATTERN010 : return j % 3 === 0;
@@ -1557,15 +1922,15 @@ var QRUtil = {
     },
 
     getLostPoint : function(qrCode) {
-        
+
         var moduleCount = qrCode.getModuleCount();
         var lostPoint = 0;
-        var row = 0; 
+        var row = 0;
         var col = 0;
 
-        
+
         // LEVEL1
-        
+
         for (row = 0; row < moduleCount; row++) {
 
             for (col = 0; col < moduleCount; col++) {
@@ -1620,12 +1985,12 @@ var QRUtil = {
 
         for (row = 0; row < moduleCount; row++) {
             for (col = 0; col < moduleCount - 6; col++) {
-                if (qrCode.isDark(row, col) && 
-                        !qrCode.isDark(row, col + 1) && 
-                         qrCode.isDark(row, col + 2) && 
-                         qrCode.isDark(row, col + 3) && 
-                         qrCode.isDark(row, col + 4) && 
-                        !qrCode.isDark(row, col + 5) && 
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row, col + 1) &&
+                         qrCode.isDark(row, col + 2) &&
+                         qrCode.isDark(row, col + 3) &&
+                         qrCode.isDark(row, col + 4) &&
+                        !qrCode.isDark(row, col + 5) &&
                          qrCode.isDark(row, col + 6) ) {
                     lostPoint += 40;
                 }
@@ -1647,7 +2012,7 @@ var QRUtil = {
         }
 
         // LEVEL4
-        
+
         var darkCount = 0;
 
         for (col = 0; col < moduleCount; col++) {
@@ -1657,11 +2022,11 @@ var QRUtil = {
                 }
             }
         }
-        
+
         var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
         lostPoint += ratio * 10;
 
-        return lostPoint;       
+        return lostPoint;
     }
 
 };
@@ -1689,7 +2054,7 @@ QRRSBlock.RS_BLOCK_TABLE = [
 	[1, 26, 16],
 	[1, 26, 13],
 	[1, 26, 9],
-	
+
 	// 2
 	[1, 44, 34],
 	[1, 44, 28],
@@ -1702,43 +2067,43 @@ QRRSBlock.RS_BLOCK_TABLE = [
 	[2, 35, 17],
 	[2, 35, 13],
 
-	// 4		
+	// 4
 	[1, 100, 80],
 	[2, 50, 32],
 	[2, 50, 24],
 	[4, 25, 9],
-	
+
 	// 5
 	[1, 134, 108],
 	[2, 67, 43],
 	[2, 33, 15, 2, 34, 16],
 	[2, 33, 11, 2, 34, 12],
-	
+
 	// 6
 	[2, 86, 68],
 	[4, 43, 27],
 	[4, 43, 19],
 	[4, 43, 15],
-	
-	// 7		
+
+	// 7
 	[2, 98, 78],
 	[4, 49, 31],
 	[2, 32, 14, 4, 33, 15],
 	[4, 39, 13, 1, 40, 14],
-	
+
 	// 8
 	[2, 121, 97],
 	[2, 60, 38, 2, 61, 39],
 	[4, 40, 18, 2, 41, 19],
 	[4, 40, 14, 2, 41, 15],
-	
+
 	// 9
 	[2, 146, 116],
 	[3, 58, 36, 2, 59, 37],
 	[4, 36, 16, 4, 37, 17],
 	[4, 36, 12, 4, 37, 13],
-	
-	// 10		
+
+	// 10
 	[2, 86, 68, 2, 87, 69],
 	[4, 69, 43, 1, 70, 44],
 	[6, 43, 19, 2, 44, 20],
@@ -1926,17 +2291,17 @@ QRRSBlock.RS_BLOCK_TABLE = [
 ];
 
 QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
-	
+
 	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
-	
+
 	if (rsBlock === undefined) {
 		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
 	}
 
 	var length = rsBlock.length / 3;
-	
+
 	var list = [];
-	
+
 	for (var i = 0; i < length; i++) {
 
 		var count = rsBlock[i * 3 + 0];
@@ -1944,10 +2309,10 @@ QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
 		var dataCount  = rsBlock[i * 3 + 2];
 
 		for (var j = 0; j < count; j++) {
-			list.push(new QRRSBlock(totalCount, dataCount) );	
+			list.push(new QRRSBlock(totalCount, dataCount) );
 		}
 	}
-	
+
 	return list;
 };
 
@@ -1995,42 +2360,42 @@ QRPolynomial.prototype = {
 	get : function(index) {
 		return this.num[index];
 	},
-	
+
 	getLength : function() {
 		return this.num.length;
 	},
-	
+
 	multiply : function(e) {
-	
+
 		var num = new Array(this.getLength() + e.getLength() - 1);
-	
+
 		for (var i = 0; i < this.getLength(); i++) {
 			for (var j = 0; j < e.getLength(); j++) {
 				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
 			}
 		}
-	
+
 		return new QRPolynomial(num, 0);
 	},
-	
+
 	mod : function(e) {
-	
+
 		if (this.getLength() - e.getLength() < 0) {
 			return this;
 		}
-	
+
 		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
-	
+
 		var num = new Array(this.getLength() );
-		
+
 		for (var i = 0; i < this.getLength(); i++) {
 			num[i] = this.get(i);
 		}
-		
+
 		for (var x = 0; x < e.getLength(); x++) {
 			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
 		}
-	
+
 		// recursive call
 		return new QRPolynomial(num, 0).mod(e);
 	}
@@ -2051,28 +2416,28 @@ QRBitBuffer.prototype = {
 		var bufIndex = Math.floor(index / 8);
 		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
 	},
-	
+
 	put : function(num, length) {
 		for (var i = 0; i < length; i++) {
 			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
 		}
 	},
-	
+
 	getLengthInBits : function() {
 		return this.length;
 	},
-	
+
 	putBit : function(bit) {
-	
+
 		var bufIndex = Math.floor(this.length / 8);
 		if (this.buffer.length <= bufIndex) {
 			this.buffer.push(0);
 		}
-	
+
 		if (bit) {
 			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
 		}
-	
+
 		this.length++;
 	}
 };
@@ -2093,7 +2458,7 @@ QR8bitByte.prototype = {
 	getLength : function() {
 		return this.data.length;
 	},
-	
+
 	write : function(buffer) {
 		for (var i = 0; i < this.data.length; i++) {
 			// not JIS ...
@@ -2116,7 +2481,7 @@ module.exports = QR8bitByte;
 // Licensed under the MIT license:
 //   http://www.opensource.org/licenses/mit-license.php
 //
-// The word "QR Code" is registered trademark of 
+// The word "QR Code" is registered trademark of
 // DENSO WAVE INCORPORATED
 //   http://www.denso-wave.com/qrcode/faqpatent-e.html
 //
@@ -2140,13 +2505,13 @@ function QRCode(typeNumber, errorCorrectLevel) {
 }
 
 QRCode.prototype = {
-	
+
 	addData : function(data) {
 		var newData = new QR8bitByte(data);
 		this.dataList.push(newData);
 		this.dataCache = null;
 	},
-	
+
 	isDark : function(row, col) {
 		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
 			throw new Error(row + "," + col);
@@ -2157,7 +2522,7 @@ QRCode.prototype = {
 	getModuleCount : function() {
 		return this.moduleCount;
 	},
-	
+
 	make : function() {
 		// Calculate automatically typeNumber if provided is < 1
 		if (this.typeNumber < 1 ){
@@ -2184,96 +2549,96 @@ QRCode.prototype = {
 		}
 		this.makeImpl(false, this.getBestMaskPattern() );
 	},
-	
+
 	makeImpl : function(test, maskPattern) {
-		
+
 		this.moduleCount = this.typeNumber * 4 + 17;
 		this.modules = new Array(this.moduleCount);
-		
+
 		for (var row = 0; row < this.moduleCount; row++) {
-			
+
 			this.modules[row] = new Array(this.moduleCount);
-			
+
 			for (var col = 0; col < this.moduleCount; col++) {
 				this.modules[row][col] = null;//(col + row) % 3;
 			}
 		}
-	
+
 		this.setupPositionProbePattern(0, 0);
 		this.setupPositionProbePattern(this.moduleCount - 7, 0);
 		this.setupPositionProbePattern(0, this.moduleCount - 7);
 		this.setupPositionAdjustPattern();
 		this.setupTimingPattern();
 		this.setupTypeInfo(test, maskPattern);
-		
+
 		if (this.typeNumber >= 7) {
 			this.setupTypeNumber(test);
 		}
-	
+
 		if (this.dataCache === null) {
 			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
 		}
-	
+
 		this.mapData(this.dataCache, maskPattern);
 	},
 
 	setupPositionProbePattern : function(row, col)  {
-		
+
 		for (var r = -1; r <= 7; r++) {
-			
+
 			if (row + r <= -1 || this.moduleCount <= row + r) continue;
-			
+
 			for (var c = -1; c <= 7; c++) {
-				
+
 				if (col + c <= -1 || this.moduleCount <= col + c) continue;
-				
-				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
-                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) ||
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) ||
                      (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
 					this.modules[row + r][col + c] = true;
 				} else {
 					this.modules[row + r][col + c] = false;
 				}
-			}		
-		}		
+			}
+		}
 	},
-	
+
 	getBestMaskPattern : function() {
-	
+
 		var minLostPoint = 0;
 		var pattern = 0;
-	
+
 		for (var i = 0; i < 8; i++) {
-			
+
 			this.makeImpl(true, i);
-	
+
 			var lostPoint = QRUtil.getLostPoint(this);
-	
+
 			if (i === 0 || minLostPoint >  lostPoint) {
 				minLostPoint = lostPoint;
 				pattern = i;
 			}
 		}
-	
+
 		return pattern;
 	},
-	
+
 	createMovieClip : function(target_mc, instance_name, depth) {
-	
+
 		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
 		var cs = 1;
-	
+
 		this.make();
 
 		for (var row = 0; row < this.modules.length; row++) {
-			
+
 			var y = row * cs;
-			
+
 			for (var col = 0; col < this.modules[row].length; col++) {
-	
+
 				var x = col * cs;
 				var dark = this.modules[row][col];
-			
+
 				if (dark) {
 					qr_mc.beginFill(0, 100);
 					qr_mc.moveTo(x, y);
@@ -2284,19 +2649,19 @@ QRCode.prototype = {
 				}
 			}
 		}
-		
+
 		return qr_mc;
 	},
 
 	setupTimingPattern : function() {
-		
+
 		for (var r = 8; r < this.moduleCount - 8; r++) {
 			if (this.modules[r][6] !== null) {
 				continue;
 			}
 			this.modules[r][6] = (r % 2 === 0);
 		}
-	
+
 		for (var c = 8; c < this.moduleCount - 8; c++) {
 			if (this.modules[6][c] !== null) {
 				continue;
@@ -2304,27 +2669,27 @@ QRCode.prototype = {
 			this.modules[6][c] = (c % 2 === 0);
 		}
 	},
-	
+
 	setupPositionAdjustPattern : function() {
-	
+
 		var pos = QRUtil.getPatternPosition(this.typeNumber);
-		
+
 		for (var i = 0; i < pos.length; i++) {
-		
+
 			for (var j = 0; j < pos.length; j++) {
-			
+
 				var row = pos[i];
 				var col = pos[j];
-				
+
 				if (this.modules[row][col] !== null) {
 					continue;
 				}
-				
+
 				for (var r = -2; r <= 2; r++) {
-				
+
 					for (var c = -2; c <= 2; c++) {
-					
-						if (Math.abs(r) === 2 || 
+
+						if (Math.abs(r) === 2 ||
                             Math.abs(c) === 2 ||
                             (r === 0 && c === 0) ) {
 							this.modules[row + r][col + c] = true;
@@ -2336,34 +2701,34 @@ QRCode.prototype = {
 			}
 		}
 	},
-	
+
 	setupTypeNumber : function(test) {
-	
+
 		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
         var mod;
-	
+
 		for (var i = 0; i < 18; i++) {
 			mod = (!test && ( (bits >> i) & 1) === 1);
 			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
 		}
-	
+
 		for (var x = 0; x < 18; x++) {
 			mod = (!test && ( (bits >> x) & 1) === 1);
 			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
 		}
 	},
-	
+
 	setupTypeInfo : function(test, maskPattern) {
-	
+
 		var data = (this.errorCorrectLevel << 3) | maskPattern;
 		var bits = QRUtil.getBCHTypeInfo(data);
         var mod;
-	
-		// vertical		
+
+		// vertical
 		for (var v = 0; v < 15; v++) {
-	
+
 			mod = (!test && ( (bits >> v) & 1) === 1);
-	
+
 			if (v < 6) {
 				this.modules[v][8] = mod;
 			} else if (v < 8) {
@@ -2372,12 +2737,12 @@ QRCode.prototype = {
 				this.modules[this.moduleCount - 15 + v][8] = mod;
 			}
 		}
-	
+
 		// horizontal
 		for (var h = 0; h < 15; h++) {
-	
+
 			mod = (!test && ( (bits >> h) & 1) === 1);
-			
+
 			if (h < 8) {
 				this.modules[8][this.moduleCount - h - 1] = mod;
 			} else if (h < 9) {
@@ -2386,53 +2751,53 @@ QRCode.prototype = {
 				this.modules[8][15 - h - 1] = mod;
 			}
 		}
-	
+
 		// fixed module
 		this.modules[this.moduleCount - 8][8] = (!test);
-	
+
 	},
-	
+
 	mapData : function(data, maskPattern) {
-		
+
 		var inc = -1;
 		var row = this.moduleCount - 1;
 		var bitIndex = 7;
 		var byteIndex = 0;
-		
+
 		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
-	
+
 			if (col === 6) col--;
-	
+
 			while (true) {
-	
+
 				for (var c = 0; c < 2; c++) {
-					
+
 					if (this.modules[row][col - c] === null) {
-						
+
 						var dark = false;
-	
+
 						if (byteIndex < data.length) {
 							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
 						}
-	
+
 						var mask = QRUtil.getMask(maskPattern, row, col - c);
-	
+
 						if (mask) {
 							dark = !dark;
 						}
-						
+
 						this.modules[row][col - c] = dark;
 						bitIndex--;
-	
+
 						if (bitIndex === -1) {
 							byteIndex++;
 							bitIndex = 7;
 						}
 					}
 				}
-								
+
 				row += inc;
-	
+
 				if (row < 0 || this.moduleCount <= row) {
 					row -= inc;
 					inc = -inc;
@@ -2440,7 +2805,7 @@ QRCode.prototype = {
 				}
 			}
 		}
-		
+
 	}
 
 };
@@ -2449,11 +2814,11 @@ QRCode.PAD0 = 0xEC;
 QRCode.PAD1 = 0x11;
 
 QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
-	
+
 	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
-	
+
 	var buffer = new QRBitBuffer();
-	
+
 	for (var i = 0; i < dataList.length; i++) {
 		var data = dataList[i];
 		buffer.put(data.mode, 4);
@@ -2468,10 +2833,10 @@ QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
 	}
 
 	if (buffer.getLengthInBits() > totalDataCount * 8) {
-		throw new Error("code length overflow. (" + 
-            buffer.getLengthInBits() + 
-            ">" +  
-            totalDataCount * 8 + 
+		throw new Error("code length overflow. (" +
+            buffer.getLengthInBits() +
+            ">" +
+            totalDataCount * 8 +
             ")");
 	}
 
@@ -2487,12 +2852,12 @@ QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
 
 	// padding
 	while (true) {
-		
+
 		if (buffer.getLengthInBits() >= totalDataCount * 8) {
 			break;
 		}
 		buffer.put(QRCode.PAD0, 8);
-		
+
 		if (buffer.getLengthInBits() >= totalDataCount * 8) {
 			break;
 		}
@@ -2505,13 +2870,13 @@ QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
 QRCode.createBytes = function(buffer, rsBlocks) {
 
 	var offset = 0;
-	
+
 	var maxDcCount = 0;
 	var maxEcCount = 0;
-	
+
 	var dcdata = new Array(rsBlocks.length);
 	var ecdata = new Array(rsBlocks.length);
-	
+
 	for (var r = 0; r < rsBlocks.length; r++) {
 
 		var dcCount = rsBlocks[r].dataCount;
@@ -2519,14 +2884,14 @@ QRCode.createBytes = function(buffer, rsBlocks) {
 
 		maxDcCount = Math.max(maxDcCount, dcCount);
 		maxEcCount = Math.max(maxEcCount, ecCount);
-		
+
 		dcdata[r] = new Array(dcCount);
-		
+
 		for (var i = 0; i < dcdata[r].length; i++) {
 			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
 		}
 		offset += dcCount;
-		
+
 		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
 		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
 
@@ -2538,7 +2903,7 @@ QRCode.createBytes = function(buffer, rsBlocks) {
 		}
 
 	}
-	
+
 	var totalCodeCount = 0;
 	for (var y = 0; y < rsBlocks.length; y++) {
 		totalCodeCount += rsBlocks[y].totalCount;
@@ -2612,7 +2977,7 @@ const CN_EN={
 };
 const I18N={
   ar:{
-    appName:"دليلنا",appSub:"دليلك لكل الخدمات في اليمن",
+    appName:"دليلنا",appSub:"دليلك لكل اليمن",
     client:"عميل",merchant:"تاجر",admin:"مشرف",theme:"المظهر",
     searchPh:"ابحث عن محل، صيدلية، سباك، وظيفة…",allYemen:"كل مناطق اليمن",
     catHubTitle:"الأقسام والخدمات الذكية",catSearchPh:"ابحث في الأقسام (مثلاً: دواء، سباك)…",
@@ -2659,7 +3024,7 @@ const I18N={
   }
 };
 const STATIC_UI_EN={
-"دليلنا":"Dalilna","دليلك لكل الخدمات في اليمن":"Your guide to services across Yemen","عميل":"Client","المظهر":"Appearance","عربي":"العربية",
+"دليلنا":"Dalilna","دليلك لكل اليمن":"Your guide to all Yemen","عميل":"Client","المظهر":"Appearance","عربي":"العربية",
 "كل مناطق اليمن":"All regions of Yemen","الصرف والذهب":"Exchange and gold","حاسبة التحويل":"Currency converter","أرقام الطوارئ":"Emergency numbers",
 "جارٍ الاستماع… تحدث الآن":"Listening… speak now","إيقاف":"Stop","عرض البداية: 60 يوماً للإعلان المجاني":"Welcome offer: 60 days of free advertising",
 "تبدأ المدة من أول تشغيل للتطبيق على هذا الجهاز. الإعلان يحتاج موافقة الإدارة قبل ظهوره.":"The period starts on this device's first launch. Ads require admin approval before publication.",
@@ -2926,6 +3291,16 @@ const digits=p=>String(p||"").replace(/\D/g,"");
 function yemenPhoneDetails(phone){return window.DalilnaRegionalCatalog?.yemenPhone(phone)||{local:digits(phone),isMobile:false,whatsapp:""};}
 function yemenWhatsAppUrl(phone,message){const data=yemenPhoneDetails(phone);return data.isMobile?"https://wa.me/"+data.whatsapp+(message?"?text="+encodeURIComponent(message):""):"";}
 const waLink=p=>yemenWhatsAppUrl(p,"مرحباً، وجدت محلكم في تطبيق دليلنا وأريد الاستفسار عن الخدمة.");
+function buildExpatReferralHTML(item,phone,english=false){
+ const raw=item?.expat_perk??item?.expatPerk;
+ const perk=typeof raw==="string"?raw.trim():raw&&typeof raw==="object"?String(raw.text||raw.title||raw.description||"").trim():"";
+ if(!perk)return {badge:"",action:""};
+ const badge='<span class="expat-perk-badge">'+esc(perk)+'</span>';
+ const enabled=window.DalilnaAuthSupport?.isEnabledFlag?.(item?.direct_referral_enabled??item?.directReferralEnabled)===true;
+ const number=String(phone||"").replace(/[^0-9]/g,"");
+ const action=enabled&&number.length>=8?'<button type="button" data-direct-referral data-referral-phone="'+esc(number)+'" data-referral-name="'+esc(item?.name||"")+'" data-referral-perk="'+esc(perk)+'">'+(english?"Ask about the expat benefit via Dalilna":"استفسر عن ميزة المغتربين عبر دليلنا")+"</button>":"";
+ return {badge,action};
+}
 const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("on"),3200);};
 async function sha256(str){if(!window.crypto||!window.crypto.subtle)throw new Error("secure-context-required");const buf=await window.crypto.subtle.digest("SHA-256",new TextEncoder().encode(str));return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");}
 
@@ -3016,7 +3391,7 @@ const DEFAULT_STATE={
   seedCatalogVersion:0,
   pending:[],
   ads:[
-    {id:"ad1",title:"أعلن عن محلك أو مشروعك مجاناً",text:"وصل خدماتك لكل أبناء مديرية حبيش والمغتربين",phone:"967777000000"}
+    {id:"ad1",title:"أعلن عن محلك أو مشروعك مجاناً",text:"وصل خدماتك لكل أبناء مديرية حبيش والمغتربين",phone:"60183762776"}
   ],
   fx:{s:{},a:{},date:""},
   rates:{},
@@ -3041,7 +3416,7 @@ const DEFAULT_STATE={
   installDate:Date.now(),
   aiCloudConsent:false,
   onboarded:false,
-  adminWhatsApp:"967777000000",
+  adminWhatsApp:"60183762776",
   theme:"dark"
 };
 
@@ -3071,8 +3446,9 @@ function normalizeState(raw){
     id:cleanText(x.id,80)||("imp_"+idx+"_"+Date.now().toString(36)),
     name:cleanText(x.name,80),cat:CAT_KEYS.has(x.cat)?x.cat:"other",
     gov:cleanText(x.gov,80),dist:cleanText(x.dist,80),area:cleanText(x.area,100),village:cleanText(x.village,120),
-    phone:cleanText(x.phone,40),hours:cleanText(x.hours,80),price:cleanText(x.price,80),country:cleanText(x.country,80),
+    phone:cleanText(x.phone,40),hours:cleanText(x.hours||x.work_hours||x.workHours||x.opening_hours||x.openingHours,160),work_hours:cleanText(x.work_hours||x.workHours||x.opening_hours||x.openingHours,160),is_24_hours:[x.is_24_hours,x.is24Hours,x.isTwentyFourHours,x.open24Hours].some(value=>value===true||value===1||["true","1","yes","نعم"].includes(String(value??"").trim().toLowerCase())),daily_offer:typeof x.daily_offer==="string"?cleanText(x.daily_offer,180):typeof x.dailyOffer==="string"?cleanText(x.dailyOffer,180):x.daily_offer&&typeof x.daily_offer==="object"?cleanText(x.daily_offer.text||x.daily_offer.title||x.daily_offer.description,180):x.daily_offer===true||x.dailyOffer===true?"عرض خاص متاح":"",expat_service:[x.expat_service,x.expatService,x.forExpats,x.for_expats,x.expat_services].some(value=>value===true||value===1||["true","1","yes","نعم"].includes(String(value??"").trim().toLowerCase())),price:cleanText(x.price,80),country:cleanText(x.country,80),
     desc:cleanText(x.desc,300),img:safeImageData(x.img),ownerPhone:cleanText(x.ownerPhone,40),aiChecked:x.aiChecked===true,
+    expat_perk:typeof x.expat_perk==="string"?cleanText(x.expat_perk,180):typeof x.expatPerk==="string"?cleanText(x.expatPerk,180):x.expat_perk&&typeof x.expat_perk==="object"?cleanText(x.expat_perk.text||x.expat_perk.title||x.expat_perk.description,180):"",direct_referral_enabled:[x.direct_referral_enabled,x.directReferralEnabled].some(value=>value===true||value===1||["true","1","yes","enabled"].includes(String(value??"").trim().toLowerCase())),
     isPublicSeed:x.isPublicSeed===true,seedKind:["business","product"].includes(x.seedKind)?x.seedKind:"",
     sourceName:cleanText(x.sourceName,100),sourceLabel:cleanText(x.sourceLabel,100),sourceUrl:safeExternalUrl(x.sourceUrl),
     hidden:x.hidden===true,hiddenReason:cleanText(x.hiddenReason,240),
@@ -3125,6 +3501,7 @@ function normalizeState(raw){
   const rates={};
   for(const [id,r] of Object.entries(ratesRaw))if(r&&typeof r==="object")rates[cleanText(id,80)]={n:cleanNumber(r.n,0,0,1e9),sum:cleanNumber(r.sum,0,0,5e9)};
   const arrayOfObjects=(v)=>Array.isArray(v)?v.filter(x=>x&&typeof x==="object"&&!Array.isArray(x)):[];
+  const savedAdminWhatsApp=digits(cleanText(raw.adminWhatsApp,24));
   return {
     ...base,...raw,
     fx:{s:{},a:{},date:""},
@@ -3133,7 +3510,8 @@ function normalizeState(raw){
     pending:arrayOfObjects(raw.pending).map((x,i)=>({
       id:cleanText(x.id,80)||"pending_"+i,name:cleanText(x.name,80),cat:CAT_KEYS.has(x.cat)?x.cat:"other",
       gov:cleanText(x.gov,80),dist:cleanText(x.dist,80),area:cleanText(x.area,100),village:cleanText(x.village,120),
-      phone:cleanText(x.phone,40),hours:cleanText(x.hours,80),price:cleanText(x.price,80),country:cleanText(x.country,80),
+      phone:cleanText(x.phone,40),hours:cleanText(x.hours||x.work_hours||x.workHours||x.opening_hours||x.openingHours,160),work_hours:cleanText(x.work_hours||x.workHours||x.opening_hours||x.openingHours,160),is_24_hours:[x.is_24_hours,x.is24Hours,x.isTwentyFourHours,x.open24Hours].some(value=>value===true||value===1||["true","1","yes","نعم"].includes(String(value??"").trim().toLowerCase())),daily_offer:typeof x.daily_offer==="string"?cleanText(x.daily_offer,180):typeof x.dailyOffer==="string"?cleanText(x.dailyOffer,180):x.daily_offer&&typeof x.daily_offer==="object"?cleanText(x.daily_offer.text||x.daily_offer.title||x.daily_offer.description,180):x.daily_offer===true||x.dailyOffer===true?"عرض خاص متاح":"",expat_service:[x.expat_service,x.expatService,x.forExpats,x.for_expats,x.expat_services].some(value=>value===true||value===1||["true","1","yes","نعم"].includes(String(value??"").trim().toLowerCase())),price:cleanText(x.price,80),country:cleanText(x.country,80),
+      expat_perk:typeof x.expat_perk==="string"?cleanText(x.expat_perk,180):typeof x.expatPerk==="string"?cleanText(x.expatPerk,180):x.expat_perk&&typeof x.expat_perk==="object"?cleanText(x.expat_perk.text||x.expat_perk.title||x.expat_perk.description,180):"",direct_referral_enabled:[x.direct_referral_enabled,x.directReferralEnabled].some(value=>value===true||value===1||["true","1","yes","enabled"].includes(String(value??"").trim().toLowerCase())),
       desc:cleanText(x.desc,300),img:safeImageData(x.img),ownerPhone:cleanText(x.ownerPhone,40),aiChecked:x.aiChecked===true,
       requestType:["ad","listing"].includes(x.requestType)?x.requestType:"listing",
       productType:PRODUCT_TYPES_LOCAL.has(x.productType)?x.productType:"other",
@@ -3180,7 +3558,7 @@ function normalizeState(raw){
     installDate:cleanNumber(raw.installDate,base.installDate,1,Number.MAX_SAFE_INTEGER),
     aiCloudConsent:raw.aiCloudConsent===true,
     onboarded:raw.onboarded===true,
-    adminWhatsApp:digits(cleanText(raw.adminWhatsApp,24))||base.adminWhatsApp,
+    adminWhatsApp:["60183762776","905365648731"].includes(savedAdminWhatsApp)?savedAdminWhatsApp:base.adminWhatsApp,
     theme:raw.theme==="light"?"light":"dark",lang:raw.lang==="en"?"en":"ar",
     defaultGovernorate:cleanText(raw.defaultGovernorate,80),
     notificationsEnabled:raw.notificationsEnabled===true
@@ -3442,6 +3820,8 @@ function renderAddHub(){
 function syncRoleUI(){
   if(S.session?.role!=="admin")syncProfileSession();
   const btn=$("#accountBtn"),lbl=$("#accountLbl");
+  const authState=window.DALILNA_AUTH_STATE||"checking";
+  const identity=window.DALILNA_AUTH_IDENTITY||{};
   btn.classList.remove("active-role","admin-on");
   if(S.session.role==="admin"){
     lbl.textContent=T("admin");btn.classList.add("admin-on");
@@ -3451,14 +3831,25 @@ function syncRoleUI(){
     $("#profileEditToggle").hidden=true;
     $("#profileEditForm").hidden=true;
     renderAdminPanel();
-  }else if(S.profile.activeRole==="merchant"){
-    lbl.textContent=T("merchant");btn.classList.add("active-role");
-    $("#adminPanel").hidden=true;
-    $("#v3RoleSwitcher").hidden=false;
   }else{
-    lbl.textContent=T("client");
     $("#adminPanel").hidden=true;
     $("#v3RoleSwitcher").hidden=false;
+    if(authState==="connected"){
+      lbl.textContent=identity.displayName||"حساب متصل";
+      btn.title=(identity.displayName||"حساب متصل")+" — "+(identity.email||"");
+    }else if(authState==="guest"){
+      lbl.textContent="دخول";
+      btn.title="تسجيل الدخول";
+    }else if(authState==="local"){
+      lbl.textContent=identity.displayName||T(S.profile.activeRole==="merchant"?"merchant":"client");
+    }else if(authState==="checking"){
+      lbl.textContent="جارٍ التحقق";
+      btn.title="جارٍ التحقق من الحساب السحابي";
+    }else if(S.profile.activeRole==="merchant"){
+      lbl.textContent=T("merchant");btn.classList.add("active-role");
+    }else{
+      lbl.textContent=T("client");
+    }
   }
   renderMerchantTools();
   renderAddHub();
@@ -3467,9 +3858,26 @@ function syncRoleUI(){
 function renderProfilePanel(){
  const english=curLang==="en",session=S.session||{},profile=S.profile||{customerName:"",storeName:"",phone:"",activeRole:"customer"};
  const admin=session.role==="admin"?curAdmin():null;
+  const authState=window.DALILNA_AUTH_STATE||"checking";
+  const authIdentity=window.DALILNA_AUTH_IDENTITY||{};
+  const cloudProfile=authState==="connected"
+    ?(window.DALILNA_AUTH_PROFILE||window.DalilnaAuthSupport?.getCachedProviderProfile?.()||null)
+    :null;
  const merchant=profile.activeRole==="merchant";
- const displayName=admin?(admin.name||session.adminEmail||"Admin"):merchant?(profile.storeName||(english?"Store name not set":"اسم المحل غير مسجل")):(profile.customerName||(english?"Visitor":"مستفيد"));
+ const isCloudConnected=authState==="connected"&&Boolean(cloudProfile?.uid||authIdentity.email);
+ const displayName=admin?(admin.name||session.adminEmail||"Admin"):
+   isCloudConnected?(authIdentity.displayName||cloudProfile?.displayName||cloudProfile?.email):
+   authState==="checking"?"جارٍ التحقق من الحساب":
+   authState==="guest"?(english?"Visitor":"زائر"):
+   merchant?(profile.storeName||(english?"Store name not set":"اسم المحل غير مسجل")):
+   (profile.customerName||(english?"Visitor":"زائر"));
  const contact=admin?(session.adminEmail||""):(profile.phone||"");
+  const profileAvatar=$("#profileAvatar");
+  if(profileAvatar){
+    const photo=typeof cloudProfile?.photoURL==="string"&&/^https:\/\//i.test(cloudProfile.photoURL)?cloudProfile.photoURL:"";
+    profileAvatar.hidden=!photo;
+    if(photo)profileAvatar.src=photo;else profileAvatar.removeAttribute("src");
+  }
  const remaining=Math.max(0,Math.ceil((60*86400000-(Date.now()-Number(profile.merchantCreatedAt||S.installDate||Date.now())))/86400000));
  const ownsPhone=!!profile.phone;
  const ownRecords=S.items.filter(item=>ownsPhone&&phoneKey(item.ownerPhone||item.phone)===phoneKey(profile.phone));
@@ -3486,15 +3894,22 @@ function renderProfilePanel(){
  const favoriteItems=S.items.filter(item=>favoriteIds.includes(item.id));
  const set=(id,value)=>{const node=$("#"+id);if(node)node.textContent=String(value);};
  set("profileHeading",admin?(english?"Administrator profile":"ملف المشرف"):(merchant?(english?"Store profile":"ملف المتجر"):(english?"My profile":"ملفي الشخصي")));
- set("profileBadge",admin?(english?"Administrator":"مشرف"):(merchant?(english?"Merchant":"بائع"):(english?"Customer":"عميل")));
+ set("profileBadge",admin?(english?"Administrator":"مشرف"):(isCloudConnected?"حساب متصل":authState==="checking"?"جارٍ التحقق":authState==="guest"?"زائر":(merchant?(english?"Merchant":"بائع"):(english?"Customer":"عميل"))));
  set("profileName",displayName);
- set("profileContact",contact||(english?"No mobile number saved.":"لا يوجد رقم جوال محفوظ."));
+ set("profileContact",contact||(isCloudConnected?"حساب سحابي متصل":authState==="checking"?"جارٍ استعادة جلسة الحساب":authState==="guest"?"سجّل الدخول لمزامنة حسابك":(english?"No mobile number saved.":"لا يوجد رقم جوال محفوظ.")));
+ const profileEmail=$("#profileEmail");
+ if(profileEmail){profileEmail.textContent=isCloudConnected?(authIdentity.email||cloudProfile?.email||""):"";profileEmail.hidden=!isCloudConnected||!profileEmail.textContent;profileEmail.dir="ltr";}
+ const logoutButton=$("#profileLogoutBtn"),loginButton=$("#openLocalAuth");
+ if(logoutButton)logoutButton.hidden=!(isCloudConnected||authState==="local");
+ if(loginButton){loginButton.hidden=isCloudConnected||authState==="local"||authState==="checking";loginButton.textContent="تسجيل الدخول";}
  set("profileLocation",merchant?(english?"Store location: ":"موقع المتجر: ")+[profile.storeCity,profile.storeArea].filter(Boolean).join("، "):(profile.customerCity?(english?"Governorate: ":"المحافظة: ")+profile.customerCity:(english?"Governorate / city not set.":"المحافظة / المدينة غير محددة.")));
- set("profileRoleSummary",admin?(english?"Administrator access":"دخول المشرف"):(merchant?(english?"Active role: seller":"الصفة النشطة: بائع"):(english?"Active role: customer":"الصفة النشطة: عميل")));
+ set("profileRoleSummary",admin?(english?"Administrator access":"دخول المشرف"):(isCloudConnected?"هوية موثقة عبر Firebase":authState==="checking"?"انتظار تأكيد حالة Firebase":authState==="guest"?"وضع التصفح كزائر":(merchant?(english?"Active role: seller":"الصفة النشطة: بائع"):(english?"Active role: customer":"الصفة النشطة: عميل"))));
  set("profileDaysLeft",english?remaining+" free advertising days remaining":"متبقي "+remaining+" يوماً من الإعلان المجاني");
  set("profileAdsCount",ads.length+marketplaceAds.length);
  set("profileShopsCount",owned.length);
  set("profileFavsCount",favs);
+ set("profileSavedHubCount",favs);
+ set("profileAdsShortcutCount",ads.length+marketplaceAds.length);
  set("profileAdsLabel",english?"My adverts":"إعلاناتي");
  set("profileShopsLabel",english?"Shops I added":"محلات أضفتها");
  set("profileFavsLabel",english?"Saved favourites":"المفضلة");
@@ -3546,6 +3961,16 @@ function renderProfilePanel(){
  }
  if($("#profileEditToggle"))$("#profileEditToggle").hidden=admin!==null||!$("#profileEditForm").hidden;
 }
+window.addEventListener("dalilna:auth-profile",()=>{
+ syncRoleUI();
+ renderProfilePanel();
+ window.DalilnaProfileUI?.render?.();
+});
+$("#profileAdsShortcut")?.addEventListener("click",()=>{
+ const advanced=$("#accountDlg .profile-advanced");
+ if(advanced)advanced.open=true;
+ window.setTimeout(()=>$("#profileActivityList")?.scrollIntoView({behavior:"smooth",block:"start"}),0);
+});
 document.addEventListener("click",event=>{
  const button=event.target.closest("#profileActivityList [data-profile-item-id]");
  if(!button)return;
@@ -3609,11 +4034,19 @@ $("#profileBlockedSellersBtn").addEventListener("click",()=>{
  window.DalilnaShared?.loadHome?.();window.DalilnaShared?.loadSouq?.();window.DalilnaShared?.loadJobs?.();
  toast("تم إلغاء حظر البائع على هذا الجهاز.");
 });
-$("#profileLogoutBtn").addEventListener("click",()=>{
-  syncProfileSession();
-  saveState();
-  syncRoleUI();render();renderProfilePanel();closeDlg("#accountDlg");
-  toast(curLang==="en"?"Your local profile remains saved on this device.":"بقي ملفك الشخصي محفوظاً على هذا الجهاز.");
+$("#profileLogoutBtn").addEventListener("click",async()=>{
+  const button=$("#profileLogoutBtn");
+  if(button)button.disabled=true;
+  try{
+    await window.DalilnaAuthSupport?.signOut?.();
+    syncProfileSession();
+    saveState();
+    syncRoleUI();render();renderProfilePanel();window.DalilnaProfileUI?.render?.();closeDlg("#accountDlg");
+  }catch(_){
+    toast(curLang==="en"?"Unable to sign out. Please try again.":"تعذر تسجيل الخروج. حاول مرة أخرى.");
+  }finally{
+    if(button)button.disabled=false;
+  }
 });
 
 $("#accountDlg").addEventListener("close",()=>{
@@ -3674,14 +4107,25 @@ $("#toggleAdmPass").addEventListener("click",()=>{
 /* Navigation & Smart Shortcuts */
 let view="home",curCat="",scope=S.defaultGovernorate?"gov:"+S.defaultGovernorate:"",catGroup="all",catExpanded=false,homeLim=24;
 let flt={open:false,ver:false,fav:false,near:false,open24:false};
+let smartQuickFilter="all";
 let userPos=null;
+function setSmartQuickFilter(key){
+  const allowed=["all","favorites","open","open24","expat"];
+  smartQuickFilter=allowed.includes(key)?key:"all";
+  flt.open=smartQuickFilter==="open";
+  flt.open24=smartQuickFilter==="open24";
+  flt.fav=smartQuickFilter==="favorites";
+  render();
+  window.dispatchEvent(new CustomEvent("dalilna:smart-filter-change",{detail:{filter:smartQuickFilter}}));
+  return smartQuickFilter;
+}
 
 function go(v,c){
   const detailDialog=$("#ddlg");
   if(detailDialog&&detailDialog.open)closeDlg(detailDialog);
   else setDetailBannerVisible(false);
   if(v==="souq"&&!S.perms.souqEnabled){toast("سوق البيع والشراء متوقف حالياً.");v="home";}
-  if(v!=="cat"||c!=="pharmacy")flt.open24=false;
+  if((v!=="cat"||c!=="pharmacy")&&smartQuickFilter!=="open24")flt.open24=false;
   view=v;curCat=c||"";
   $("#vHome").hidden=v!=="home";
   $("#vAdd").hidden=v!=="add";
@@ -3689,6 +4133,8 @@ function go(v,c){
   $("#vJobs").hidden=v!=="jobs";
   $("#vSouq").hidden=v!=="souq";
   $("#vFb").hidden=v!=="fb";
+  const assistantLauncher=$("#assistantFloatingButton");
+  if(assistantLauncher)assistantLauncher.hidden=v==="fb";
 
   document.querySelectorAll(".bottom [data-go]").forEach(b=>{
     b.toggleAttribute("aria-current",b.dataset.go===(v==="cat"?"home":v));
@@ -3702,7 +4148,7 @@ function go(v,c){
 }
 $("#logoHome").addEventListener("click",e=>{
   e.preventDefault();
-  $("#q").value="";liveDirectoryCategoryOverride="";liveDirectoryListingTypeOverride="";flt={open:false,ver:false,fav:false,near:false,open24:false};scope="";buildScopeSelector();go("home");
+  $("#q").value="";liveDirectoryCategoryOverride="";liveDirectoryListingTypeOverride="";smartQuickFilter="all";flt={open:false,ver:false,fav:false,near:false,open24:false};scope="";window.dispatchEvent(new CustomEvent("dalilna:smart-filter-change",{detail:{filter:"all"}}));buildScopeSelector();go("home");
 });
 
 document.querySelector(".bottom").addEventListener("click",e=>{
@@ -4022,31 +4468,18 @@ function toggleNearRadar(){
   },{enableHighAccuracy:true,maximumAge:60000,timeout:12000});
 }
 
-/* Open Now Helper */
-function isTwentyFourHours(h){
-  if(!h)return false;
-  const text=String(h).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).toLowerCase();
-  return /24\s*\/\s*7|24\s*(?:ساعة|hours?|h\b)|00:00\s*-\s*24:00|على مدار الساعة|دوام مستمر/.test(text);
+/* Open Now Helper — shared Yemen-time parser for web and local catalogue records. */
+function isTwentyFourHours(value){
+  return Boolean(window.DalilnaSmartUpgrades?.isTwentyFourHours(value));
 }
-function isOpenNow(h){
-  if(!h)return null;
-  const text=String(h).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).toLowerCase();
-  if(/24\s*(ساعة|hour)?|على مدار الساعة/.test(text))return true;
-  if(/مغلق|closed/.test(text))return false;
-  const found=[...text.matchAll(/(\d{1,2})(?::(\d{2}))?\s*(ص|م|am|pm)?/gi)];
-  if(found.length<2)return null;
-  const toMinutes=m=>{
-    let hr=Number(m[1]),min=Number(m[2]||0),suffix=(m[3]||"").toLowerCase();
-    if(hr>23||min>59)return null;
-    if((suffix==="م"||suffix==="pm")&&hr<12)hr+=12;
-    if((suffix==="ص"||suffix==="am")&&hr===12)hr=0;
-    return hr*60+min;
-  };
-  let open=toMinutes(found[0]),close=toMinutes(found[1]);
-  if(open===null||close===null||open===close)return null;
-  const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Aden",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
-  const now=Number(parts.find(p=>p.type==="hour")?.value||0)*60+Number(parts.find(p=>p.type==="minute")?.value||0);
-  return close<open?(now>=open||now<close):(now>=open&&now<close);
+function getActivityOpeningStatus(record){
+  return window.DalilnaSmartUpgrades?.resolveOpeningStatus(record)||"contact";
+}
+function isOpenNow(value){
+  const status=window.DalilnaSmartUpgrades
+    ?window.DalilnaSmartUpgrades.resolveOpeningStatus(value)
+    : "contact";
+  return status==="open"||status==="open_24"?true:status==="closed"?false:null;
 }
 
 /* Smart Categories Rendering */
@@ -4061,7 +4494,9 @@ $("#pharmacy24QuickBtn").addEventListener("click",()=>{
   $("#q").value="";
   liveDirectoryCategoryOverride="";
   liveDirectoryListingTypeOverride="";
+  smartQuickFilter="open24";
   flt={open:false,ver:false,fav:false,near:false,open24:true};
+  window.dispatchEvent(new CustomEvent("dalilna:smart-filter-change",{detail:{filter:smartQuickFilter}}));
   go("cat","pharmacy");
 });
 $("#tiles").addEventListener("click",e=>{
@@ -4105,7 +4540,15 @@ document.addEventListener("click",e=>{
   const b=e.target.closest("[data-flt]");
   if(b){
     const k=b.dataset.flt;
-    if(k==="near")toggleNearRadar();else{flt[k]=!flt[k];if(k==="open24"&&flt.open24)flt.open=false;render();}
+    if(k==="near")toggleNearRadar();else{
+      flt[k]=!flt[k];
+      if(k==="open24"&&flt.open24)flt.open=false;
+      if(k==="open")smartQuickFilter=flt.open?"open":"all";
+      if(k==="open24")smartQuickFilter=flt.open24?"open24":"all";
+      if(k==="fav")smartQuickFilter=flt.fav?"favorites":"all";
+      render();
+      window.dispatchEvent(new CustomEvent("dalilna:smart-filter-change",{detail:{filter:smartQuickFilter}}));
+    }
     return;
   }
   const f=e.target.closest("[data-fav]");
@@ -4171,8 +4614,12 @@ $("#merchantAddBtn").addEventListener("click",()=>openAdd("grocery"));
 $("#merchantPromoBtn").addEventListener("click",()=>showDlg("#promoReleaseDlg"));
 
 function cardHTML(i){
-  const isFav=S.favs.includes(i.id);
-  const openSt=isOpenNow(i.hours);
+  const isFav=S.favs.some(id=>String(id)===String(i.id));
+  const statusInfo=window.DalilnaSmartUpgrades?.statusDescriptor(i,new Date(),curLang==="en");
+  const hoursText=i.work_hours||i.workHours||i.hours||i.openingHours||"";
+  const offerValue=i.daily_offer??i.dailyOffer;
+  const offerText=typeof offerValue==="string"?offerValue:offerValue&&typeof offerValue==="object"?(offerValue.text||offerValue.title||"عرض خاص متاح"):offerValue===true?"عرض خاص متاح":"";
+  const referral=buildExpatReferralHTML(i,i.phone,curLang==="en");
   const km=(flt.near&&userPos)?calcKm(userPos.lat,userPos.lng,i.lat,i.lng):null;
   const imgSrc=safeImageData(i.img);
   const rObj=S.rates[i.id];
@@ -4185,8 +4632,8 @@ function cardHTML(i){
     </div>
     <div class="where">
       ${esc([i.village,i.area,i.gov].filter(Boolean).join(" · "))}
-      ${i.hours?" · "+esc(i.hours):""}
-      ${openSt===true?` · <span class="opn">${T("open")}</span>`:openSt===false?` · <span class="cls">${T("closed")}</span>`:""}
+      ${hoursText?" · "+esc(hoursText):""}
+      ${statusInfo?` · <span class="smart-hours-status ${statusInfo.className}">${esc(statusInfo.label)}</span>`:""}
       ${km!==null?` · <span class="dist-badge">${km<1?Math.round(km*1000)+" m":km.toFixed(1)+" km"}</span>`:""}
     </div>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
@@ -4196,12 +4643,16 @@ function cardHTML(i){
       ${i.price?`<span class="price">${esc(i.price)}</span>`:""}
     </div>
     ${i.desc?`<p class="desc">${esc(i.desc)}</p>`:""}
+    ${offerText?`<div class="daily-offer-ribbon">${esc(offerText)}</div>`:""}
+    ${referral.badge}
     ${i.sourceName?`<small class="where">المصدر: ${esc(i.sourceName)}</small> <span class="verification-badge">دليل مفتوح</span>`:""}
     <div class="acts">
-      ${i.phone?`${yemenPhoneDetails(i.phone).isMobile?`<a class="wa" href="${waLink(i.phone)}" target="_blank" rel="noopener noreferrer">${T("wa")}</a>`:""}<a class="tel" href="tel:${digits(i.phone)}">${esc(i.phone)}</a>`:""}
+      ${i.phone?`${yemenPhoneDetails(i.phone).isMobile?`<a class="wa" href="${waLink(i.phone)}" target="_blank" rel="noopener noreferrer">${T("wa")}</a>`:""}<a class="tel" href="tel:${digits(i.phone)}">${esc(i.phone)}</a><button type="button" class="smart-copy-number" data-copy-number="${digits(i.phone)}">نسخ الرقم</button>`:""}
       ${i.sourceUrl?`<a class="tel public-source-link" href="${esc(i.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(i.sourceLabel||"عرض المصدر")}</a>`:""}
-      <button type="button" class="ibtn ${isFav?"on":""}" data-fav="${esc(i.id)}" title="${T("fltFav")}">${isFav?"♥":"♡"}</button>
+      <button type="button" class="favorite-toggle ${isFav?"on":""}" data-fav="${esc(i.id)}" aria-pressed="${isFav}" title="${T("fltFav")}">${isFav?"★ محفوظ":"☆ حفظ"}</button>
       <button type="button" class="ibtn" data-shr="${esc(i.id)}" title="${T("share")}">${T("share")}</button>
+      ${referral.action}
+      <button type="button" class="smart-report-button" data-report-listing="${esc(i.id)}" data-report-name="${esc(i.name)}" data-report-governorate="${esc(i.gov||"")}" data-report-district="${esc(i.dist||"")}">إبلاغ عن تعديل بيانات</button>
       ${canManage(i)?`<button type="button" class="del" data-edit="${esc(i.id)}">${T("edit")}</button>`:""}
       ${canDelete(i)?`<button type="button" class="del" style="color:var(--danger)" data-del="${esc(i.id)}">${T("del")}</button>`:""}
     </div>
@@ -4215,9 +4666,11 @@ function applyFilters(arr){
     else if(scope.startsWith("dist:"))r=r.filter(i=>i.dist===scope.slice(5));
     else r=r.filter(i=>i.area===scope||i.gov===scope||i.dist===scope);
   }
-  if(flt.open)r=r.filter(i=>isOpenNow(i.hours)===true);
+  if(flt.open||smartQuickFilter==="open")r=r.filter(i=>{const status=window.DalilnaSmartUpgrades?.resolveOpeningStatus(i)||"contact";return status==="open"||status==="open_24";});
+  if(flt.open24||smartQuickFilter==="open24")r=r.filter(i=>window.DalilnaSmartUpgrades?.isTwentyFourHours(i));
+  if(smartQuickFilter==="expat")r=r.filter(i=>window.DalilnaSmartUpgrades?.isExpatService(i));
   if(flt.ver)r=r.filter(i=>i.verifiedAt);
-  if(flt.fav)r=r.filter(i=>S.favs.includes(i.id));
+  if(flt.fav)r=r.filter(i=>S.favs.some(id=>String(id)===String(i.id)));
   if(flt.near&&userPos){
     r.sort((a,b)=>(calcKm(userPos.lat,userPos.lng,a.lat,a.lng)??999)-(calcKm(userPos.lat,userPos.lng,b.lat,b.lng)??999));
   }else{
@@ -4264,7 +4717,7 @@ function openDetail(i){
     ${i.price?`<div class="price">${esc(i.price)}</div>`:""}
     ${i.desc?`<p class="desc">${esc(i.desc)}</p>`:""}
     <div class="fbtn">
-      ${i.phone?`${yemenPhoneDetails(i.phone).isMobile?`<a class="wa" href="${waLink(i.phone)}" target="_blank" rel="noopener noreferrer">واتساب</a>`:""}<a class="lnk" href="tel:${digits(i.phone)}">اتصال: ${esc(i.phone)}</a>`:""}
+      ${i.phone?`${yemenPhoneDetails(i.phone).isMobile?`<a class="wa" href="${waLink(i.phone)}" target="_blank" rel="noopener noreferrer">واتساب</a>`:""}<a class="lnk" href="tel:${digits(i.phone)}">اتصال: ${esc(i.phone)}</a><button type="button" class="smart-copy-number" data-copy-number="${digits(i.phone)}">نسخ الرقم</button>`:""}
     </div>
     <div style="display:flex;align-items:center;gap:12px;background:var(--bg);padding:12px;border-radius:14px;border:1px solid var(--line)">
       ${generateQRSVG((location.protocol==="http:"||location.protocol==="https:")?new URL("?item="+encodeURIComponent(i.id),location.href).href:"DALILNA:ITEM:"+i.id)}
@@ -4841,6 +5294,7 @@ function liveDirectoryCardHTML(item){
  const statusBadge=verified
   ?'<span class="verification-badge verified">'+(english?"✓ Verified":"✓ موثق")+'</span>'
   :'<span class="verification-badge">'+(english?"Open directory":"دليل مفتوح")+'</span>';
+ const referral=buildExpatReferralHTML(record,phone,english);
  const category=catLabel(record.category||"other");
  const hasPoint=record.lat!=null&&record.lon!=null&&Number.isFinite(lat)&&Number.isFinite(lon);
  const shareMap=hasPoint
@@ -4848,28 +5302,50 @@ function liveDirectoryCardHTML(item){
   :"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent([record.name,record.address,district,gov,"Yemen"].filter(Boolean).join(" "));
  const shareText=[record.name,location,phone?((english?"Phone: ":"الهاتف: ")+phone):"",shareMap].filter(Boolean).join("\n");
  const share='<div class="live-directory-actions"><a href="https://wa.me/?text='+esc(encodeURIComponent(shareText))+'" target="_blank" rel="noopener noreferrer">'+(english?"Share on WhatsApp":"مشاركة واتساب")+'</a></div>';
+ const hours=record.work_hours||record.workHours||record.openingHours||record.opening_hours||record.hours||"";
+ const statusInfo=window.DalilnaSmartUpgrades?.statusDescriptor({...record,work_hours:hours},new Date(),english);
+ const statusHtml=statusInfo?'<div class="smart-card-meta"><span class="smart-hours-status '+statusInfo.className+'">'+esc(statusInfo.label)+'</span></div>':"";
+ const rawOffer=record.daily_offer??record.dailyOffer;
+ const offerText=typeof rawOffer==="string"?rawOffer:rawOffer&&typeof rawOffer==="object"?(rawOffer.text||rawOffer.title||"عرض خاص متاح"):rawOffer===true?"عرض خاص متاح":"";
+ const offerHtml=offerText?'<div class="daily-offer-ribbon">'+esc(offerText)+'</div>':"";
+ const itemId=String(record.id||record.osmId||record.sourceId||[record.name,gov,district].filter(Boolean).join("|"));
+ const isFav=Boolean(window.DALILNA_V3_BRIDGE?.hasFavorite?.(itemId));
+ const favorite=itemId?'<button type="button" class="favorite-toggle '+(isFav?"on":"")+'" data-fav="'+esc(itemId)+'" aria-pressed="'+isFav+'">'+(isFav?"★ محفوظ":"☆ حفظ")+'</button>':"";
+ const quickActions=referral.action+'<div class="live-directory-actions smart-card-actions"><button type="button" class="smart-report-button" data-report-listing="'+esc(itemId)+'" data-report-name="'+esc(record.name||"")+'" data-report-governorate="'+esc(gov)+'" data-report-district="'+esc(district)+'">'+(english?"Report a data change":"إبلاغ عن تعديل بيانات")+'</button>'+favorite+'</div>';
  return '<article class="live-directory-card"><div class="live-directory-card-head"><h3>'+esc(record.name||(english?"Unnamed place":"مكان بدون اسم"))+'</h3><div class="live-directory-badges"><span class="tag">'+esc(category)+'</span>'+statusBadge+'</div></div>'+
  (location?'<p>'+(english?"Governorate and district: ":"المحافظة والمديرية: ")+'<bdi dir="auto">'+esc(location)+'</bdi></p>':"")+
  (record.address?'<p>'+(english?"Address: ":"العنوان: ")+'<bdi dir="auto">'+esc(record.address)+'</bdi></p>':"")+
- (record.openingHours?'<p>'+(english?"Opening hours: ":"ساعات العمل: ")+esc(record.openingHours)+'</p>':"")+
- (phone?'<p>'+(english?"Phone: ":"الهاتف: ")+'<bdi dir="ltr" class="ltr-value">'+esc(phone)+'</bdi></p>':"")+contact+map+share+
+ (hours?'<p>'+(english?"Opening hours: ":"ساعات العمل: ")+esc(hours)+'</p>':"")+
+ (phone?'<p>'+(english?"Phone: ":"الهاتف: ")+'<bdi dir="ltr" class="ltr-value">'+esc(phone)+'</bdi> <button type="button" class="smart-copy-number" data-copy-number="'+esc(phone)+'">'+(english?"Copy number":"نسخ الرقم")+'</button></p>':"")+statusHtml+offerHtml+referral.badge+contact+map+share+quickActions+
  "</article>";
 }
 function geoapifyDirectoryCardHTML(item){
  const phone=String(item.phone||"").trim(),phoneHref=phone.replace(/[^+\d]/g,"");
  const phoneHtml=phone
-  ?'<p class="google-place-phone">الهاتف: <a href="tel:'+esc(phoneHref)+'"><bdi dir="ltr" class="ltr-value">'+esc(phone)+'</bdi></a> <small>غير مؤكد ميدانياً</small></p>'
+  ?'<p class="google-place-phone">الهاتف: <a href="tel:'+esc(phoneHref)+'"><bdi dir="ltr" class="ltr-value">'+esc(phone)+'</bdi></a> <button type="button" class="smart-copy-number" data-copy-number="'+esc(phone)+'">نسخ الرقم</button> <small>غير مؤكد ميدانياً</small></p>'
   :'<p class="google-place-phone muted">رقم الهاتف غير متوفر في بيانات هذا المكان.</p>';
  const website=item.website
   ?'<p><a href="'+esc(item.website)+'" target="_blank" rel="noopener noreferrer">الموقع الإلكتروني</a></p>'
   :"";
- const hours=item.openingHours?'<p>ساعات العمل: '+esc(item.openingHours)+'</p>':"";
+ const hoursValue=item.work_hours||item.workHours||item.openingHours||item.opening_hours||item.hours||"";
+ const hours=hoursValue?'<p>ساعات العمل: '+esc(hoursValue)+'</p>':"";
+ const statusInfo=window.DalilnaSmartUpgrades?.statusDescriptor({...item,work_hours:hoursValue},new Date(),curLang==="en");
+ const statusHtml=statusInfo?'<div class="smart-card-meta"><span class="smart-hours-status '+statusInfo.className+'">'+esc(statusInfo.label)+'</span></div>':"";
+ const rawOffer=item.daily_offer??item.dailyOffer;
+ const offerText=typeof rawOffer==="string"?rawOffer:rawOffer&&typeof rawOffer==="object"?(rawOffer.text||rawOffer.title||"عرض خاص متاح"):rawOffer===true?"عرض خاص متاح":"";
+ const offerHtml=offerText?'<div class="daily-offer-ribbon">'+esc(offerText)+'</div>':"";
+ const gov=item.governorate||item.gov||"",district=item.district||item.dist||"";
+ const referral=buildExpatReferralHTML(item,phone,curLang==="en");
+  const itemId=String(item.id||item.placeId||item.sourceId||[item.name,gov,district].filter(Boolean).join("|"));
+ const isFav=Boolean(window.DALILNA_V3_BRIDGE?.hasFavorite?.(itemId));
+ const favorite='<button type="button" class="favorite-toggle '+(isFav?"on":"")+'" data-fav="'+esc(itemId)+'" aria-pressed="'+isFav+'">'+(isFav?"★ محفوظ":"☆ حفظ")+'</button>';
+ const report='<button type="button" class="smart-report-button" data-report-listing="'+esc(itemId)+'" data-report-name="'+esc(item.name||"")+'" data-report-governorate="'+esc(gov)+'" data-report-district="'+esc(district)+'">إبلاغ عن تعديل بيانات</button>';
  const maps=item.mapsUrl
   ?'<a class="google-place-open" href="'+esc(item.mapsUrl)+'" target="_blank" rel="noopener noreferrer">فتح الموقع على الخريطة</a>'
   :"";
  return '<article class="live-directory-card google-place-card"><div class="live-directory-card-head"><h3>'+esc(item.name)+'</h3><span class="tag">'+esc(item.category||"خدمة")+'</span></div>'+
-  (item.address?'<p>العنوان: <bdi dir="auto">'+esc(item.address)+'</bdi></p>':"")+phoneHtml+website+hours+
-  '<div class="live-directory-actions">'+maps+(item.sourceUrl?'<a href="'+esc(item.sourceUrl)+'" target="_blank" rel="noopener noreferrer">مصدر بيانات المكان</a>':"")+'</div>'+
+  (item.address?'<p>العنوان: <bdi dir="auto">'+esc(item.address)+'</bdi></p>':"")+phoneHtml+website+hours+statusHtml+offerHtml+referral.badge+
+  '<div class="live-directory-actions">'+referral.action+maps+(item.sourceUrl?'<a href="'+esc(item.sourceUrl)+'" target="_blank" rel="noopener noreferrer">مصدر بيانات المكان</a>':"")+favorite+report+'</div>'+
   '<span class="verification-badge">دليل مفتوح</span></article>';
 }
 function liveApprovedListingCardHTML(item){
@@ -5123,10 +5599,11 @@ function renderLiveDirectoryResponse(data){
  const english=curLang==="en",status=$("#liveDirectoryStatus"),box=$("#liveDirectoryItems"),attribution=$("#liveDirectoryAttribution");
  if(!status||!box)return;
  let items=Array.isArray(data?.items)?data.items:[];
- if(flt.open)items=items.filter(item=>isOpenNow(item?.openingHours||item?.hours)===true);
- if(flt.open24)items=items.filter(item=>item.category==="pharmacy"&&isTwentyFourHours(item?.openingHours||item?.hours));
+ if(flt.open||smartQuickFilter==="open")items=items.filter(item=>{const state=window.DalilnaSmartUpgrades?.resolveOpeningStatus(item)||"contact";return state==="open"||state==="open_24";});
+ if(flt.open24||smartQuickFilter==="open24")items=items.filter(item=>window.DalilnaSmartUpgrades?.isTwentyFourHours(item));
+ if(smartQuickFilter==="expat")items=items.filter(item=>window.DalilnaSmartUpgrades?.isExpatService(item));
  if(flt.ver)items=items.filter(item=>!!item?.verifiedAt);
- if(flt.fav)items=items.filter(item=>S.favs.includes(String(item?.id||"")));
+ if(flt.fav)items=items.filter(item=>S.favs.some(id=>String(id)===String(item?.id||"")));
  if(flt.near&&userPos)items=items.slice().sort((a,b)=>(calcKm(userPos.lat,userPos.lng,a?.lat??a?.latitude,a?.lon??a?.longitude)??999)-(calcKm(userPos.lat,userPos.lng,b?.lat??b?.latitude,b?.lon??b?.longitude)??999));
  liveDirectoryLastData=data;
  const shared=liveDirectorySharedMatchesHTML();
@@ -5398,7 +5875,7 @@ async function runLiveDirectorySearch(force){
   status.textContent=curLang==="en"?"Searching local Yemen catalogue…":"جارٍ البحث في فهرس اليمن المحلي…";
   box.innerHTML='<div class="live-directory-empty">'+(curLang==="en"?"Searching local records and live map sources in parallel…":"يتم البحث في السجلات المحلية ومصادر الخرائط بالتوازي…")+'</div>';
  }
- if(!context.gov&&!query&&category==="all"&&!Object.values(flt).some(Boolean)){
+ if(!context.gov&&!query&&category==="all"&&!Object.values(flt).some(Boolean)&&smartQuickFilter==="all"){
   try{
    const manifest=await loadRegionalCatalogManifest(false);
    if(!isCurrent()){finishRequest();return;}
@@ -5870,12 +6347,24 @@ async function askAssistant(q,onImmediate){
   for(const [key,label] of markets){
    const items=payload.data?.[key]?.items||{};
    const usd=items.usd||{},sar=items.sar||{};
-   const format=value=>cleanMarketNumber(value)===null?"—":Number(value).toLocaleString(curLang==="en"?"en-US":"ar-YE",{maximumFractionDigits:2});
-   moneyItems.push(label+": USD buy "+format(usd.buy)+" / sell "+format(usd.sell)+"; SAR buy "+format(sar.buy)+" / sell "+format(sar.sell));
+   const format=value=>cleanMarketNumber(value)===null?"—":"\u2066"+Number(value).toLocaleString("en-US",{maximumFractionDigits:2})+"\u2069";
+   moneyItems.push(curLang==="en"
+     ?label+": USD (buy: "+format(usd.buy)+" | sell: "+format(usd.sell)+") — SAR (buy: "+format(sar.buy)+" | sell: "+format(sar.sell)+")"
+     :"• "+label+": الدولار (شراء: "+format(usd.buy)+" | بيع: "+format(usd.sell)+") — الريال السعودي (شراء: "+format(sar.buy)+" | بيع: "+format(sar.sell)+")");
   }
   const verified=payload.last_verified_at||payload.last_sync||"";
+  let verifiedText="";
+  const verifiedDate=new Date(verified);
+  if(verified&&Number.isFinite(verifiedDate.getTime())){
+    const parts=Object.fromEntries(new Intl.DateTimeFormat("en-CA",{
+      timeZone:"Asia/Aden",year:"numeric",month:"2-digit",day:"2-digit",
+      hour:"2-digit",minute:"2-digit",hourCycle:"h23"
+    }).formatToParts(verifiedDate).map(part=>[part.type,part.value]));
+    const stamp=parts.year+"-"+parts.month+"-"+parts.day+" الساعة "+parts.hour+":"+parts.minute;
+    verifiedText=curLang==="en"?"Last updated: "+stamp:"آخر تحديث: \u2066"+stamp+"\u2069";
+  }
   return {
-   answer:(curLang==="en"?"Latest confirmed market readings from the available Sana'a and Aden sources":"آخر القراءات السوقية المؤكدة المتاحة لمصدري صنعاء وعدن")+":\n"+moneyItems.join("\n")+(verified?"\n"+(curLang==="en"?"Last verified: ":"آخر تحقق: ")+verified:""),
+   answer:(curLang==="en"?"Latest confirmed market readings from the available Sana'a and Aden sources":"أسعار الصرف المحدّثة حسب آخر القراءات المؤكدة")+":\n"+moneyItems.join("\n")+(verifiedText?"\n"+verifiedText:""),
    mode:"live-rates",referenceSource:"ye-rial.com",dataSources:["ye-rial.com"]
   };
  }
@@ -6171,7 +6660,8 @@ function renderAssistantResult(container,result){
  const origin=document.createElement("div");origin.className="assistant-origin-badge";origin.textContent=assistantSourceText(result);origin.dir="auto";container.appendChild(origin);
  const answer=document.createElement("div");
  answer.className="assistant-answer-text";
- answer.dir="auto";
+ answer.dir=result?.mode==="live-rates"?"rtl":"auto";
+ answer.style.unicodeBidi=result?.mode==="live-rates"?"plaintext":"isolate";
  answer.textContent=isolateMixedDirectionText(result?.answer||"");
  container.appendChild(answer);
  if(String(result?.answer||"").trim()){
@@ -6183,7 +6673,10 @@ function renderAssistantResult(container,result){
    if(window.DalilnaShared&&typeof window.DalilnaShared.reportAssistant==="function")window.DalilnaShared.reportAssistant(answer.textContent);
    else toast("تعذر الاتصال بخدمة البلاغات. حاول عند توفر الإنترنت.");
   });
-  container.appendChild(reportResponse);
+  const footer=document.createElement("div");
+  footer.className="assistant-answer-footer";
+  footer.appendChild(reportResponse);
+  container.appendChild(footer);
  }
  const cards=Array.isArray(result?.assistantCards)?result.assistantCards:[];
  if(cards.length){
@@ -6580,7 +7073,7 @@ function render(){
   const liveWanted=view==="home"||view==="cat";
   const liveInfo=directoryMapSearchInfo(q);
   liveDirectoryLast={query:q,category:liveDirectoryCategoryOverride||(view==="cat"?curCat:(liveInfo?liveInfo.category:"all")),productType:liveInfo?liveInfo.productType:"",listingType:liveDirectoryListingTypeOverride};
-  const searchActive=!!q||Object.values(flt).some(Boolean);
+  const searchActive=!!q||Object.values(flt).some(Boolean)||smartQuickFilter!=="all";
   const liveTop=$("#liveDirectoryTop"),liveAnchor=view==="cat"?$("#catFltRow"):$("#fltRow"),searchLiveMount=$("#searchLiveMount");
   if(liveTop&&view==="home"&&searchActive&&searchLiveMount)searchLiveMount.appendChild(liveTop);
   else if(liveTop&&liveAnchor?.parentNode)liveAnchor.parentNode.insertBefore(liveTop,liveAnchor.nextSibling);
@@ -6804,7 +7297,7 @@ $("#ticketForm").addEventListener("submit",e=>{
 });
 
 // First run opens the unified profile card and only its inline editor.
-if(!S.onboarded){
+if(!S.onboarded&&!window.__DALILNA_WELCOME_PENDING){
   window.setTimeout(()=>{
     showDlg("#accountDlg");
     renderProfilePanel();
@@ -6816,6 +7309,7 @@ window.setInterval(refreshPromoCountdown,60000);
 renderMerchantTools();
 
 window.DALILNA_V3_BRIDGE={
+  dismissFirstRun:()=>{S.onboarded=true;saveState();return true;},
   profile:()=>({...S.profile}),
   profileReady:()=>!!(S.profile?.phone&&(S.profile.activeRole==="merchant"?merchantProfileReady(S.profile):S.profile.customerName)),
   saveProfile:(patch={})=>{
@@ -6843,7 +7337,12 @@ window.DALILNA_V3_BRIDGE={
   },
   profileRecords:()=>{const phone=S.profile?.phone?phoneKey(S.profile.phone):"";const records=phone?S.items.filter(item=>phoneKey(item.ownerPhone||item.phone)===phone):[];return {shops:records.filter(item=>!["jobs","souq","land"].includes(item.cat)),marketplaceAds:records.filter(item=>["jobs","souq","land"].includes(item.cat)),otherAds:(S.ads||[]).filter(item=>phone&&phoneKey(item.phone)===phone)};},
   snapshot:()=>({role:S.session?.role||"client",activeRole:S.profile?.activeRole||"customer",profile:{...S.profile},merchant:S.session?.merchant||S.merchantProfile||null,onboarded:S.onboarded===true,installDate:S.installDate,directoryFavorites:(Array.isArray(S.favs)?S.favs:[]).map(id=>[...SEED_ITEMS,...S.items].find(item=>String(item.id)===String(id))).filter(Boolean).map(item=>({id:String(item.id),name:item.name||item.title||"",category:CN[item.cat]||item.cat||"خدمة",cat:item.cat||"other",governorate:item.gov||"",district:item.dist||"",area:item.area||item.village||"",phone:item.phone||"",lat:item.lat??item.latitude??null,lon:item.lng??item.lon??item.longitude??null,mapsUrl:item.mapsUrl||item.mapUrl||"",website:item.website||"",sourceUrl:item.sourceUrl||"",description:item.desc||""}))}),
-  setDirectoryFavorite:(id,shouldSave)=>{const key=String(id),items=Array.isArray(S.favs)?S.favs:(S.favs=[]),index=items.indexOf(key);if(shouldSave&&index<0)items.push(key);else if(!shouldSave&&index>=0)items.splice(index,1);saveState();if(typeof renderProfilePanel==="function")renderProfilePanel();render();return items.includes(key);}
+  setDirectoryFavorite:(id,shouldSave)=>{const key=String(id),items=Array.isArray(S.favs)?S.favs:(S.favs=[]),index=items.indexOf(key);if(shouldSave&&index<0)items.push(key);else if(!shouldSave&&index>=0)items.splice(index,1);saveState();if(typeof renderProfilePanel==="function")renderProfilePanel();render();return items.includes(key);},
+  hasFavorite:(id)=>S.favs.some(value=>String(value)===String(id)),
+  directoryFavoriteIds:()=>Array.isArray(S.favs)?S.favs.map(value=>String(value)):[],
+  restoreDirectoryFavorites:(ids)=>{if(!Array.isArray(ids))return false;S.favs=[...new Set(ids.map(value=>String(value).slice(0,160)).filter(Boolean))].slice(0,2000);saveState();renderProfilePanel();render();return true;},
+  getSmartQuickFilter:()=>smartQuickFilter,
+  setSmartQuickFilter
 };
 window.DalilnaMarketplaceBridge={
   exportLocalListings:()=>S.items.filter(item=>!item.isPublicSeed&&!item.sharedDatabaseId).map(item=>({
@@ -6862,7 +7361,7 @@ window.DalilnaMarketplaceBridge={
 <script src="./app-update.js?v=3.1.0-store-safe1" defer></script>
 <script src="./features-2.1.js?v=3.1.0" defer></script>
 <script src="./v3.0.0.js?v=3.1.0-profile-identity1" defer></script>
-<script src="./profile-manager.js?v=3.1.0-ui-unified2" defer></script>
+<script src="./profile-manager.js?v=3.2.2-auth-state-listener" defer></script>
 <style>
 .profile-merchant-card{display:grid;gap:7px;margin:10px 0;padding:12px;border:1px solid var(--acc);border-radius:14px;background:linear-gradient(120deg,rgba(56,182,166,.12),transparent),var(--bg)}
 .profile-merchant-card[hidden],.profile-merchant-actions[hidden],.profile-sync-panel[hidden]{display:none!important}

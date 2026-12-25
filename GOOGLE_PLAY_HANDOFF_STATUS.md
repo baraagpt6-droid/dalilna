@@ -87,7 +87,7 @@ The repository currently does **not** contain a separately exported Play Store 5
 
 The source-based worksheet is in `GOOGLE_PLAY_DATA_SAFETY.md`; store copy and reviewer guidance are in `GOOGLE_PLAY_SUBMISSION_PACK.md`.
 
-- The app has no central customer or merchant login. Public browsing is available without signing in.
+- Public browsing is available without signing in. Optional cloud sign-in uses Firebase Authentication with Google OAuth or email/password. Customer/merchant profile fields, preferences and favourites remain device-local and do not synchronize between devices.
 - The app includes Google Mobile Ads and UMP. Ads must be declared.
 - User-submitted listings/photos, location use, search terms and optional Web Speech microphone recognition are described in the Data Safety worksheet.
 - The cloud Gemini assistant is configured, but an earlier end-to-end audit recorded an intermittent upstream 502. The local assistant fallback exists. Perform one consented cloud-assistant test in the Play pre-launch/device test before treating that optional feature as fully verified.

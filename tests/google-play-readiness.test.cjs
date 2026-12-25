@@ -46,16 +46,29 @@ test("privacy policy contains bilingual disclosures, official contact and code-a
   assert.match(policy, /mailto:dalilnasupport@gmail\.com/);
 });
 
-test("Play Data safety worksheet explains AdMob data and local-only profiles", () => {
+test("Play Data safety worksheet accounts for optional Firebase accounts and deletion", () => {
   const safety = read("GOOGLE_PLAY_DATA_SAFETY.md");
+  const csv = read("data-safety.csv");
   assert.match(safety, /Google Mobile Ads SDK/);
   assert.ok(safety.includes("Google Mobile Ads (AdMob) SDK"));
   assert.match(safety, /Advertising ID/);
-  assert.match(safety, /No centralized customer or merchant account registration/i);
+  assert.match(safety, /Firebase Authentication/);
+  assert.match(safety, /email address/i);
+  assert.match(safety, /user IDs/i);
+  assert.match(safety, /in-app.*deletion|delete.*in-app/i);
   assert.match(safety, /No Firebase Analytics/i);
   assert.match(safety, /AdMob/);
   assert.match(safety, /Audio files.*voice or sound recordings/i);
   assert.match(safety, /voice/i);
+  assert.match(csv, /PSL_ACM_USER_ID_PASSWORD","TRUE"/);
+  assert.match(csv, /PSL_ACM_OAUTH","TRUE"/);
+  assert.match(csv, /PSL_ACM_NONE","FALSE"/);
+  assert.match(csv, /PSL_ACCOUNT_DELETION_URL","","https:\/\/baraagpt6-droid\.github\.io\/dalilna\/data-deletion\.html/);
+  assert.match(csv, /PSL_DATA_TYPES_PERSONAL","PSL_EMAIL","TRUE"/);
+  assert.match(csv, /PSL_DATA_TYPES_PERSONAL","PSL_USER_ACCOUNT","TRUE"/);
+  assert.match(csv, /PSL_DATA_USAGE_RESPONSES:PSL_EMAIL:PSL_DATA_USAGE_COLLECTION_AND_SHARING","PSL_DATA_USAGE_ONLY_COLLECTED","TRUE"/);
+  assert.match(csv, /PSL_DATA_USAGE_RESPONSES:PSL_USER_ACCOUNT:DATA_USAGE_COLLECTION_PURPOSE","PSL_ACCOUNT_MANAGEMENT","TRUE"/);
+  assert.doesNotMatch(safety, /No centralized customer or merchant account registration/i);
 });
 
 test("privacy policy is linked from the profile/account dialog and Android assets sync it", () => {
@@ -76,6 +89,7 @@ test("public marketing page and neutral static build are prepared", () => {
   assert.match(landing, /dalilnasupport@gmail\.com/);
   assert.match(landing, /mailto:dalilnasupport@gmail\.com/);
   assert.match(builder, /store\/index\.html/);
+  assert.match(builder, /data-deletion\.html/);
   assert.match(builder, /outputDirectory: "dist"/);
   assert.equal(packageJson.scripts["build:static"], "node scripts/build-static-site.cjs");
 });
@@ -90,8 +104,9 @@ test("voice search explains microphone processing before requesting recognition"
   assert.doesNotMatch(activity, /legacy.*host/i);
 });
 
-test("Android bundled policy pages match current public policy files", () => {
+test("Android bundled policy pages match current public policy and deletion files", () => {
   assert.equal(read("privacy.html"), read("android/app/src/main/assets/privacy.html"));
+  assert.equal(read("data-deletion.html"), read("android/app/src/main/assets/data-deletion.html"));
   assert.equal(read("terms.html"), read("android/app/src/main/assets/terms.html"));
 });
 

@@ -35,10 +35,48 @@ jobs:
           enablement: true
       - name: Build compressed full-Yemen search index
         run: python3 scripts/build_search_index_light.py --catalog-dir regional-catalog --output regional-catalog/search_index_light.json
+      - name: Generate Firebase Web runtime config
+        env:
+          DALILNA_FIREBASE_API_KEY: ${{ vars.DALILNA_FIREBASE_API_KEY }}
+          DALILNA_FIREBASE_AUTH_DOMAIN: ${{ vars.DALILNA_FIREBASE_AUTH_DOMAIN }}
+          DALILNA_FIREBASE_PROJECT_ID: ${{ vars.DALILNA_FIREBASE_PROJECT_ID }}
+          DALILNA_FIREBASE_APP_ID: ${{ vars.DALILNA_FIREBASE_APP_ID }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          required=(DALILNA_FIREBASE_API_KEY DALILNA_FIREBASE_AUTH_DOMAIN DALILNA_FIREBASE_PROJECT_ID DALILNA_FIREBASE_APP_ID)
+          for name in "${required[@]}"; do
+            if [[ -z "${!name:-}" ]]; then
+              echo "::error::Missing required GitHub Actions variable: ${name}"
+              exit 1
+            fi
+          done
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          const firebaseConfig = {
+            apiKey: process.env.DALILNA_FIREBASE_API_KEY,
+            authDomain: process.env.DALILNA_FIREBASE_AUTH_DOMAIN,
+            projectId: process.env.DALILNA_FIREBASE_PROJECT_ID,
+            appId: process.env.DALILNA_FIREBASE_APP_ID
+          };
+          if (firebaseConfig.projectId !== "dalilna-yemen-app") {
+            throw new Error("Firebase project mismatch; expected the active Dalilna web app.");
+          }
+          for (const [key, value] of Object.entries(firebaseConfig)) {
+            if (typeof value !== "string" || !value.trim()) {
+              throw new Error("Incomplete Firebase config field: " + key);
+            }
+          }
+          fs.writeFileSync(
+            "firebase-config.js",
+            "window.DALILNA_FIREBASE_CONFIG = " + JSON.stringify(firebaseConfig) + ";" + String.fromCharCode(10)
+          );
+          console.log("Firebase Web runtime config generated; values suppressed.");
+          NODE
       - name: Prepare website files
         run: |
           mkdir -p _site/icons _site/regional-catalog _site/market-price-images _site/fonts _site/store _site/test
-          cp index.html offline-data.js category-mapping.json app-native-bridge.js app-update.js market-price-guide.js market-price-guide.css market_prices_yemen.json regional-catalog-runtime.js marketplace-client.js profile-manager.js market_items.json features-2.1.js features-2.1.css v3.0.0.js v3.0.0.css jobs-feed.json manifest.json version.json sw.js regions-yemen.js regions-profiles.js privacy.html data-deletion.html terms.html app-ads.txt _site/
+          cp index.html firebase-config.js offline-data.js category-mapping.json app-native-bridge.js app-update.js market-price-guide.js market-price-guide.css market_prices_yemen.json regional-catalog-runtime.js smart-upgrades.js smart-upgrades.css auth-support.js auth-support.css promo-qr.html promo-qr.js marketplace-client.js profile-manager.js market_items.json features-2.1.js features-2.1.css v3.0.0.js v3.0.0.css jobs-feed.json manifest.json version.json sw.js regions-yemen.js regions-profiles.js privacy.html data-deletion.html terms.html app-ads.txt _site/
           cp test.html _site/test.html
           cp test.html _site/test/index.html
           cp store/index.html _site/store/index.html
@@ -48,6 +86,7 @@ jobs:
           cp regional-catalog/*.json _site/regional-catalog/
           touch _site/.nojekyll
           test -s _site/index.html
+          test -s _site/firebase-config.js
           test -s _site/offline-data.js
           test -s _site/category-mapping.json
           test -s _site/fonts/readex-pro-arabic.woff2
@@ -56,6 +95,12 @@ jobs:
           test -s _site/app-ads.txt
           test -s _site/marketplace-client.js
           test -s _site/profile-manager.js
+          test -s _site/smart-upgrades.js
+          test -s _site/smart-upgrades.css
+          test -s _site/auth-support.js
+          test -s _site/auth-support.css
+          test -s _site/promo-qr.html
+          test -s _site/promo-qr.js
           test -s _site/features-2.1.js
           test -s _site/v3.0.0.js
           test -s _site/v3.0.0.css
@@ -94,8 +139,9 @@ jobs:
             }
             throw lastError;
           }
-          const [page, privacyResponse, deletionResponse, css, js, profileManagerResponse, v3jsResponse, v3cssResponse, swResponse, manifestResponse, pwaManifestResponse, versionResponse, marketItemsResponse, lightIndexResponse, priceGuideResponse, priceGuideJsResponse, nativeBridgeResponse, appUpdateResponse, jobsFeedResponse, offlineDataResponse, categoryMappingResponse, readexFontResponse, reemFontResponse] = await Promise.all([
+          const [page, firebaseConfigResponse, privacyResponse, deletionResponse, css, js, profileManagerResponse, v3jsResponse, v3cssResponse, swResponse, manifestResponse, pwaManifestResponse, versionResponse, marketItemsResponse, lightIndexResponse, priceGuideResponse, priceGuideJsResponse, nativeBridgeResponse, appUpdateResponse, jobsFeedResponse, offlineDataResponse, categoryMappingResponse, readexFontResponse, reemFontResponse] = await Promise.all([
             get("./index.html"),
+            get("./firebase-config.js"),
             get("./privacy.html"),
             get("./data-deletion.html"),
             get("./features-2.1.css?v=3.1.0"),
@@ -120,6 +166,14 @@ jobs:
             get("./fonts/reem-kufi-arabic.woff2")
           ]);
           const html = await page.text();
+          const firebaseConfigSource = await firebaseConfigResponse.text();
+          const firebaseConfigPrefix = "window.DALILNA_FIREBASE_CONFIG = ";
+          if (!firebaseConfigSource.startsWith(firebaseConfigPrefix)) throw new Error("Published Firebase runtime configuration is missing or invalid.");
+          const firebaseConfig = JSON.parse(firebaseConfigSource.slice(firebaseConfigPrefix.length).trim().replace(/;$/, ""));
+          if (firebaseConfig.projectId !== "dalilna-yemen-app" ||
+              !firebaseConfig.apiKey || !firebaseConfig.authDomain || !firebaseConfig.appId) {
+            throw new Error("Published Firebase runtime configuration does not match the active Dalilna web app.");
+          }
           const offlineDataSource = await offlineDataResponse.text();
           const categoryMapping = await categoryMappingResponse.json();
           if (!offlineDataSource.includes("DalilnaOffline") || !categoryMapping || typeof categoryMapping !== "object") throw new Error("Offline data or category mapping asset is invalid.");

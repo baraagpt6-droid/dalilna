@@ -91,6 +91,10 @@ test("service worker precaches every application script and stylesheet including
     "./app-update.js",
     "./features-2.1.js",
     "./profile-manager.js",
+    "./auth-support.css?v=3.2.4-account-deletion",
+    "./auth-support.js?v=3.2.4-account-deletion",
+    "./firebase-config.js?v=3.2.0-auth2",
+    "./data-deletion.html",
     "./v3.0.0.js",
     "./features-2.1.css",
     "./market-price-guide.css",
@@ -99,8 +103,8 @@ test("service worker precaches every application script and stylesheet including
     "./regional-catalog/manifest.json",
     "./regional-catalog/search_index_light.json"
   ]) assert.ok(sw.includes(asset), "missing from offline shell: " + asset);
-  assert.match(sw, /CACHE_NAME\s*=\s*CACHE_PREFIX\s*\+\s*["'][^"']+offline[^"']*["']/i);
-  assert.match(sw, /offline-first3/);
+  assert.match(sw, /CACHE_NAME\s*=\s*CACHE_PREFIX\s*\+\s*["']v3\.2\.4-account-deletion-data-safety["']/);
+  assert.ok(sw.includes("./data-deletion.html"));
 });
 
 test("service worker installs shell entries independently and does not fail for one optional resource", () => {
