@@ -111,25 +111,32 @@ jobs:
         run: python3 scripts/build_search_index_light.py --catalog-dir regional-catalog --output regional-catalog/search_index_light.json
 
       - name: Validate release version metadata
+        id: release-version
         shell: bash
         run: |
           set -euo pipefail
-          node --input-type=module <<'NODE'
-          import fs from "node:fs";
+          node - <<'NODE'
+          const fs = require("node:fs");
+          const { validateAndroidBuildMetadata } = require("./scripts/android-build-metadata.cjs");
           const file = "version.json";
           const version = JSON.parse(fs.readFileSync(file, "utf8"));
-          const code = Number(version.androidVersionCode);
-          if (version.version !== "3.2.4" || version.androidVersion !== "3.2.4" ||
-              !Number.isSafeInteger(code) || code !== 4129902 ||
-              Number(version.versionCode) !== code) {
-            throw new Error("Release metadata must match the 3.2.4 / 4129902 release candidate.");
-          }
+          const gradleSource = fs.readFileSync("android/app/build.gradle.kts", "utf8");
+          const identity = validateAndroidBuildMetadata({ version, gradleSource });
+
           version.androidSigningMode = "persistent";
           delete version.androidReleaseUrl;
           version.androidStoreUrl = "https://play.google.com/store/apps/details?id=ye.dalilna.app";
           version.officialWebUrl = "https://baraagpt6-droid.github.io/dalilna/";
           version.updatedAt = new Date().toISOString();
           fs.writeFileSync(file, JSON.stringify(version, null, 2));
+          fs.appendFileSync(
+            process.env.GITHUB_OUTPUT,
+            "version=" + identity.versionName + "\nversion_code=" + identity.versionCode + "\n"
+          );
+          console.log(
+            "Validated Android build identity " + identity.versionName +
+            " (" + identity.versionCode + ") against version.json and Gradle."
+          );
           NODE
 
       - name: Sync PWA shell and national catalogue into Android WebView assets
@@ -166,6 +173,9 @@ jobs:
         run: gradle --no-daemon :android:app:assembleRelease :android:app:bundleRelease
 
       - name: Verify signed AAB and APK
+        env:
+          EXPECTED_VERSION_NAME: ${{ steps.release-version.outputs.version }}
+          EXPECTED_VERSION_CODE: ${{ steps.release-version.outputs.version_code }}
         shell: bash
         run: |
           set -euo pipefail
@@ -189,10 +199,13 @@ jobs:
           const metadataPath = "android/app/build/outputs/apk/release/output-metadata.json";
           const metadata = JSON.parse(fs.readFileSync(metadataPath, "utf8"));
           const element = metadata.elements?.[0];
-          if (metadata.applicationId !== "ye.dalilna.app" ||
-              Number(element?.versionCode) !== 4129902 ||
-              element?.versionName !== "3.2.4") {
-            throw new Error("AAB output metadata does not match ye.dalilna.app 3.2.4 / 4129902.");
+          const expectedVersionName = process.env.EXPECTED_VERSION_NAME || "";
+          const expectedVersionCode = Number(process.env.EXPECTED_VERSION_CODE);
+          if (!expectedVersionName || !Number.isSafeInteger(expectedVersionCode) || expectedVersionCode <= 0 ||
+              metadata.applicationId !== "ye.dalilna.app" ||
+              Number(element?.versionCode) !== expectedVersionCode ||
+              element?.versionName !== expectedVersionName) {
+            throw new Error("AAB output metadata does not match the validated release identity.");
           }
           console.log("AAB metadata verified: applicationId, versionName and versionCode.");
           NODE
@@ -204,19 +217,19 @@ jobs:
           ACTUAL_PACKAGE="$(awk -F"'" '/^package: name=/{print $2; exit}' <<< "$BADGING")"
           ACTUAL_VERSION_CODE="$(awk -F"'" '/^package: name=/{print $4; exit}' <<< "$BADGING")"
           ACTUAL_VERSION_NAME="$(awk -F"'" '/^package: name=/{print $6; exit}' <<< "$BADGING")"
-          if [[ "$ACTUAL_PACKAGE" != "ye.dalilna.app" || "$ACTUAL_VERSION_CODE" != "4129902" || "$ACTUAL_VERSION_NAME" != "3.2.4" ]]; then
-            echo "::error::APK package, versionName or versionCode does not match the release candidate."
+          if [[ "$ACTUAL_PACKAGE" != "ye.dalilna.app" || "$ACTUAL_VERSION_CODE" != "$EXPECTED_VERSION_CODE" || "$ACTUAL_VERSION_NAME" != "$EXPECTED_VERSION_NAME" ]]; then
+            echo "::error::APK package, versionName or versionCode does not match the validated release identity."
             exit 1
           fi
           EMBEDDED_CODE="$(unzip -p "$APK" assets/version.json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>process.stdout.write(String(JSON.parse(s).androidVersionCode||0)))')"
-          [[ "$EMBEDDED_CODE" == "4129902" ]] || { echo "::error::Embedded OTA versionCode mismatch."; exit 1; }
+          [[ "$EMBEDDED_CODE" == "$EXPECTED_VERSION_CODE" ]] || { echo "::error::Embedded OTA versionCode mismatch."; exit 1; }
           "$BUILD_TOOLS/apksigner" verify --verbose "$APK" >/dev/null
           echo "Signed AAB and APK verified; certificate fingerprints saved for Play Console comparison. No publishing actions were run."
 
       - name: Upload signed build artifacts only
         uses: actions/upload-artifact@v4
         with:
-          name: dalilna-3.2.4-build-only-${{ github.run_number }}
+          name: dalilna-${{ steps.release-version.outputs.version }}-${{ steps.release-version.outputs.version_code }}-build-only-${{ github.run_number }}
           path: |
             android/app/build/outputs/apk/release/app-release.apk
             android/app/build/outputs/bundle/release/app-release.aab

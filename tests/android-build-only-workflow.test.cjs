@@ -42,7 +42,13 @@ test("manual Android build workflow verifies signed APK and AAB", () => {
   assert.ok(workflow.includes("upload-keystore-fingerprints.txt"));
   assert.ok(workflow.includes("aab-signing-fingerprints.txt"));
   assert.ok(workflow.includes("cmp -s release-artifact-metadata/upload-keystore-fingerprints.txt release-artifact-metadata/aab-signing-fingerprints.txt"));
-  assert.ok(workflow.includes("4129902"));
+  assert.ok(workflow.includes("validateAndroidBuildMetadata"));
+  assert.ok(workflow.includes("steps.release-version.outputs.version"));
+  assert.ok(workflow.includes("steps.release-version.outputs.version_code"));
+  assert.ok(workflow.includes("EXPECTED_VERSION_NAME"));
+  assert.ok(workflow.includes("EXPECTED_VERSION_CODE"));
+  assert.ok(!workflow.includes("3.2.4"), "Workflow must not pin a historical versionName.");
+  assert.ok(!workflow.includes("4129902"), "Workflow must not pin a historical versionCode.");
 });
 
 test("manual Android build workflow only uploads artifacts and cannot publish releases", () => {

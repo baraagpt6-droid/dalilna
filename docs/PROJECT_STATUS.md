@@ -278,3 +278,41 @@ This is the workflow inventory from the inspected remote main tree. The current 
 - In PR quality run 51745350526, the browser journey completed the local profile/shop persistence checks and then found an outdated expectation that a guest visitor should see the merchant store name as the public profile identity. The app intentionally prioritizes the guest identity (`زائر`) until a Firebase account is connected, while the selected role is shown by the profile heading and the merchant `storeName` remains stored locally. The E2E check now asserts the Store profile heading, visitor identity, and persisted storeName separately.
 
 - The first account-panel assertions now follow the same rule as the later role-switch assertions: the profile heading identifies merchant/customer mode, the visible display name remains the guest identity while unauthenticated, and the corresponding storeName/customerName is verified in local persisted profile data.
+
+
+## 9. Final verification follow-up — 25 December 2026
+
+### Public Play listing and Console verification boundary
+
+- The public unauthenticated listing URL https://play.google.com/store/apps/details?id=ye.dalilna.app returned HTTP 200. The page showed the public Dalilna listing, "Contains ads", and no "(Beta)" or "Experimental" label in the returned page text.
+- The public page check confirms public visibility but does not expose the exact text shown inside Play Console Production or Publishing overview. The authenticated Chrome session requested for this task was unavailable, so those Console pages were not opened.
+- App content was not changed. The public listing declares that the app contains ads, but the live App content answers for Ads, Financial features, Government apps, Data safety, and track-specific declarations were not independently read in Play Console.
+- The public listing still presents a separate support-email contact field in its developer contact details. Its value is deliberately not repeated here. The approved support channels for listing copy remain +60 18-376 2776 and +90 536 564 87 31.
+
+### Long-description draft review
+
+- docs/ASO-LISTING-RECOMMENDATION.md contains Arabic and English full-description drafts. Both were reviewed for personal names, unsupported verification claims, payment claims, and feature accuracy.
+- The copy describes directory search, optional nearby search, the moderated marketplace, jobs when available, indicative prices, local and consent-based cloud assistant use, and local favourites. It retains the caveats that coverage varies, businesses are not physically verified by default, and Dalilna does not process marketplace payments.
+- The support lines in both language drafts now use only +60 18-376 2776 and +90 536 564 87 31. The revised draft was not submitted because the authenticated Play Console session could not be accessed. The public listing is visible, so the draft is ready for a separately controlled Store listing update when Console access is restored.
+
+### Firebase and public hosting checks
+
+- The public firebase-config.js endpoint returned HTTP 200. A local, value-suppressed check confirmed that the expected Firebase config object exists and its required fields are non-empty; no configuration values were printed or recorded.
+- This runtime-config check does not establish whether the Google Authentication provider is enabled. Google provider state, Authorized domains, and Firebase SHA-1/SHA-256 settings remain unverified because Firebase Console was not accessible. No Firebase setting was changed.
+- On 25 December 2026, unauthenticated GET requests returned HTTP 200 for the GitHub Pages homepage, privacy.html, data-deletion.html, and firebase-config.js. The configuration check above verified structure only and suppressed every field value.
+- No Cloudflare, Firebase, signing-key, or Play Console setting was changed during these checks.
+
+### Local Git and protected baseline
+
+- The root workspace C:\Dalilna_Project\dalilna is now on local branch main at 9048f344d8cba586fae4b436a51c1b376d7f7f21, exactly matching origin/main at the time of checkout.
+- The old untracked feature-branch docs/PROJECT_STATUS.md contained historical owner-reported review information not present in the newer main record. It was moved intact to a temporary folder outside the repository; it was not merged over the current main document.
+- The existing .release-audit-worktree was detached at the same origin/main commit to release the local main branch for the root workspace. The feature branch itself was not rewritten.
+- Protected backup tag backup-pre-prod-v3.1.0-4129901: annotated tag object b23716768346bef1449cb8bb575b573b5a17e070; peeled commit 95fdfbff675aba1504952a8325b7284fb028f3bf. The commit hash is the target commit; the tag-object hash is the separate annotated-tag object.
+- docs/GOOGLE_PLAY_PRODUCTION_ANSWERS.md remains untracked and was not opened, copied, moved, edited, deleted, or staged. ../GOOGLE_PLAY_HANDOFF_STATUS.md was not edited or deleted.
+
+### Android workflow separation and 3.2.5+ route
+
+- The legacy .github/workflows/android-apk.yml remains unchanged after the earlier metadata-step fix merged in 9048f34. Its remaining publisher stages still pin 3.1.0 / 4129901 and GitHub Release v3.1.0, and the combined job can publish to Closed testing, update the pinned GitHub Release, push OTA metadata to main, and dispatch Pages. Do not manually dispatch this combined publisher for a future monthly build.
+- The separate .github/workflows/android-build-only.yml now uses scripts/android-build-metadata.cjs to validate version.json and Android Gradle identity dynamically, exports the validated version for signed AAB/APK metadata checks, and names artifacts with the validated version and code. It retains contents: read, persist-credentials: false, signer-fingerprint comparison, and artifact-only upload. It has no Play, Closed testing, GitHub Release, OTA, or Pages publication step. Regression cases accept 3.2.4 and a simulated future 3.2.5 while rejecting inconsistent version names or codes.
+- For 3.2.5 and later, use a reviewed release-candidate branch and the manual android-build-only.yml workflow only after version.json and Android Gradle metadata agree; keep the resulting artifacts as build outputs and handle any Play submission through a separately reviewed, explicitly approved release path.
+- Do not use android-apk.yml for monthly publishing until its legacy Closed testing, GitHub Release, and OTA stages are separately migrated, tested, and explicitly approved without reusing v3.1.0.
