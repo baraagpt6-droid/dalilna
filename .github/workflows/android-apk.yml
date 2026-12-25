@@ -171,20 +171,62 @@ jobs:
           node - <<'NODE'
           const fs = require("node:fs");
           const file = "version.json";
+          const gradleFile = "android/app/build.gradle.kts";
           const version = JSON.parse(fs.readFileSync(file, "utf8"));
+          const gradle = fs.readFileSync(gradleFile, "utf8");
+
+          const versionName = typeof version.version === "string" ? version.version.trim() : "";
+          const androidVersionName = typeof version.androidVersion === "string"
+            ? version.androidVersion.trim()
+            : "";
+          if (!versionName || !androidVersionName || versionName !== androidVersionName) {
+            throw new Error("version.json must contain matching non-empty version and androidVersion values.");
+          }
+
           const versionCode = Number(version.androidVersionCode);
-          if (!Number.isSafeInteger(versionCode) || versionCode !== 4129901 ||
-              Number(version.versionCode) !== versionCode) {
-            throw new Error("version.json must declare matching versionCode and androidVersionCode 4129901.");
+          const declaredVersionCode = version.versionCode;
+          const androidVersionCode = version.androidVersionCode;
+          if (typeof declaredVersionCode !== "number" || typeof androidVersionCode !== "number" ||
+              !Number.isSafeInteger(versionCode) || versionCode <= 0 ||
+              !Number.isSafeInteger(declaredVersionCode) || declaredVersionCode <= 0 ||
+              versionCode !== declaredVersionCode) {
+            throw new Error("version.json must contain matching positive integer versionCode and androidVersionCode values.");
           }
-          if (version.version !== "3.1.0" || version.androidVersion !== "3.1.0") {
-            throw new Error("Android versionName must remain 3.1.0.");
+
+          const gradleVersionNameMatch = gradle.match(/^\s*versionName\s*=\s*"([^"]+)"\s*$/m);
+          if (!gradleVersionNameMatch) {
+            throw new Error("Android Gradle defaultConfig must declare a literal versionName.");
           }
-          version.version = "3.1.0";
-          version.webVersion = "3.1.0";
-          version.androidVersion = "3.1.0";
-          version.versionCode = versionCode;
-          version.androidVersionCode = versionCode;
+          const gradleVersionName = gradleVersionNameMatch[1].trim();
+          if (!gradleVersionName || gradleVersionName !== androidVersionName) {
+            throw new Error("Android Gradle versionName must match version.json androidVersion.");
+          }
+
+          const versionCodeSourceMatch = gradle.match(
+            /^\s*val\s+versionCodeForBuild\s*=\s*versionMetadataInt\("androidVersionCode"\)\s*$/m
+          );
+          const gradleVersionCodeMatch = gradle.match(/^\s*versionCode\s*=\s*(.+?)\s*$/m);
+          if (!gradleVersionCodeMatch) {
+            throw new Error("Android Gradle defaultConfig must declare versionCode.");
+          }
+
+          const gradleVersionCodeExpression = gradleVersionCodeMatch[1].trim();
+          let gradleVersionCode;
+          if (/^\d+$/.test(gradleVersionCodeExpression)) {
+            gradleVersionCode = Number(gradleVersionCodeExpression);
+          } else if (gradleVersionCodeExpression === "versionCodeForBuild" && versionCodeSourceMatch) {
+            gradleVersionCode = androidVersionCode;
+          } else {
+            throw new Error(
+              "Android Gradle versionCode must be a positive integer or versionCodeForBuild sourced from version.json androidVersionCode."
+            );
+          }
+
+          if (!Number.isSafeInteger(gradleVersionCode) || gradleVersionCode <= 0 ||
+              gradleVersionCode !== androidVersionCode) {
+            throw new Error("Android Gradle versionCode must match version.json androidVersionCode.");
+          }
+
           version.androidSigningMode = process.env.APK_SIGNING_MODE || "persistent";
           delete version.androidReleaseUrl;
           version.androidStoreUrl = "https://play.google.com/store/apps/details?id=ye.dalilna.app";

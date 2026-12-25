@@ -55,10 +55,14 @@ test("Android APK build prepares matching OTA metadata before asset sync and ver
  const build=workflow.indexOf("Build signed Release APK and AAB");
  const verify=workflow.indexOf("Verify APK version and signature");
  assert.ok(prepare>=0&&prepare<sync&&sync<build&&build<verify);
+ const prepareStep=workflow.slice(prepare,sync);
  assert.match(workflow,/const version = JSON\.parse\(fs\.readFileSync\(file, "utf8"\)\)/);
- assert.match(workflow,/versionCode = Number\(version\.androidVersionCode\)/);
- assert.match(workflow,/versionCode !== 4129901/);
- assert.match(workflow,/VERSION_CODE.*4129901/);
+ assert.match(prepareStep,/versionCode = Number\(version\.androidVersionCode\)/);
+ assert.match(prepareStep,/Number\.isSafeInteger\(versionCode\)/);
+ assert.match(prepareStep,/versionCode !== declaredVersionCode/);
+ assert.match(prepareStep,/gradleVersionName !== androidVersionName/);
+ assert.match(prepareStep,/gradleVersionCode !== androidVersionCode/);
+ assert.doesNotMatch(prepareStep,/4129901|3\.1\.0/,"OTA validation must not pin an old release number");
  assert.ok(workflow.includes("[release-build-only]"),"the legacy Closed testing workflow must skip the release-promotion merge");
  assert.doesNotMatch(workflow,/DALILNA_VERSION_CODE_OFFSET|3100000/);
  assert.ok(workflow.includes('unzip -p "$APK" assets/version.json'));
@@ -87,11 +91,16 @@ test("OTA worker activates immediately and removes only older Dalilna caches",()
 });
 
 test("Android WebView package includes the same OTA and price assets as the PWA",()=>{
- const files=["index.html","app-native-bridge.js","app-update.js","market-price-guide.js","market-price-guide.css","market_prices_yemen.json","sw.js","marketplace-client.js","manifest.json","version.json","jobs-feed.json"];
+ const files=["index.html","app-native-bridge.js","app-update.js","market-price-guide.js","market-price-guide.css","market_prices_yemen.json","sw.js","marketplace-client.js","manifest.json","jobs-feed.json"];
  for(const file of files){
   const source=fs.readFileSync(path.join(root,file));
   const bundled=fs.readFileSync(path.join(root,"android/app/src/main/assets",file));
   assert.equal(Buffer.compare(bundled,source),0,file+" Android asset is stale");
+ }
+ const sourceVersion=JSON.parse(fs.readFileSync(path.join(root,"version.json"),"utf8"));
+ const bundledVersion=JSON.parse(fs.readFileSync(path.join(root,"android/app/src/main/assets/version.json"),"utf8"));
+ for(const key of ["version","versionCode","webVersion","androidVersion","androidVersionCode"]){
+  assert.equal(bundledVersion[key],sourceVersion[key],"Android version metadata field is stale: "+key);
  }
  const guide=JSON.parse(fs.readFileSync(path.join(root,"market_prices_yemen.json"),"utf8"));
  for(const item of guide.items){

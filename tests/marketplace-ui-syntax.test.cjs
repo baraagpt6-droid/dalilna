@@ -23,7 +23,7 @@ test("Android WebView bundles the same offline shell, auth and smart-upgrade ass
   "offline-data.js","category-mapping.json","firebase-config.js","app-native-bridge.js","app-update.js",
   "smart-upgrades.js","smart-upgrades.css","auth-support.js","auth-support.css","promo-qr.html","promo-qr.js",
   "marketplace-client.js","profile-manager.js","features-2.1.js","features-2.1.css","v3.0.0.js","v3.0.0.css",
-  "market-price-guide.js","market-price-guide.css","market_prices_yemen.json","jobs-feed.json","manifest.json","version.json",
+  "market-price-guide.js","market-price-guide.css","market_prices_yemen.json","jobs-feed.json","manifest.json",
   "regions-yemen.js","regions-profiles.js","regional-catalog-runtime.js","privacy.html","data-deletion.html","terms.html"
  ];
  assert.ok(html.includes("./offline-data.js?v=3.1.0-offline2"));
@@ -41,12 +41,19 @@ test("Android WebView bundles the same offline shell, auth and smart-upgrade ass
   assert.ok(fs.existsSync(bundled),file+" is missing from Android assets");
   assert.equal(digest(file),digest(bundled),file+" differs between PWA and Android");
  }
- for(const file of ["fonts/readex-pro-arabic.woff2","fonts/reem-kufi-arabic.woff2","icons/icon.svg","regional-catalog/search_index_light.json"]){
+ for(const file of ["fonts/readex-pro-arabic.woff2","fonts/reem-kufi-arabic.woff2","icons/icon.svg"]){
   const bundled="android/app/src/main/assets/"+file;
   assert.ok(fs.existsSync(bundled),file+" is missing from Android assets");
   assert.equal(digest(file),digest(bundled),file+" differs between PWA and Android");
  }
+ const androidWorkflow=fs.readFileSync(".github/workflows/android-apk.yml","utf8");
+ assert.ok(androidWorkflow.includes("scripts/build_search_index_light.py"));
+ assert.ok(androidWorkflow.includes("cp regional-catalog/*.json android/app/src/main/assets/regional-catalog/"));
  const version=JSON.parse(fs.readFileSync("version.json","utf8"));
+ const androidVersion=JSON.parse(fs.readFileSync("android/app/src/main/assets/version.json","utf8"));
+ for(const key of ["version","versionCode","webVersion","androidVersion","androidVersionCode"]){
+  assert.equal(androidVersion[key],version[key],key+" differs between PWA and Android version metadata");
+ }
  assert.equal(androidManifest.version,version.version);
  assert.ok(androidManifest.start_url);
  assert.equal(version.version,"3.2.4");
