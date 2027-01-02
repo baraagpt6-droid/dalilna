@@ -1,0 +1,1 @@
+window.DALILNA_FIREBASE_CONFIG = {"apiKey":"AIzaSyD1hSQ46ZQDtPnNPCR-2PaQSfRu0S22boQ","authDomain":"dalilna-yemen-app.firebaseapp.com","projectId":"dalilna-yemen-app","appId":"1:899757733211:web:48b2d303e92badc461167e"};

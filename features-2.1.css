@@ -1,0 +1,142 @@
+/* Dalilna 2.1.0 - search, jobs and marketplace UI */
+.search input{padding-inline-end:82px}
+.search-clear{position:absolute;inset-inline-end:42px;top:50%;transform:translateY(-50%);width:30px;min-width:30px;min-height:30px;padding:0;border-radius:50%;background:var(--chip);border:1px solid var(--line);color:var(--ink);font-size:22px;line-height:1;display:grid;place-items:center;z-index:2}
+.search-clear[hidden]{display:none}
+.search-results-top{max-width:1160px;margin:0 auto;padding:0 14px;scroll-margin-top:12px}
+.search-results-top[hidden]{display:none!important}
+.search-results-top #latestT{margin-top:8px}
+.search-results-top #list{margin-bottom:14px}
+#searchLiveMount .live-directory-panel{margin-top:8px}
+body.search-active #catHub,body.search-active #recentBox,body.search-active #regionInfoCard,body.search-active #sharedDirectoryPanel,body.search-active .slider,body.search-active #promoRelease,body.search-active #emBox{display:none!important}
+body.search-active #fltRow{margin-top:8px}
+.jobs-feature-panel,.job-seekers-panel{display:grid;gap:10px;margin:12px 0;padding:13px;border:1px solid var(--line);border-radius:15px;background:var(--card);box-shadow:var(--shadow)}
+.feature-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.feature-head h3{font-size:15px}
+.country-tabs,.transaction-tabs,.souq-category-tabs{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:2px 0 5px}
+.country-tabs::-webkit-scrollbar,.transaction-tabs::-webkit-scrollbar,.souq-category-tabs::-webkit-scrollbar{display:none}
+.country-tabs button,.transaction-tabs button,.souq-category-tabs button{flex:0 0 auto;min-height:35px;padding:0 12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;font-size:12px;white-space:nowrap}
+.country-tabs button[aria-pressed=true],.transaction-tabs button[aria-pressed=true],.souq-category-tabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#111;font-weight:800}
+.job-source-links{display:flex;gap:7px;flex-wrap:wrap}
+.job-source-links a{display:inline-flex;min-height:35px;align-items:center;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:var(--chip);color:var(--acc);font-size:11px;text-decoration:none}
+.job-feed-list,.job-seeker-list{display:grid;gap:9px}
+.job-feed-card,.job-seeker-card{display:grid;gap:7px;padding:11px;border:1px solid var(--line);border-radius:12px;background:var(--bg);min-width:0}
+.job-feed-card h4,.job-seeker-card h4{margin:0;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.job-feed-meta,.job-seeker-meta{display:flex;gap:6px;flex-wrap:wrap;color:var(--mute);font-size:11px}
+.job-feed-meta span,.job-seeker-meta span{border:1px solid var(--line);border-radius:999px;padding:3px 8px;background:var(--chip)}
+.job-feed-card p,.job-seeker-card p{margin:0;color:var(--mute);font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+.job-feed-actions,.job-seeker-actions{display:flex;gap:7px;flex-wrap:wrap}
+.job-feed-actions a,.job-seeker-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:35px;padding:7px 11px;border-radius:9px;background:var(--acc);color:#111;text-decoration:none;font-size:11px;font-weight:800}
+.job-feed-status,.job-seeker-status{font-size:11px;line-height:1.7;color:var(--mute)}
+.job-seeker-panel-actions{display:flex;gap:8px;flex-wrap:wrap}
+#jobSeekerDlg{width:min(560px,94vw)}
+#jobSeekerForm{display:grid;gap:10px;padding:18px}
+.job-public-consent{display:flex;align-items:flex-start;gap:8px;padding:10px;border:1px solid var(--line);border-radius:11px;background:var(--bg);font-size:11px;line-height:1.7}
+.job-public-consent input{width:18px;min-width:18px;min-height:18px;margin-top:3px}
+.souq-feature-wrap{display:grid;gap:8px;margin:8px 0}
+.souq-feature-wrap .feature-label{font-size:11px;color:var(--mute);font-weight:700}
+.shared-listing-expiry{font-size:10px;color:var(--mute);margin:0}
+.shared-listing-actions button[data-share-id],.shared-listing-actions button[data-fav-id]{cursor:pointer}
+.shared-listing-actions button.is-favorite{color:var(--gold);border-color:var(--gold)}
+#souqCurrencyWrap[hidden]{display:none}
+@media(max-width:560px){.jobs-feature-panel,.job-seekers-panel{padding:11px}.job-feed-card,.job-seeker-card{padding:10px}}
+
+/* Quick access to the existing home-page service cards. */
+.quick-jump-bar{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:9px 14px 5px;max-width:1160px;margin:0 auto}
+.quick-jump-bar::-webkit-scrollbar{display:none}
+.quick-jump-btn{flex:0 0 auto;min-height:36px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--chip);color:var(--ink);font:600 11.5px 'Readex Pro',Tahoma,sans-serif;white-space:nowrap;cursor:pointer;transition:background .18s,border-color .18s}
+.quick-jump-btn:active{background:rgba(56,182,166,.16);border-color:var(--acc)}
+.quick-jump-highlight{outline:2px solid var(--acc)!important;outline-offset:3px;animation:quick-jump-glow 1s ease-out both}
+@keyframes quick-jump-glow{0%{box-shadow:0 0 0 0 rgba(56,182,166,.42)}45%{box-shadow:0 0 0 7px rgba(56,182,166,.16)}100%{box-shadow:0 0 0 0 rgba(56,182,166,0)}}
+#fxBox,#fxCalcBox,#emBox,.search-bar{scroll-margin-top:18px}
+body.search-active.quick-jump-reveal-emergency #emBox{display:block!important}
+.quick-back-top{font:600 12px 'Readex Pro',Tahoma,sans-serif;cursor:pointer}
+@media(max-width:420px){.quick-jump-bar{gap:6px;padding-inline:10px}.quick-jump-btn{padding-inline:10px;font-size:11px}}
+
+
+/* Search submit and long-distance jump stability. */
+.search .search-submit{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body.quick-jump-reveal-emergency #emBox{display:block!important}
+
+/* Keep search controls responsive during local catalogue updates. */
+.search input{touch-action:manipulation}
+
+
+/* Dalilna 2.1.4 - unified service icons and compact listing images */
+html{scroll-behavior:smooth}
+.quick-jump-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;overflow:visible;max-width:1160px;padding:8px 12px 6px}
+.quick-jump-btn{width:100%;min-width:0;min-height:43px;display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 5px;border:1px solid rgba(56,182,166,.26);border-radius:12px;background:linear-gradient(145deg,rgba(56,182,166,.10),rgba(29,25,22,.92));color:var(--ink);font:600 11.5px 'Readex Pro',Tahoma,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.12);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.quick-jump-btn:nth-child(2){border-color:rgba(212,164,74,.3)}
+.quick-jump-btn:nth-child(3){border-color:rgba(224,103,89,.32)}
+.quick-jump-btn:active{transform:translateY(1px);background:var(--chip)}
+.quick-jump-icon{width:27px;height:27px;flex:0 0 27px;display:grid;place-items:center;border-radius:9px;background:rgba(56,182,166,.14);color:var(--acc)}
+.quick-jump-btn:nth-child(2) .quick-jump-icon{background:rgba(212,164,74,.14);color:var(--gold)}
+.quick-jump-btn:nth-child(3) .quick-jump-icon{background:rgba(224,103,89,.13);color:var(--danger)}
+.quick-jump-icon svg,.fx-heading-icon,.fx-calc-heading svg,.emergency-heading svg,.fx-asset-icon svg,.emergency-number-link svg,.shared-listing-image-fallback svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.fx-title-group{display:inline-flex;align-items:center;gap:8px}
+.fx-heading-icon{width:22px;height:22px;color:var(--gold)}
+.fx-calc-heading{display:flex;align-items:center;gap:8px}
+.fx-calc-heading svg{width:20px;height:20px;color:var(--acc)}
+.fx-calc-heading b{font-size:14px}
+.emergency-heading{display:flex;align-items:center;gap:8px}
+.emergency-heading svg{width:21px;height:21px;color:var(--danger)}
+.fx-asset{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.fx-asset-icon{width:22px;height:22px;flex:0 0 22px;display:grid;place-items:center;border-radius:7px;background:rgba(56,182,166,.12);color:var(--acc)}
+.fx-asset-icon.gold{background:rgba(212,164,74,.14);color:var(--gold)}
+.fx-asset-icon svg{width:15px;height:15px}
+.emergency-number-link{display:flex;align-items:center;gap:9px;text-decoration:none}
+.emergency-number-link svg{width:18px;height:18px;color:var(--acc);flex:0 0 18px}
+#fxBox,#fxCalcBox,#emBox{scroll-margin-top:125px}
+.shared-listing-image{width:100%;height:148px;max-height:148px;object-fit:cover;background:var(--card);border-radius:9px}
+.shared-listing-image-fallback{height:76px;min-height:76px;display:flex;align-items:center;justify-content:center;gap:9px;border:1px dashed var(--line);border-radius:9px;background:linear-gradient(135deg,rgba(56,182,166,.08),rgba(212,164,74,.06));color:var(--mute);font-size:11px}
+.shared-listing-image-fallback svg{width:22px;height:22px;color:var(--acc)}
+.shared-listing-image-fallback.no-image{height:62px;min-height:62px;background:var(--chip);border-style:solid}
+@media(max-width:380px){.quick-jump-bar{gap:5px;padding-inline:9px}.quick-jump-btn{gap:4px;font-size:10.5px;padding-inline:3px}.quick-jump-icon{width:24px;height:24px;flex-basis:24px}}
+
+
+/* Dalilna 2.1.6 - keep quick-jump labels inside their own cards on phones. */
+.quick-jump-bar{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:stretch;
+  gap:7px;
+  padding:8px 12px 7px;
+}
+.quick-jump-btn{
+  min-width:0;
+  min-height:56px;
+  height:auto;
+  gap:5px;
+  padding:7px 6px;
+  white-space:normal;
+  line-height:1.3;
+  text-align:center;
+  overflow:hidden;
+}
+.quick-jump-btn > span:last-child{
+  display:block;
+  flex:1 1 0;
+  width:100%;
+  min-width:0;
+  white-space:normal;
+  overflow-wrap:break-word;
+  word-break:normal;
+  text-align:center;
+  line-height:1.35;
+}
+.quick-jump-icon{flex:0 0 27px}
+@media(max-width:380px){
+  .quick-jump-bar{gap:5px;padding-inline:8px}
+  .quick-jump-btn{min-height:56px;padding:6px 4px;gap:4px;font-size:10.5px}
+  .quick-jump-btn > span:last-child{font-size:10.5px}
+  .quick-jump-icon{width:24px;height:24px;flex-basis:24px}
+}
+
+/* Dalilna 2.8.0 compact trust labels, suggestions and assistant typing. */
+.live-directory-badges{display:flex;align-items:center;justify-content:flex-end;gap:5px;flex-wrap:wrap}
+.verification-badge{display:inline-flex;align-items:center;padding:3px 7px;border:1px solid var(--line);border-radius:999px;color:var(--mute);font-size:9px;line-height:1.4;white-space:nowrap}
+.verification-badge.verified{border-color:rgba(56,182,166,.45);color:var(--acc)}
+.live-directory-suggestions{display:grid;gap:7px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.live-directory-suggestions>b{font-size:12px}
+.live-directory-suggestions button{min-height:34px;padding:7px 10px;text-align:start;border:1px solid var(--line);border-radius:9px;background:var(--chip);color:var(--ink)}
+.assistant-typing{display:inline-flex;align-items:center;gap:7px}
+.assistant-typing:after{content:"";width:24px;height:6px;background:radial-gradient(circle,var(--acc) 2px,transparent 3px) 0 50%/8px 6px repeat-x;animation:dalilna-typing .8s linear infinite}
+@keyframes dalilna-typing{to{background-position:8px 50%}}

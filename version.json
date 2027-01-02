@@ -1,0 +1,29 @@
+{
+  "version": "3.2.6",
+  "versionCode": 4129904,
+  "webVersion": "3.2.6",
+  "androidVersion": "3.2.6",
+  "androidVersionCode": 4129904,
+  "catalogSchemaVersion": 2,
+  "catalogSnapshotDate": "2027-01-01",
+  "catalogTotalCount": 24943,
+  "sources": [
+    "OpenStreetMap",
+    "Overture Maps",
+    "Foursquare Open Places (optional portal export)"
+  ],
+  "generatedAt": "2026-11-23T00:00:00Z",
+  "catalogGeneratedAt": "2027-01-01T23:16:03.032032+00:00",
+  "sourceCounts": {
+    "OpenStreetMap": 17071,
+    "Overture Maps": 16028,
+    "Foursquare Open Places (via Overture)": 24
+  },
+  "osmDatasetSource": "Geofabrik latest Yemen extract",
+  "updatedAt": "2027-01-01T23:16:04.387792+00:00",
+  "marketPriceGuideVersion": 1,
+  "marketPriceGuideUpdatedAt": "2026-11-23",
+  "androidSigningMode": "persistent",
+  "officialWebUrl": "https://baraagpt6-droid.github.io/dalilna/",
+  "androidStoreUrl": "https://play.google.com/store/apps/details?id=ye.dalilna.app"
+}

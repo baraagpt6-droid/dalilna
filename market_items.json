@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 2,
+  "purpose": "approved_seller_listings_only",
+  "groupNames": [
+    "electronics",
+    "vehicles",
+    "property",
+    "solar",
+    "home",
+    "agriculture",
+    "clothing"
+  ],
+  "items": []
+}
